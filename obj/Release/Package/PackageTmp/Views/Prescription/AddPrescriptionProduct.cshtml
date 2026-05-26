@@ -1,0 +1,828 @@
+﻿@model ScalaPharmacy.ViewModels.AddPrescriptionProductViewModel
+
+@{
+    ViewBag.Title = "Add Prescription Products";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --primary: #0B4F6C;
+        --primary-dark: #073B52;
+        --secondary: #1A6F8F;
+        --accent: #F4A261;
+        --accent-dark: #E76F51;
+        --success: #2E8B57;
+        --danger: #E76F51;
+        --muted: #6C757D;
+        --light-bg: #F7FAFC;
+        --card-border: rgba(11, 79, 108, 0.12);
+        --shadow-sm: 0 10px 25px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 18px 36px rgba(0, 0, 0, 0.10);
+        --radius-lg: 24px;
+        --radius-md: 16px;
+    }
+
+    body {
+        background: linear-gradient(135deg, #F4F7FB 0%, #EEF2F8 100%);
+    }
+
+    .rx-page {
+        padding: 28px 0 48px;
+    }
+
+    .rx-shell {
+        max-width: 1320px;
+        margin: 0 auto;
+    }
+
+    .hero-card {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        border-radius: 28px;
+        padding: 30px;
+        box-shadow: var(--shadow-md);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+
+    .hero-title {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-subtitle {
+        opacity: 0.92;
+        max-width: 900px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-badges {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-badge {
+        background: rgba(255,255,255,0.14);
+        backdrop-filter: blur(8px);
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1.45fr 0.75fr;
+        gap: 24px;
+    }
+
+    .glass-card {
+        background: rgba(255,255,255,0.96);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+    }
+
+    .card-header-custom {
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(11,79,108,0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .card-header-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #1B2A3A;
+        margin: 0;
+    }
+
+        .card-header-title i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+    .card-body-custom {
+        padding: 24px;
+    }
+
+    .form-label {
+        font-weight: 700;
+        color: #243746;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 14px;
+        border: 1px solid rgba(11,79,108,0.14);
+        min-height: 48px;
+        box-shadow: none !important;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+        }
+
+    .helper-text {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 6px;
+    }
+
+    .info-strip {
+        background: linear-gradient(135deg, rgba(11,79,108,0.08) 0%, rgba(26,111,143,0.10) 100%);
+        border: 1px solid rgba(11,79,108,0.10);
+        border-radius: 18px;
+        padding: 16px 18px;
+        margin-bottom: 18px;
+    }
+
+        .info-strip strong {
+            color: var(--primary-dark);
+        }
+
+    .product-list {
+        display: grid;
+        gap: 16px;
+        margin-top: 12px;
+        max-height: 560px;
+        overflow-y: auto;
+        padding-right: 6px;
+    }
+
+    .product-option {
+        border: 1px solid rgba(11,79,108,0.10);
+        border-radius: 18px;
+        padding: 16px;
+        background: #fff;
+        transition: all 0.25s ease;
+    }
+
+        .product-option.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(11,79,108,0.08);
+            background: rgba(11,79,108,0.03);
+        }
+
+    .product-row {
+        display: grid;
+        grid-template-columns: 34px 72px 1fr 130px 120px;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .product-thumb {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 14px;
+        background: #f4f4f4;
+    }
+
+    .product-name {
+        font-size: 1rem;
+        font-weight: 800;
+        color: #1B2A3A;
+        margin-bottom: 3px;
+    }
+
+    .product-sub {
+        font-size: 0.83rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+    }
+
+    .product-meta {
+        font-size: 0.78rem;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .stock-pill {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        background: rgba(46, 139, 87, 0.12);
+        color: var(--success);
+    }
+
+        .stock-pill.low {
+            background: rgba(231, 111, 81, 0.12);
+            color: var(--danger);
+        }
+
+        .stock-pill.none {
+            background: rgba(108, 117, 125, 0.12);
+            color: var(--muted);
+        }
+
+    .price-tag {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--primary);
+    }
+
+    .qty-box {
+        width: 100%;
+    }
+
+    .summary-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .summary-item {
+        background: rgba(11,79,108,0.04);
+        border: 1px solid rgba(11,79,108,0.08);
+        border-radius: 16px;
+        padding: 16px;
+    }
+
+    .summary-label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        margin-bottom: 6px;
+    }
+
+    .summary-value {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1B2A3A;
+        word-break: break-word;
+    }
+
+    .selected-products-list {
+        margin: 0;
+        padding-left: 18px;
+        max-height: 220px;
+        overflow-y: auto;
+    }
+
+    .cta-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+    }
+
+    .btn-premium {
+        border-radius: 14px;
+        padding: 12px 18px;
+        font-weight: 700;
+        border: none;
+        transition: all 0.25s ease;
+    }
+
+    .btn-premium-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+    }
+
+        .btn-premium-primary:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(11,79,108,0.18);
+        }
+
+    .btn-premium-light {
+        background: rgba(11,79,108,0.08);
+        color: var(--primary);
+    }
+
+        .btn-premium-light:hover {
+            background: rgba(11,79,108,0.14);
+            color: var(--primary-dark);
+        }
+
+    .alert-premium {
+        border: none;
+        border-radius: 16px;
+        padding: 14px 16px;
+    }
+
+    .validation-summary-errors {
+        background: rgba(231,111,81,0.10);
+        color: #8A2F1F;
+        border: 1px solid rgba(231,111,81,0.18);
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin-bottom: 18px;
+    }
+
+        .validation-summary-errors ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+    .field-validation-error {
+        color: #B42318;
+        font-size: 0.82rem;
+        margin-top: 6px;
+        display: block;
+    }
+
+    .sticky-side {
+        position: sticky;
+        top: 24px;
+    }
+
+    .empty-products {
+        text-align: center;
+        padding: 40px;
+        background: #f8f9fa;
+        border-radius: 16px;
+    }
+
+        .empty-products i {
+            font-size: 3rem;
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+    /* Quantity controls for selected products */
+    .product-option.selected .qty-col .qty-box {
+        background: white;
+        border-color: var(--primary);
+    }
+
+    .product-option.selected .stock-pill {
+        background: rgba(11,79,108,0.12);
+        color: var(--primary);
+    }
+
+    @@media (max-width: 991px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sticky-side {
+            position: static;
+        }
+
+        .product-row {
+            grid-template-columns: 34px 60px 1fr;
+        }
+
+        .price-col,
+        .qty-col {
+            grid-column: 3 / 4;
+        }
+    }
+</style>
+
+<div class="container-fluid px-4 rx-page">
+    <div class="rx-shell">
+        <div class="hero-card">
+            <div class="hero-title">Add Prescription Products to Customer Cart</div>
+            <div class="hero-subtitle">
+                Select an approved prescription, then choose one or more prescription-only products and quantities to add to the customer's cart.
+            </div>
+
+            <div class="hero-badges">
+                <div class="hero-badge"><i class="fas fa-user-shield me-2"></i>Pharmacist Controlled</div>
+                <div class="hero-badge"><i class="fas fa-file-prescription me-2"></i>Approved Prescription Required</div>
+                <div class="hero-badge"><i class="fas fa-cart-plus me-2"></i>Multiple Products Supported</div>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-premium">
+                <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-premium">
+                <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+            </div>
+        }
+
+        <div class="content-grid">
+            <div class="glass-card">
+                <div class="card-header-custom">
+                    <h3 class="card-header-title">
+                        <i class="fas fa-cart-plus"></i> Prescription Product Assignment
+                    </h3>
+                </div>
+
+                <div class="card-body-custom">
+                    <div class="info-strip">
+                        <strong>Reminder:</strong> Choose an approved prescription first, then tick one or more prescription-only products below.
+                    </div>
+
+                    @using (Html.BeginForm("AddPrescriptionProduct", "Prescription", FormMethod.Post, new { id = "prescriptionForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
+
+                        <div class="mb-4">
+                            <label class="form-label" for="PrescriptionId">Approved Prescription</label>
+                            @Html.DropDownListFor(
+                                m => m.PrescriptionId,
+                                ViewBag.Prescriptions as IEnumerable<SelectListItem>,
+                                "-- Select approved prescription --",
+                                new { @class = "form-select", id = "PrescriptionId" }
+                            )
+                            @Html.ValidationMessageFor(m => m.PrescriptionId, "", new { @class = "text-danger" })
+                            <div class="helper-text">
+                                Select the approved prescription that authorizes the selected prescription products.
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label">Customer ID</label>
+                                @Html.TextBoxFor(m => m.CustomerId, new { @class = "form-control", @readonly = "readonly", id = "CustomerId" })
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label">Patient Name</label>
+                                @Html.TextBoxFor(m => m.PatientName, new { @class = "form-control", @readonly = "readonly", id = "PatientName" })
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label">Prescription Number</label>
+                                @Html.TextBoxFor(m => m.PrescriptionNumber, new { @class = "form-control", @readonly = "readonly", id = "PrescriptionNumber" })
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Prescription Products</label>
+                            <div class="helper-text">
+                                Tick one or more products and set a quantity for each selected product.
+                            </div>
+                        </div>
+
+                        <div class="product-list">
+                            @if (Model != null && Model.Products != null && Model.Products.Any())
+                            {
+                                for (int i = 0; i < Model.Products.Count; i++)
+                                {
+                                    var product = Model.Products[i];
+                                    var stockClass = product.AvailableStock <= 0 ? "none" : (product.AvailableStock <= 5 ? "low" : "");
+                                    var imageUrl = string.IsNullOrWhiteSpace(product.ImageUrl)
+                                        ? Url.Content("~/Content/images/default-product.png")
+                                        : Url.Content(product.ImageUrl);
+                                    var isOutOfStock = product.AvailableStock <= 0;
+
+                                    <div class="product-option" data-product-card data-stock="@product.AvailableStock">
+                                        @Html.HiddenFor(m => m.Products[i].ProductId)
+                                        @Html.HiddenFor(m => m.Products[i].ProductName)
+                                        @Html.HiddenFor(m => m.Products[i].GenericName)
+                                        @Html.HiddenFor(m => m.Products[i].ImageUrl)
+                                        @Html.HiddenFor(m => m.Products[i].DosageForm)
+                                        @Html.HiddenFor(m => m.Products[i].Strength)
+                                        @Html.HiddenFor(m => m.Products[i].UnitPrice)
+                                        @Html.HiddenFor(m => m.Products[i].AvailableStock)
+
+                                        <div class="product-row">
+                                            <div>
+                                                @if (!isOutOfStock)
+                                                {
+                                                    @Html.CheckBoxFor(m => m.Products[i].Selected, new { @class = "form-check-input product-check", data_index = i })
+                                                }
+                                                else
+                                                {
+                                                    @Html.CheckBoxFor(m => m.Products[i].Selected, new { @class = "form-check-input", disabled = "disabled" })
+                                                }
+                                            </div>
+
+                                            <div>
+                                                <img src="@imageUrl"
+                                                     class="product-thumb"
+                                                     alt="@product.ProductName"
+                                                     onerror="this.src='@Url.Content("~/Content/images/default-product.png")'" />
+                                            </div>
+
+                                            <div>
+                                                <div class="product-name">@product.ProductName</div>
+                                                <div class="product-sub">
+                                                    @(string.IsNullOrWhiteSpace(product.GenericName) ? "Prescription product" : product.GenericName)
+                                                </div>
+                                                <div class="product-meta">
+                                                    @if (!string.IsNullOrWhiteSpace(product.DosageForm))
+                                                    {
+                                                        <span><i class="fas fa-capsules"></i> @product.DosageForm</span>
+                                                    }
+                                                    @if (!string.IsNullOrWhiteSpace(product.Strength))
+                                                    {
+                                                        <span><i class="fas fa-weight-hanging"></i> @product.Strength</span>
+                                                    }
+                                                </div>
+                                            </div>
+
+                                            <div class="price-col">
+                                                <div class="price-tag">R @product.UnitPrice.ToString("N2")</div>
+                                                <div class="stock-pill @stockClass">@product.AvailableStock in stock</div>
+                                            </div>
+
+                                            <div class="qty-col">
+                                                @Html.TextBoxFor(m => m.Products[i].Quantity, new
+                                                {
+                                                    @class = "form-control qty-box product-qty",
+                                                    type = "number",
+                                                    min = "1",
+                                                    max = product.AvailableStock > 0 ? product.AvailableStock : 1,
+                                                    data_index = i,
+                                                    disabled = isOutOfStock ? "disabled" : null
+                                                })
+                                                @Html.ValidationMessageFor(m => m.Products[i].Quantity, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="empty-products">
+                                    <i class="fas fa-box-open"></i>
+                                    <h5>No Prescription Products Available</h5>
+                                    <p class="text-muted">There are no prescription-only products available right now.</p>
+                                    <a href="@Url.Action("AddProduct", "Product")" class="btn btn-sm btn-primary mt-2">
+                                        <i class="fas fa-plus-circle me-1"></i>Add Prescription Product
+                                    </a>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="cta-row">
+                            <button type="submit" class="btn btn-premium btn-premium-primary">
+                                <i class="fas fa-cart-plus me-2"></i>Add Selected Products to Customer Cart
+                            </button>
+
+                            <a href="@Url.Action("Pending", "Prescription")" class="btn btn-premium btn-premium-light">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Pending Prescriptions
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="sticky-side">
+                <div class="glass-card">
+                    <div class="card-header-custom">
+                        <h3 class="card-header-title">
+                            <i class="fas fa-clipboard-check"></i> Current Selection
+                        </h3>
+                    </div>
+
+                    <div class="card-body-custom">
+                        <div class="summary-stack">
+                            <div class="summary-item">
+                                <span class="summary-label">Patient</span>
+                                <div class="summary-value" id="summaryPatient">
+                                    @(string.IsNullOrWhiteSpace(Model?.PatientName) ? "No patient selected" : Model.PatientName)
+                                </div>
+                            </div>
+
+                            <div class="summary-item">
+                                <span class="summary-label">Customer ID</span>
+                                <div class="summary-value" id="summaryCustomerId">
+                                    @(string.IsNullOrWhiteSpace(Model?.CustomerId) ? "No customer selected" : Model.CustomerId)
+                                </div>
+                            </div>
+
+                            <div class="summary-item">
+                                <span class="summary-label">Prescription Number</span>
+                                <div class="summary-value" id="summaryPrescription">
+                                    @(string.IsNullOrWhiteSpace(Model?.PrescriptionNumber) ? "No prescription selected" : Model.PrescriptionNumber)
+                                </div>
+                            </div>
+
+                            <div class="summary-item">
+                                <span class="summary-label">Selected Products</span>
+                                <div class="summary-value">
+                                    <ul id="selectedProductsSummary" class="selected-products-list">
+                                        <li>No products selected</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-strip mt-4">
+                            <strong>Workflow:</strong>
+                            Choose an approved prescription, confirm the patient, select multiple products, set quantities, then add them together.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            var prescriptionData = {};
+
+            // Load prescription data
+            $.ajax({
+                url: '@Url.Action("GetAllApprovedPrescriptions", "Prescription")',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    $.each(data, function (index, prescription) {
+                        prescriptionData[prescription.Id] = prescription;
+                    });
+                }
+            });
+
+            // Function to enable/disable quantity input based on checkbox
+            function updateQuantityInputState(checkbox, quantityInput) {
+                if (checkbox.is(':checked')) {
+                    quantityInput.prop('disabled', false);
+                    quantityInput.css('background', 'white');
+                } else {
+                    quantityInput.prop('disabled', true);
+                    quantityInput.css('background', '#f8f9fa');
+                }
+            }
+
+            // Function to update selected products summary
+            function updateSelectedSummary() {
+                const selectedItems = [];
+
+                $('[data-product-card]').each(function () {
+                    const card = $(this);
+                    const checkbox = card.find('.product-check');
+                    const qtyInput = card.find('.product-qty');
+                    const stock = parseInt(card.attr('data-stock')) || 0;
+                    const name = card.find('.product-name').text().trim();
+                    let qty = parseInt(qtyInput.val()) || 1;
+
+                    if (qty < 1) {
+                        qty = 1;
+                        qtyInput.val(1);
+                    }
+
+                    if (stock > 0 && qty > stock) {
+                        qty = stock;
+                        qtyInput.val(stock);
+                    }
+
+                    if (checkbox.length && checkbox.is(':checked')) {
+                        card.addClass('selected');
+                        selectedItems.push(name + ' x ' + qty);
+                        // Enable quantity input when checked
+                        updateQuantityInputState(checkbox, qtyInput);
+                    } else {
+                        card.removeClass('selected');
+                        // Disable quantity input when unchecked
+                        updateQuantityInputState(checkbox, qtyInput);
+                    }
+                });
+
+                const summary = $('#selectedProductsSummary');
+                summary.empty();
+
+                if (selectedItems.length === 0) {
+                    summary.append('<li>No products selected</li>');
+                } else {
+                    $.each(selectedItems, function (_, item) {
+                        summary.append('<li>' + item + '</li>');
+                    });
+                }
+            }
+
+            // Handle checkbox change - enable/disable quantity input
+            $(document).on('change', '.product-check', function () {
+                const card = $(this).closest('[data-product-card]');
+                const quantityInput = card.find('.product-qty');
+                updateQuantityInputState($(this), quantityInput);
+                updateSelectedSummary();
+            });
+
+            // Handle quantity input change
+            $(document).on('input change', '.product-qty', function () {
+                const card = $(this).closest('[data-product-card]');
+                const checkbox = card.find('.product-check');
+                const stock = parseInt(card.attr('data-stock')) || 0;
+                let qty = parseInt($(this).val()) || 1;
+
+                if (qty < 1) {
+                    qty = 1;
+                    $(this).val(1);
+                }
+
+                if (stock > 0 && qty > stock) {
+                    qty = stock;
+                    $(this).val(stock);
+                    showToast('Maximum available stock is ' + stock + ' units', 'warning');
+                }
+
+                // Auto-select the checkbox if quantity is changed and product has stock
+                if (!checkbox.is(':checked') && stock > 0 && qty > 0) {
+                    checkbox.prop('checked', true);
+                    updateQuantityInputState(checkbox, $(this));
+                }
+
+                updateSelectedSummary();
+            });
+
+            // Prescription selection change
+            $('#PrescriptionId').change(function () {
+                var prescriptionId = $(this).val();
+
+                if (prescriptionId && prescriptionData[prescriptionId]) {
+                    var prescription = prescriptionData[prescriptionId];
+
+                    $('#CustomerId').val(prescription.UserId);
+                    $('#PatientName').val(prescription.PatientName);
+                    $('#PrescriptionNumber').val(prescription.PrescriptionNumber);
+
+                    $('#summaryPatient').text(prescription.PatientName);
+                    $('#summaryCustomerId').text(prescription.UserId);
+                    $('#summaryPrescription').text(prescription.PrescriptionNumber);
+                } else {
+                    $('#CustomerId').val('');
+                    $('#PatientName').val('');
+                    $('#PrescriptionNumber').val('');
+                    $('#summaryPatient').text('No patient selected');
+                    $('#summaryCustomerId').text('No customer selected');
+                    $('#summaryPrescription').text('No prescription selected');
+                }
+            });
+
+            // Toast notification function
+            function showToast(message, type) {
+                var bgColor = type === 'success' ? '#2E8B57' : (type === 'warning' ? '#F4A261' : '#E76F51');
+                var icon = type === 'success' ? 'fa-check-circle' : (type === 'warning' ? 'fa-exclamation-triangle' : 'fa-exclamation-circle');
+                var toast = `
+                    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+                        <div class="toast show" role="alert" style="background: ${bgColor}; color: white; border-radius: 12px; padding: 12px 20px; min-width: 280px;">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <i class="fas ${icon} me-2"></i>
+                                    ${message}
+                                </div>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                $('body').append(toast);
+                setTimeout(function () {
+                    $('.toast').fadeOut(function () { $(this).remove(); });
+                }, 3000);
+            }
+
+            // Initial setup: disable all quantity inputs initially
+            $('.product-qty').prop('disabled', true);
+            $('.product-qty').css('background', '#f8f9fa');
+
+            // Trigger initial change for any pre-selected items
+            $('.product-check:checked').each(function () {
+                const card = $(this).closest('[data-product-card]');
+                const quantityInput = card.find('.product-qty');
+                updateQuantityInputState($(this), quantityInput);
+            });
+
+            updateSelectedSummary();
+
+            if ($('#PrescriptionId').val()) {
+                $('#PrescriptionId').trigger('change');
+            }
+        });
+    </script>
+}

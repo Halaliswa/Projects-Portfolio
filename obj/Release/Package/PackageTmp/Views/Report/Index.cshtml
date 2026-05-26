@@ -1,0 +1,583 @@
+﻿<!-- Views/Report/Index.cshtml -->
+@model ScalaPharmacy.ViewModels.ReportFilterViewModel
+@{
+    ViewBag.Title = "Reports & Analytics - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .reports-container {
+        padding: 20px;
+    }
+
+    /* Header Section */
+    .reports-header {
+        background: linear-gradient(135deg, #0B4F6C 0%, #1A6F8F 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .reports-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.08) 1%, transparent 1%);
+        background-size: 20px 20px;
+        animation: shimmer 20s linear infinite;
+    }
+
+    @@keyframes shimmer {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+    }
+
+    .reports-header h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .reports-header p {
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    /* Stats Cards */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        background: rgba(11, 79, 108, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+    }
+
+    .stat-icon i {
+        font-size: 1.5rem;
+        color: #0B4F6C;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #1B2A3A;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: #6C757D;
+        margin-top: 5px;
+    }
+
+    /* Report Cards */
+    .reports-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .report-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .report-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .report-card-header {
+        padding: 20px 25px;
+        background: rgba(11, 79, 108, 0.05);
+        border-bottom: 1px solid rgba(11, 79, 108, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .report-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(11, 79, 108, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .report-icon i {
+        font-size: 1.5rem;
+        color: #0B4F6C;
+    }
+
+    .report-title {
+        flex: 1;
+    }
+
+    .report-title h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .report-title p {
+        margin: 5px 0 0;
+        font-size: 0.75rem;
+        color: #6C757D;
+    }
+
+    .report-card-body {
+        padding: 20px 25px;
+    }
+
+    .report-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+    }
+
+    .report-stat {
+        text-align: center;
+    }
+
+    .report-stat-value {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #0B4F6C;
+    }
+
+    .report-stat-label {
+        font-size: 0.7rem;
+        color: #6C757D;
+    }
+
+    .btn-generate {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 10px;
+        color: white;
+        font-weight: 600;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+    .btn-generate:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(11, 79, 108, 0.3);
+    }
+
+    /* Filter Section */
+    .filter-section {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+        padding: 25px;
+        margin-top: 20px;
+    }
+
+    .filter-title {
+        font-weight: 700;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .filter-title i {
+        color: #0B4F6C;
+        font-size: 1.2rem;
+    }
+
+    .filter-row {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .filter-group {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .filter-label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .filter-input {
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 10px 14px;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+    .filter-input:focus {
+        border-color: #0B4F6C;
+        outline: none;
+    }
+
+    .btn-apply {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 10px 24px;
+        color: white;
+        font-weight: 600;
+        margin-top: 28px;
+    }
+
+    @@media (max-width: 768px) {
+        .stats-row {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .reports-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-row {
+            flex-direction: column;
+        }
+
+        .btn-apply {
+            margin-top: 0;
+        }
+    }
+</style>
+
+<div class="reports-container">
+    <!-- Header Section -->
+    <div class="reports-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2>
+                    <i class="fas fa-chart-line me-2"></i>
+                    Reports & Analytics
+                </h2>
+                <p>Generate detailed reports and gain insights into your pharmacy performance</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="d-inline-block bg-white bg-opacity-20 rounded-3 px-4 py-2">
+                    <i class="fas fa-file-alt me-2"></i>
+                    Live Analytics
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="stat-number" id="totalOrders">0</div>
+            <div class="stat-label">Total Orders</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-number" id="totalCustomers">0</div>
+            <div class="stat-label">Total Customers</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-number" id="totalRevenue">R0</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-boxes"></i>
+            </div>
+            <div class="stat-number" id="totalProducts">0</div>
+            <div class="stat-label">Active Products</div>
+        </div>
+    </div>
+
+    <!-- Report Cards Grid -->
+    <div class="reports-grid">
+        <!-- Sales Report Card -->
+        <div class="report-card" onclick="generateReport('sales')">
+            <div class="report-card-header">
+                <div class="report-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="report-title">
+                    <h3>Sales Report</h3>
+                    <p>Revenue, orders, and sales trends</p>
+                </div>
+                <i class="fas fa-chevron-right" style="color: #0B4F6C;"></i>
+            </div>
+            <div class="report-card-body">
+                <div class="report-stats">
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="todaySales">R0</div>
+                        <div class="report-stat-label">Today</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="weekSales">R0</div>
+                        <div class="report-stat-label">This Week</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="monthSales">R0</div>
+                        <div class="report-stat-label">This Month</div>
+                    </div>
+                </div>
+                <button class="btn-generate" onclick="event.stopPropagation(); generateReport('sales')">
+                    <i class="fas fa-chart-line me-2"></i>Generate Sales Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Inventory Report Card -->
+        <div class="report-card" onclick="generateReport('inventory')">
+            <div class="report-card-header">
+                <div class="report-icon">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <div class="report-title">
+                    <h3>Inventory Report</h3>
+                    <p>Stock levels, value, and turnover</p>
+                </div>
+                <i class="fas fa-chevron-right" style="color: #0B4F6C;"></i>
+            </div>
+            <div class="report-card-body">
+                <div class="report-stats">
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="totalStockValue">R0</div>
+                        <div class="report-stat-label">Total Value</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="lowStockItems">0</div>
+                        <div class="report-stat-label">Low Stock</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="expiringItems">0</div>
+                        <div class="report-stat-label">Expiring Soon</div>
+                    </div>
+                </div>
+                <button class="btn-generate" onclick="event.stopPropagation(); generateReport('inventory')">
+                    <i class="fas fa-chart-line me-2"></i>Generate Inventory Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Expiry Report Card -->
+        <div class="report-card" onclick="generateReport('expiry')">
+            <div class="report-card-header">
+                <div class="report-icon">
+                    <i class="fas fa-calendar-times"></i>
+                </div>
+                <div class="report-title">
+                    <h3>Expiry Report</h3>
+                    <p>Products nearing expiration dates</p>
+                </div>
+                <i class="fas fa-chevron-right" style="color: #0B4F6C;"></i>
+            </div>
+            <div class="report-card-body">
+                <div class="report-stats">
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="expiring30Days">0</div>
+                        <div class="report-stat-label">30 Days</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="expiring60Days">0</div>
+                        <div class="report-stat-label">60 Days</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="expiring90Days">0</div>
+                        <div class="report-stat-label">90 Days</div>
+                    </div>
+                </div>
+                <button class="btn-generate" onclick="event.stopPropagation(); generateReport('expiry')">
+                    <i class="fas fa-chart-line me-2"></i>Generate Expiry Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Customer Report Card -->
+        <div class="report-card" onclick="generateReport('customer')">
+            <div class="report-card-header">
+                <div class="report-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="report-title">
+                    <h3>Customer Report</h3>
+                    <p>Customer insights and behavior</p>
+                </div>
+                <i class="fas fa-chevron-right" style="color: #0B4F6C;"></i>
+            </div>
+            <div class="report-card-body">
+                <div class="report-stats">
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="newCustomers">0</div>
+                        <div class="report-stat-label">New (30 days)</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="activeCustomers">0</div>
+                        <div class="report-stat-label">Active</div>
+                    </div>
+                    <div class="report-stat">
+                        <div class="report-stat-value" id="avgOrderValue">R0</div>
+                        <div class="report-stat-label">Avg Order</div>
+                    </div>
+                </div>
+                <button class="btn-generate" onclick="event.stopPropagation(); generateReport('customer')">
+                    <i class="fas fa-chart-line me-2"></i>Generate Customer Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="filter-title">
+            <i class="fas fa-filter"></i>
+            <span>Custom Date Range</span>
+        </div>
+        <form method="post" action="@Url.Action("Sales", "Report")" id="reportForm">
+            @Html.AntiForgeryToken()
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label class="filter-label">Start Date</label>
+                    <input type="date" name="StartDate" class="filter-input" value="@Model.StartDate.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">End Date</label>
+                    <input type="date" name="EndDate" class="filter-input" value="@Model.EndDate.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Report Type</label>
+                    <select name="ReportType" class="filter-input" id="reportType">
+                        <option value="sales">Sales Report</option>
+                        <option value="inventory">Inventory Report</option>
+                        <option value="expiry">Expiry Report</option>
+                        <option value="customer">Customer Report</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Format</label>
+                    <select name="Format" class="filter-input">
+                        <option value="PDF">PDF Format</option>
+                        <option value="Excel">Excel Format</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="btn-apply">
+                        <i class="fas fa-download me-2"></i>Generate
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function() {
+            loadReportStats();
+        });
+
+        function loadReportStats() {
+            // Load Total Orders
+            $.get('@Url.Action("GetTotalOrders", "Report")', function(data) {
+                $('#totalOrders').text(data.toLocaleString());
+            });
+
+            // Load Total Customers
+            $.get('@Url.Action("GetTotalCustomers", "Report")', function(data) {
+                $('#totalCustomers').text(data.toLocaleString());
+            });
+
+            // Load Total Revenue
+            $.get('@Url.Action("GetTotalRevenue", "Report")', function(data) {
+                $('#totalRevenue').text('R' + data.toLocaleString());
+            });
+
+            // Load Total Products
+            $.get('@Url.Action("GetTotalProducts", "Report")', function(data) {
+                $('#totalProducts').text(data.toLocaleString());
+            });
+
+            // Load Sales Stats
+            $.get('@Url.Action("GetSalesStats", "Report")', function(data) {
+                $('#todaySales').text('R' + data.today.toLocaleString());
+                $('#weekSales').text('R' + data.week.toLocaleString());
+                $('#monthSales').text('R' + data.month.toLocaleString());
+            });
+
+            // Load Inventory Stats
+            $.get('@Url.Action("GetInventoryStats", "Report")', function(data) {
+                $('#totalStockValue').text('R' + data.totalValue.toLocaleString());
+                $('#lowStockItems').text(data.lowStock);
+                $('#expiringItems').text(data.expiring);
+            });
+
+            // Load Expiry Stats
+            $.get('@Url.Action("GetExpiryStats", "Report")', function(data) {
+                $('#expiring30Days').text(data.days30);
+                $('#expiring60Days').text(data.days60);
+                $('#expiring90Days').text(data.days90);
+            });
+
+            // Load Customer Stats
+            $.get('@Url.Action("GetCustomerStats", "Report")', function(data) {
+                $('#newCustomers').text(data.newCustomers);
+                $('#activeCustomers').text(data.activeCustomers);
+                $('#avgOrderValue').text('R' + data.avgOrderValue.toLocaleString());
+            });
+        }
+
+        function generateReport(type) {
+            $('#reportType').val(type);
+            $('#reportForm').submit();
+        }
+    </script>
+}

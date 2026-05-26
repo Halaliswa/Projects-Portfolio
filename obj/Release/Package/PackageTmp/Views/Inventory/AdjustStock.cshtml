@@ -1,0 +1,480 @@
+﻿<!-- Views/Inventory/AdjustStock.cshtml -->
+@model ScalaPharmacy.Models.InventoryBatch
+@{
+    ViewBag.Title = "Adjust Stock - " + Model.Product.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .adjust-container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Header Section */
+    .adjust-header {
+        background: linear-gradient(135deg, #0B4F6C 0%, #1A6F8F 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .adjust-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.08) 1%, transparent 1%);
+        background-size: 20px 20px;
+        animation: shimmer 20s linear infinite;
+    }
+
+    @@keyframes shimmer {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+    }
+
+    .adjust-header h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .adjust-header p {
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    /* Form Card */
+    .form-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+        overflow: hidden;
+    }
+
+    .form-header {
+        padding: 20px 25px;
+        background: rgba(11, 79, 108, 0.05);
+        border-bottom: 1px solid rgba(11, 79, 108, 0.1);
+    }
+
+    .form-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1B2A3A;
+    }
+
+    .form-header h3 i {
+        color: #0B4F6C;
+        margin-right: 8px;
+    }
+
+    .form-body {
+        padding: 25px;
+    }
+
+    /* Current Stock Info */
+    .current-stock {
+        background: rgba(11, 79, 108, 0.05);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .stock-info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .stock-info-row:last-child {
+        border-bottom: none;
+    }
+
+    .stock-label {
+        font-weight: 600;
+        color: #4A5568;
+    }
+
+    .stock-value {
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .stock-value.good {
+        color: #2E8B57;
+    }
+
+    .stock-value.low {
+        color: #F4A261;
+    }
+
+    .stock-value.critical {
+        color: #E76F51;
+    }
+
+    /* Form Groups */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #1B2A3A;
+        display: block;
+    }
+
+    .form-label i {
+        color: #0B4F6C;
+        width: 24px;
+    }
+
+    .form-control {
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .form-control:focus {
+        border-color: #0B4F6C;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(11, 79, 108, 0.1);
+    }
+
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .quantity-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 2px solid #E2E8F0;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .quantity-btn:hover {
+        border-color: #0B4F6C;
+        color: #0B4F6C;
+    }
+
+    .quantity-input {
+        width: 100px;
+        text-align: center;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    /* Warning Box */
+    .warning-box {
+        background: rgba(244, 162, 97, 0.1);
+        border-left: 4px solid #F4A261;
+        border-radius: 12px;
+        padding: 15px;
+        margin: 20px 0;
+    }
+
+    .warning-box i {
+        color: #F4A261;
+        margin-right: 10px;
+    }
+
+    .warning-box strong {
+        color: #E76F51;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .btn-submit {
+        flex: 1;
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(11, 79, 108, 0.3);
+    }
+
+    .btn-cancel {
+        flex: 1;
+        background: transparent;
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 12px;
+        color: #6C757D;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-cancel:hover {
+        border-color: #0B4F6C;
+        color: #0B4F6C;
+        transform: translateY(-2px);
+    }
+
+    /* Product Info */
+    .product-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .product-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .product-details h4 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .product-details p {
+        margin: 5px 0 0;
+        font-size: 0.75rem;
+        color: #6C757D;
+    }
+
+    @@media (max-width: 480px) {
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .quantity-control {
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="adjust-container">
+    <!-- Header Section -->
+    <div class="adjust-header">
+        <h2>
+            <i class="fas fa-sliders-h me-2"></i>
+            Adjust Stock Level
+        </h2>
+        <p>Update inventory quantity for this batch</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+        <div class="form-header">
+            <h3>
+                <i class="fas fa-boxes me-2"></i>
+                Batch Information
+            </h3>
+        </div>
+
+        <div class="form-body">
+            <!-- Product Info -->
+            <div class="product-info">
+                <img src="@Url.Content(Model.Product.ImageUrl ?? "/Content/images/default-product.png")"
+                     class="product-image"
+                     alt="@Model.Product.Name"
+                     onerror="this.src='/Content/images/default-product.png'" />
+                <div class="product-details">
+                    <h4>@Model.Product.Name</h4>
+                    <p>@Model.Product.GenericName | @Model.Product.Category</p>
+                </div>
+            </div>
+
+            <!-- Current Stock Info -->
+            <div class="current-stock">
+                <div class="stock-info-row">
+                    <span class="stock-label">Batch Number:</span>
+                    <span class="stock-value">@Model.BatchNumber</span>
+                </div>
+                <div class="stock-info-row">
+                    <span class="stock-label">Current Quantity:</span>
+                    <span class="stock-value @(Model.Quantity > 20 ? "good" : (Model.Quantity > 5 ? "low" : "critical"))">
+                        @Model.Quantity units
+                    </span>
+                </div>
+                <div class="stock-info-row">
+                    <span class="stock-label">Reserved Quantity:</span>
+                    <span class="stock-value">@Model.ReservedQuantity units</span>
+                </div>
+                <div class="stock-info-row">
+                    <span class="stock-label">Available Quantity:</span>
+                    <span class="stock-value @((Model.Quantity - Model.ReservedQuantity) > 20 ? "good" : ((Model.Quantity - Model.ReservedQuantity) > 5 ? "low" : "critical"))">
+                        @(Model.Quantity - Model.ReservedQuantity) units
+                    </span>
+                </div>
+                <div class="stock-info-row">
+                    <span class="stock-label">Expiry Date:</span>
+                    <span class="stock-value">
+                        @Model.ExpiryDate.ToString("dd MMMM yyyy")
+                        @if (Model.ExpiryDate < DateTime.Now.AddDays(30))
+                        {
+                            <span class="badge bg-danger ms-2">Expiring Soon</span>
+                        }
+                    </span>
+                </div>
+            </div>
+
+            @using (Html.BeginForm("AdjustStock", "Inventory", new { id = Model.Id }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-exchange-alt"></i> Adjustment Type
+                    </label>
+                    <div class="d-flex gap-3">
+                        <div class="form-check">
+                            <input type="radio" name="adjustmentType" id="addStock" value="add" class="form-check-input" checked onchange="toggleAdjustmentType()" />
+                            <label class="form-check-label" for="addStock">
+                                <i class="fas fa-plus-circle text-success"></i> Add Stock
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input type="radio" name="adjustmentType" id="removeStock" value="remove" class="form-check-input" onchange="toggleAdjustmentType()" />
+                            <label class="form-check-label" for="removeStock">
+                                <i class="fas fa-minus-circle text-danger"></i> Remove Stock
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-calculator"></i> Adjustment Quantity
+                    </label>
+                    <div class="quantity-control">
+                        <button type="button" class="quantity-btn" onclick="decrementQuantity()">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <input type="number" name="quantityAdjustment" id="quantityAdjustment" class="form-control quantity-input" value="1" min="1" max="1000" />
+                        <button type="button" class="quantity-btn" onclick="incrementQuantity()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-comment"></i> Reason for Adjustment
+                    </label>
+                    <textarea name="reason" class="form-control" rows="3" placeholder="Enter reason for stock adjustment (e.g., Damaged goods, New shipment received, Stock count correction, etc.)" required></textarea>
+                </div>
+
+                <div id="warningMessage" class="warning-box" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Warning:</strong> You are about to remove <span id="removeQty">0</span> units. This will reduce the available stock to <span id="newAvailable">0</span> units.
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-save me-2"></i>Apply Adjustment
+                    </button>
+                    <a href="@Url.Action("Index", "Inventory")" class="btn-cancel">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        var currentQuantity = @Model.Quantity;
+        var reservedQuantity = @Model.ReservedQuantity;
+        var availableQuantity = currentQuantity - reservedQuantity;
+
+        function toggleAdjustmentType() {
+            var isAdding = $('#addStock').is(':checked');
+            var quantity = parseInt($('#quantityAdjustment').val()) || 0;
+
+            if (!isAdding && quantity > 0) {
+                var newAvailable = availableQuantity - quantity;
+                $('#removeQty').text(quantity);
+                $('#newAvailable').text(newAvailable);
+                $('#warningMessage').show();
+
+                if (quantity > availableQuantity) {
+                    $('#warningMessage').html('<i class="fas fa-exclamation-triangle"></i> <strong>Error:</strong> Cannot remove ' + quantity + ' units. Only ' + availableQuantity + ' units available.');
+                    $('#warningMessage').css('background', 'rgba(231, 111, 81, 0.1)').css('border-left-color', '#E76F51');
+                    $('button[type="submit"]').prop('disabled', true);
+                } else {
+                    $('#warningMessage').html('<i class="fas fa-exclamation-triangle"></i> <strong>Warning:</strong> You are about to remove ' + quantity + ' units. This will reduce the available stock to ' + newAvailable + ' units.');
+                    $('#warningMessage').css('background', 'rgba(244, 162, 97, 0.1)').css('border-left-color', '#F4A261');
+                    $('button[type="submit"]').prop('disabled', false);
+                }
+            } else {
+                $('#warningMessage').hide();
+                $('button[type="submit"]').prop('disabled', false);
+            }
+        }
+
+        function decrementQuantity() {
+            var input = $('#quantityAdjustment');
+            var value = parseInt(input.val());
+            if (value > 1) {
+                input.val(value - 1);
+                toggleAdjustmentType();
+            }
+        }
+
+        function incrementQuantity() {
+            var input = $('#quantityAdjustment');
+            var value = parseInt(input.val());
+            if (value < 1000) {
+                input.val(value + 1);
+                toggleAdjustmentType();
+            }
+        }
+
+        $('#quantityAdjustment').on('change', function() {
+            var value = parseInt($(this).val());
+            if (isNaN(value) || value < 1) {
+                $(this).val(1);
+            }
+            if (value > 1000) {
+                $(this).val(1000);
+            }
+            toggleAdjustmentType();
+        });
+
+        $(document).ready(function() {
+            toggleAdjustmentType();
+        });
+    </script>
+}

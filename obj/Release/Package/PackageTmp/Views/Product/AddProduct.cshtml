@@ -1,0 +1,343 @@
+﻿<!-- Views/Product/AddProduct.cshtml -->
+@model ScalaPharmacy.Models.Product
+@{
+    ViewBag.Title = "Add New Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .form-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 30px;
+        color: white;
+        text-align: center;
+    }
+
+        .form-header h2 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .form-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+
+    .form-body {
+        padding: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #2d3748;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .image-upload-area {
+        border: 2px dashed #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: #f8fafc;
+    }
+
+        .image-upload-area:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+    .image-preview {
+        max-width: 200px;
+        max-height: 200px;
+        margin: 15px auto;
+        display: none;
+    }
+
+        .image-preview img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        border-radius: 12px;
+        padding: 14px 28px;
+        font-weight: 600;
+        font-size: 1rem;
+        width: 100%;
+        transition: all 0.3s ease;
+        color: white;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+    .btn-cancel {
+        background: #e2e8f0;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+        .btn-cancel:hover {
+            background: #cbd5e0;
+            transform: translateY(-2px);
+        }
+
+    .required-field::after {
+        content: "*";
+        color: #ef4444;
+        margin-left: 4px;
+    }
+
+    .checkbox-group {
+        background: #f8fafc;
+        padding: 15px;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+    @@media (max-width: 768px) {
+        .form-row {
+            flex-direction: column;
+            gap: 20px;
+        }
+    }
+</style>
+
+<div class="container py-4">
+    <div class="form-container">
+        <div class="form-card">
+            <div class="form-header">
+                <i class="fas fa-plus-circle fa-3x mb-3"></i>
+                <h2>Add New Product</h2>
+                <p>Fill in the details below to add a new product to your pharmacy inventory</p>
+            </div>
+
+            <div class="form-body">
+                @using (Html.BeginForm("AddProduct", "Product", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required-field">Product Name</label>
+                            @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "Enter product name", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Generic Name</label>
+                            @Html.TextBoxFor(m => m.GenericName, new { @class = "form-control", placeholder = "Enter generic name" })
+                            @Html.ValidationMessageFor(m => m.GenericName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required-field">Category</label>
+                            @Html.DropDownListFor(m => m.Category, new SelectList(new[]
+                            {
+                                new { Value = "Pain Relief", Text = "Pain Relief" },
+                                new { Value = "Antibiotics", Text = "Antibiotics" },
+                                new { Value = "Supplements", Text = "Supplements" },
+                                new { Value = "Vitamins", Text = "Vitamins" },
+                                new { Value = "Cold & Flu", Text = "Cold & Flu" },
+                                new { Value = "Allergy", Text = "Allergy" },
+                                new { Value = "Skin Care", Text = "Skin Care" },
+                                new { Value = "Baby Care", Text = "Baby Care" },
+                                new { Value = "Diabetes Care", Text = "Diabetes Care" },
+                                new { Value = "Heart Health", Text = "Heart Health" },
+                                new { Value = "Digestive Health", Text = "Digestive Health" },
+                                new { Value = "Eye Care", Text = "Eye Care" },
+                                new { Value = "Ear Care", Text = "Ear Care" },
+                                new { Value = "First Aid", Text = "First Aid" }
+                            }, "Value", "Text"), "Select Category", new { @class = "form-select", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Category, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required-field">Price (R)</label>
+                            @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number", step = "0.01", min = "0", placeholder = "0.00", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Dosage Form</label>
+                            @Html.DropDownListFor(m => m.DosageForm, new SelectList(new[]
+                            {
+                                new { Value = "", Text = "Select Form" },
+                                new { Value = "Tablet", Text = "Tablet" },
+                                new { Value = "Capsule", Text = "Capsule" },
+                                new { Value = "Syrup", Text = "Syrup" },
+                                new { Value = "Injection", Text = "Injection" },
+                                new { Value = "Cream", Text = "Cream" },
+                                new { Value = "Ointment", Text = "Ointment" },
+                                new { Value = "Drops", Text = "Drops" },
+                                new { Value = "Inhaler", Text = "Inhaler" },
+                                new { Value = "Patch", Text = "Patch" },
+                                new { Value = "Spray", Text = "Spray" }
+                            }, "Value", "Text"), new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.DosageForm, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Strength</label>
+                            @Html.TextBoxFor(m => m.Strength, new { @class = "form-control", placeholder = "e.g., 500mg, 10ml, 5%" })
+                            @Html.ValidationMessageFor(m => m.Strength, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = "4", placeholder = "Enter product description, usage instructions, etc..." })
+                        @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Product Image</label>
+                        <div class="image-upload-area" onclick="document.getElementById('ImageFile').click()">
+                            <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-2"></i>
+                            <p class="mb-0">Click to upload product image</p>
+                            <small class="text-muted">Supported formats: JPG, PNG, GIF, WEBP (Max 5MB)</small>
+                            <input type="file" id="ImageFile" name="ImageFile" class="d-none" accept="image/jpeg,image/png,image/gif,image/webp" />
+                        </div>
+                        <div class="image-preview" id="imagePreview">
+                            <img id="previewImg" src="#" alt="Product Preview" />
+                            <button type="button" class="btn btn-sm btn-danger mt-2" onclick="clearImage()">Remove Image</button>
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="form-check">
+                                    @Html.CheckBoxFor(m => m.RequiresPrescription, new { @class = "form-check-input" })
+                                    <label class="form-check-label">Requires Prescription</label>
+                                    <br />
+                                    <small class="text-muted">Check if this product can only be sold with a valid prescription</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="form-check">
+                                    @Html.CheckBoxFor(m => m.IsActive, new { @class = "form-check-input", @checked = "checked" })
+                                    <label class="form-check-label">Active (Visible to customers)</label>
+                                    <br />
+                                    <small class="text-muted">Inactive products will not appear in the store</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mt-4">
+                        <div class="col-md-6">
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-save me-2"></i>Save Product
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="@Url.Action("Index", "Product")" class="btn-cancel d-block text-center text-decoration-none">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        // Image preview
+        document.getElementById('ImageFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function clearImage() {
+            document.getElementById('ImageFile').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('previewImg').src = '#';                     
+        }
+
+        // Form validation
+        $(document).ready(function() {
+            $('#Price').on('change', function() {
+                if ($(this).val() < 0) {
+                    $(this).val(0);
+                }
+            });
+        });
+    </script>
+}

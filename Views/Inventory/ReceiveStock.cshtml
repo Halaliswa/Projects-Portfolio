@@ -1,0 +1,89 @@
+﻿@model ScalaPharmacy.Models.StockOrder
+@{
+    ViewBag.Title = "Receive Stock";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .receive-wrap {
+        padding: 25px;
+    }
+
+    .receive-header {
+        background: linear-gradient(135deg,#0B4F6C,#1A6F8F);
+        color: white;
+        border-radius: 24px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .item-card {
+        background: white;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.07);
+        margin-bottom: 18px;
+    }
+
+    .btn-main {
+        background: #0B4F6C;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-weight: 800;
+    }
+</style>
+
+<div class="receive-wrap">
+    <div class="receive-header">
+        <h2><i class="fas fa-dolly me-2"></i>Receive Ordered Stock</h2>
+        <p class="mb-0">Order: <strong>@Model.StockOrderNumber</strong> | Supplier: <strong>@Model.Supplier.SupplierName</strong></p>
+    </div>
+
+    @foreach (var item in Model.Items)
+    {
+        <div class="item-card">
+            <h5>@item.Product.Name</h5>
+            <p class="text-muted">
+                Ordered: @item.QuantityOrdered |
+                Received: @item.QuantityReceived |
+                Remaining: @(item.QuantityOrdered - item.QuantityReceived)
+            </p>
+
+            @using (Html.BeginForm("ReceiveStock", "Inventory", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="stockOrderId" value="@Model.Id" />
+                <input type="hidden" name="stockOrderItemId" value="@item.Id" />
+
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Batch Number</label>
+                        <input type="text" name="batchNumber" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Expiry Date</label>
+                        <input type="date" name="expiryDate" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Quantity Received</label>
+                        <input type="number" name="quantityReceived" class="form-control" min="1" max="@(item.QuantityOrdered - item.QuantityReceived)" required />
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Purchase Price</label>
+                        <input type="number" name="purchasePrice" class="form-control" step="0.01" min="0" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-main">
+                    <i class="fas fa-check me-1"></i>Add to Store Inventory
+                </button>
+            }
+        </div>
+    }
+</div>

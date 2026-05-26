@@ -1,0 +1,375 @@
+﻿@model ScalaPharmacy.ViewModels.Manage.AddPharmacistViewModel
+
+@{
+    ViewBag.Title = "Add New Pharmacist";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .form-card {
+        background: rgba(255,255,255,.97);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 45px rgba(0,0,0,.08);
+        border: 1px solid #EEF2F7;
+    }
+
+    .form-header {
+        background: linear-gradient(135deg,#0B4F6C,#1A6F8F);
+        color: white;
+        padding: 35px;
+        text-align: center;
+    }
+
+        .form-header i {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+        }
+
+        .form-header h2 {
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            opacity: .85;
+            margin-bottom: 0;
+        }
+
+    .form-body {
+        padding: 35px;
+    }
+
+    .section-title {
+        font-weight: 800;
+        color: #0B4F6C;
+        margin-bottom: 18px;
+        border-left: 5px solid #0B4F6C;
+        padding-left: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #1B2A3A;
+    }
+
+    .form-control {
+        border-radius: 14px;
+        border: 2px solid #E2E8F0;
+        padding: 12px 14px;
+        transition: .25s ease;
+    }
+
+        .form-control:focus {
+            border-color: #0B4F6C;
+            box-shadow: 0 0 0 4px rgba(11,79,108,.08);
+        }
+
+    .btn-submit {
+        background: linear-gradient(135deg,#0B4F6C,#1A6F8F);
+        border: none;
+        color: white;
+        width: 100%;
+        border-radius: 16px;
+        padding: 14px;
+        font-weight: 800;
+        font-size: 1rem;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(11,79,108,.18);
+        }
+
+    .info-box {
+        background: linear-gradient(135deg,#F8FAFC,#EEF4F8);
+        border-radius: 18px;
+        padding: 20px;
+        border: 1px solid #E2E8F0;
+    }
+
+        .info-box ul {
+            margin-bottom: 0;
+        }
+
+    .checkbox-container {
+        background: #F8FAFC;
+        padding: 16px;
+        border-radius: 16px;
+        border: 1px solid #E2E8F0;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="form-container">
+
+        <div class="form-card">
+
+            <div class="form-header">
+                <i class="fas fa-user-md"></i>
+
+                <h2>Add New Pharmacist</h2>
+
+                <p>
+                    Create a pharmacist account and send secure login credentials
+                </p>
+            </div>
+
+            <div class="form-body">
+
+                @using (Html.BeginForm("AddPharmacist", "ManageUsers", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger rounded-4" })
+
+                    <h5 class="section-title">
+                        Personal Information
+                    </h5>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.FirstName, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.FirstName, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Enter first name"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.LastName, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.LastName, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Enter last name"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.Email, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "pharmacist@example.com",
+                                    type = "email"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.PhoneNumber, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.PhoneNumber, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "082 123 4567"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.SouthAfricanID, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.SouthAfricanID, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "13-digit SA ID"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.SouthAfricanID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.DateOfBirth, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.DateOfBirth, "{0:yyyy-MM-dd}", new
+                                {
+                                    @class = "form-control",
+                                    type = "date"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.DateOfBirth, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <h5 class="section-title mt-4">
+                        Emergency Contact
+                    </h5>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.EmergencyContactName, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.EmergencyContactName, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Emergency contact full name"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.EmergencyContactName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.EmergencyContactNumber, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.EmergencyContactNumber, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Emergency contact number"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.EmergencyContactNumber, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <h5 class="section-title mt-4">
+                        Banking Information
+                    </h5>
+
+                    <div class="row">
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.BankName, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.BankName, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Bank name"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.BankName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.AccountNumber, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.AccountNumber, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Account number"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.AccountNumber, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.BranchCode, new { @class = "form-label" })
+
+                                @Html.TextBoxFor(m => m.BranchCode, new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Branch code"
+                                })
+
+                                @Html.ValidationMessageFor(m => m.BranchCode, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="checkbox-container mt-4">
+                        <div class="form-check">
+                            @Html.CheckBoxFor(m => m.SendWelcomeEmail, new { @class = "form-check-input" })
+
+                            @Html.LabelFor(m => m.SendWelcomeEmail, new
+                            {
+                                @class = "form-check-label fw-bold"
+                            })
+                        </div>
+
+                        <small class="text-muted">
+                            The pharmacist will receive login credentials via email.
+                        </small>
+                    </div>
+
+                    <div class="info-box mt-4">
+                        <h6 class="fw-bold mb-3">
+                            <i class="fas fa-info-circle me-2 text-primary"></i>
+                            What happens next?
+                        </h6>
+
+                        <ul>
+                            <li>A pharmacist account will be created.</li>
+                            <li>A secure temporary password will be generated.</li>
+                            <li>Login details will be emailed automatically.</li>
+                            <li>The pharmacist can change their password after login.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-user-plus me-2"></i>
+                            Create Pharmacist Account
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <a href="@Url.Action("Index", "ManageUsers")"
+                           class="text-decoration-none fw-bold">
+                            <i class="fas fa-arrow-left me-1"></i>
+                            Back to User List
+                        </a>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+}

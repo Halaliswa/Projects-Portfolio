@@ -1,0 +1,122 @@
+﻿@model IEnumerable<ScalaPharmacy.Models.StockOrder>
+@{
+    ViewBag.Title = "Stock Orders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-wrap {
+        padding: 25px;
+    }
+
+    .top-card {
+        background: linear-gradient(135deg,#0B4F6C,#1A6F8F);
+        color: white;
+        border-radius: 24px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.07);
+        overflow: hidden;
+    }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 800;
+        font-size: .75rem;
+    }
+
+    .badge-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .badge-received {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .badge-partiallyreceived {
+        background: #cff4fc;
+        color: #055160;
+    }
+
+    .btn-main {
+        background: #0B4F6C;
+        color: white;
+        border-radius: 12px;
+        font-weight: 700;
+    }
+</style>
+
+<div class="page-wrap">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="top-card d-flex justify-content-between align-items-center">
+        <div>
+            <h2><i class="fas fa-boxes-stacked me-2"></i>Stock Orders</h2>
+            <p class="mb-0">Manage supplier stock requests and receiving.</p>
+        </div>
+
+        <a href="@Url.Action("PlaceStockOrder", "Inventory")" class="btn btn-light">
+            <i class="fas fa-plus me-1"></i>New Stock Order
+        </a>
+    </div>
+
+    <div class="table-card">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Order #</th>
+                    <th>Supplier</th>
+                    <th>Date</th>
+                    <th>Expected</th>
+                    <th>Cost</th>
+                    <th>Status</th>
+                    <th>Items</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td><strong>@order.StockOrderNumber</strong></td>
+                        <td>@order.Supplier.SupplierName</td>
+                        <td>@order.OrderDate.ToString("dd MMM yyyy")</td>
+                        <td>@(order.ExpectedDeliveryDate.HasValue ? order.ExpectedDeliveryDate.Value.ToString("dd MMM yyyy") : "-")</td>
+                        <td>R @order.TotalEstimatedCost.ToString("N2")</td>
+                        <td>
+                            <span class="badge-status badge-@order.Status.ToString().ToLower()">
+                                @order.Status
+                            </span>
+                        </td>
+                        <td>@order.Items.Count</td>
+                        <td>
+                            @if (order.Status != ScalaPharmacy.Models.StockOrderStatus.Received &&
+                                 order.Status != ScalaPharmacy.Models.StockOrderStatus.Cancelled)
+                            {
+                                <a href="@Url.Action("ReceiveStock", "Inventory", new { id = order.Id })" class="btn btn-sm btn-main">
+                                    <i class="fas fa-dolly me-1"></i>Receive
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Completed</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

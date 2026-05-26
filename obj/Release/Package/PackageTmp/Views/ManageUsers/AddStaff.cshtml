@@ -1,0 +1,236 @@
+﻿<!-- Views/ManageUsers/AddStaff.cshtml -->
+@model ScalaPharmacy.ViewModels.Manage.AddStaffViewModel
+@{
+    ViewBag.Title = "Add Staff Member";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .form-header {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        padding: 25px;
+        color: white;
+    }
+
+    .form-body {
+        padding: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        padding: 10px 15px;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        color: white;
+        font-weight: 600;
+        width: 100%;
+    }
+
+    .section-title {
+        font-weight: 700;
+        margin: 20px 0 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #0B4F6C;
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h2><i class="fas fa-user-plus me-2"></i>Add Staff Member</h2>
+            <p>Create a new staff account and send login credentials via email</p>
+        </div>
+
+        <div class="form-body">
+            @using (Html.BeginForm("AddStaff", "ManageUsers", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <!-- Personal Information -->
+                <div class="section-title"><i class="fas fa-user me-2"></i>Personal Information</div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.FirstName, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.LastName, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.PhoneNumber, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.SouthAfricanID, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.SouthAfricanID, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.SouthAfricanID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.DateOfBirth, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.DateOfBirth, new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(m => m.DateOfBirth, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employment Information -->
+                <div class="section-title mt-4"><i class="fas fa-briefcase me-2"></i>Employment Information</div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        @Html.HiddenFor(m => m.Role, new { Value = "Employee" })
+
+                        <div class="form-group">
+                            <label class="form-label">Role</label>
+                            <input type="text" class="form-control" value="Employee" readonly />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.EmploymentType, new { @class = "form-label" })
+                            @Html.EnumDropDownListFor(m => m.EmploymentType, new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.EmploymentType, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.HireDate, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.HireDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(m => m.HireDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.MonthlySalary, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.MonthlySalary, new { @class = "form-control", type = "number", step = "0.01" })
+                            @Html.ValidationMessageFor(m => m.MonthlySalary, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Contact -->
+                <div class="section-title mt-4"><i class="fas fa-phone-alt me-2"></i>Emergency Contact</div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.EmergencyContactName, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.EmergencyContactName, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.EmergencyContactNumber, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.EmergencyContactNumber, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banking Details -->
+                <div class="section-title mt-4"><i class="fas fa-university me-2"></i>Banking Details</div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.BankName, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.BankName, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.AccountNumber, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.AccountNumber, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.BranchCode, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.BranchCode, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <div class="form-check">
+                        @Html.CheckBoxFor(m => m.SendWelcomeEmail, new { @class = "form-check-input" })
+                        @Html.LabelFor(m => m.SendWelcomeEmail, new { @class = "form-check-label" })
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-save me-2"></i>Create Staff Account
+                    </button>
+                </div>
+
+                <div class="text-center mt-3">
+                    <a href="@Url.Action("Index")" class="text-decoration-none">
+                        <i class="fas fa-arrow-left me-1"></i>Back to User List
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

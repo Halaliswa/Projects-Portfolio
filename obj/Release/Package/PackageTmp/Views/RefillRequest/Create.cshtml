@@ -1,0 +1,76 @@
+﻿@model ScalaPharmacy.Models.RefillRequest
+
+@{
+    ViewBag.Title = "Create Refill Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var product = ViewBag.Product as ScalaPharmacy.Models.Product;
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-white rounded-top-4">
+            <h3 class="mb-0">
+                <i class="fas fa-prescription-bottle-medical me-2 text-success"></i>
+                Create Refill Request
+            </h3>
+        </div>
+
+        <div class="card-body">
+            @if (product != null)
+            {
+                <div class="alert alert-light border rounded-4">
+                    <h5 class="fw-bold mb-1">@product.Name</h5>
+                    <div class="text-muted">
+                        @product.DosageForm @product.Strength
+                    </div>
+                </div>
+            }
+
+            @using (Html.BeginForm("Create", "RefillRequest", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.ProductId)
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Prescription</label>
+                    @Html.DropDownListFor(
+                        m => m.PrescriptionId,
+                        (SelectList)ViewBag.Prescriptions,
+                        "-- Select Prescription --",
+                        new { @class = "form-control" }
+                    )
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Quantity</label>
+                    @Html.TextBoxFor(m => m.RequestedQuantity, new
+                    {
+                        @class = "form-control",
+                        type = "number",
+                        min = "1"
+                    })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Note</label>
+                    @Html.TextAreaFor(m => m.CustomerNote, new
+                    {
+                        @class = "form-control",
+                        rows = "3",
+                        placeholder = "Optional note for pharmacist..."
+                    })
+                </div>
+
+                <button type="submit" class="btn btn-success rounded-pill px-4">
+                    <i class="fas fa-paper-plane me-1"></i>
+                    Submit Request
+                </button>
+
+                <a href="@Url.Action("MyRequests", "RefillRequest")" class="btn btn-outline-secondary rounded-pill px-4">
+                    Cancel
+                </a>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+﻿<!-- Views/Support/AllTickets.cshtml -->
+@model IEnumerable<ScalaPharmacy.ViewModels.TicketViewModel>
+@{
+    ViewBag.Title = "All Support Tickets";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .tickets-table {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        overflow: hidden;
+    }
+
+        .tickets-table th {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 15px;
+        }
+
+        .tickets-table td {
+            padding: 12px 15px;
+            vertical-align: middle;
+        }
+
+        .tickets-table tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+            cursor: pointer;
+        }
+</style>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-life-ring me-2" style="color: #667eea;"></i>All Support Tickets</h2>
+        <div>
+            <a href="@Url.Action("PendingTickets", "Support")" class="btn btn-warning me-2">
+                <i class="fas fa-clock me-2"></i>Pending
+            </a>
+            <a href="@Url.Action("MyTickets", "Support")" class="btn btn-outline-primary">
+                <i class="fas fa-user me-2"></i>My Tickets
+            </a>
+        </div>
+    </div>
+
+    <div class="tickets-table">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Ticket #</th>
+                    <th>Customer</th>
+                    <th>Subject</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Responses</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model)
+                {
+                    <tr onclick="location.href='@Url.Action("Details", "Support", new { id = ticket.Id })'">
+                        <td><strong>#@ticket.TicketNumber</strong></td>
+                        <td>@ticket.CustomerName</td>
+                        <td>@ticket.Subject</td>
+                        <td>@ticket.Type</td>
+                        <td>
+                            <span class="ticket-status status-@ticket.Status.ToLower()">@ticket.Status</span>
+                        </td>
+                        <td>@ticket.CreatedAt.ToString("dd MMM yyyy")</td>
+                        <td>@ticket.ResponseCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

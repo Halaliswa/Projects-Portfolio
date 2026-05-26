@@ -1,0 +1,112 @@
+﻿@model IEnumerable<ScalaPharmacy.Models.Payroll>
+
+@{
+    ViewBag.Title = "Payroll";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="p-4 rounded-4 text-white mb-4" style="background:linear-gradient(135deg,#0B4F6C,#1A6F8F);">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h3 class="mb-1"><i class="fas fa-money-bill-wave me-2"></i>Payroll Management</h3>
+                <p class="mb-0">Manage salaries, overtime, deductions and payslips.</p>
+            </div>
+
+            <a href="@Url.Action("Generate", "Payroll")" class="btn btn-light fw-bold">
+                <i class="fas fa-plus-circle me-1"></i>Generate Payroll
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card border-0 shadow rounded-4 mb-4">
+        <div class="card-body">
+            @using (Html.BeginForm("Index", "Payroll", FormMethod.Get))
+            {
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Year</label>
+                        <input type="number" name="year" value="@ViewBag.Year" class="form-control" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Month</label>
+                        <input type="number" name="month" value="@ViewBag.Month" min="1" max="12" class="form-control" />
+                    </div>
+
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button class="btn btn-primary w-100">
+                            <i class="fas fa-filter me-1"></i>Filter
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card border-0 shadow rounded-4">
+        <div class="card-header bg-white p-3">
+            <h5 class="mb-0">Payroll for @ViewBag.MonthName</h5>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Employee</th>
+                        <th>Basic Salary</th>
+                        <th>Overtime</th>
+                        <th>Gross Pay</th>
+                        <th>Deductions</th>
+                        <th>Net Pay</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">No payroll records found.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@item.Employee.FirstName @item.Employee.LastName</strong><br />
+                                    <small class="text-muted">@item.Employee.Email</small>
+                                </td>
+                                <td>R @item.BasicSalary.ToString("N2")</td>
+                                <td>R @item.OvertimePay.ToString("N2")</td>
+                                <td>R @item.GrossPay.ToString("N2")</td>
+                                <td>R @item.TotalDeductions.ToString("N2")</td>
+                                <td><strong>R @item.NetPay.ToString("N2")</strong></td>
+                                <td><span class="badge bg-info">@item.Status</span></td>
+                                <td>
+                                    <a href="@Url.Action("Details", "Payroll", new { id = item.Id })" class="btn btn-sm btn-outline-primary">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

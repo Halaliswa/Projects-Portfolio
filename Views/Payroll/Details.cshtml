@@ -1,0 +1,150 @@
+﻿@model ScalaPharmacy.Models.Payroll
+
+@{
+    ViewBag.Title = "Payroll Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4" style="max-width:1000px;">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card shadow border-0 rounded-4 mb-4">
+        <div class="card-header text-white rounded-top-4" style="background:linear-gradient(135deg,#0B4F6C,#1A6F8F);">
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div>
+                    <h3 class="mb-1"><i class="fas fa-file-invoice-dollar me-2"></i>Payroll Details</h3>
+                    <p class="mb-0">@Model.Employee.FirstName @Model.Employee.LastName - @Model.Month/@Model.Year</p>
+                </div>
+                <span class="badge bg-light text-dark align-self-start">@Model.Status</span>
+            </div>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h5 class="fw-bold">Employee Details</h5>
+                    <p class="mb-1"><strong>Name:</strong> @Model.Employee.FirstName @Model.Employee.LastName</p>
+                    <p class="mb-1"><strong>Email:</strong> @Model.Employee.Email</p>
+                    <p class="mb-1"><strong>Role:</strong> @Model.Employee.Role</p>
+                    <p class="mb-1"><strong>Bank:</strong> @Model.Employee.BankName</p>
+                    <p class="mb-1"><strong>Account:</strong> @Model.Employee.AccountNumber</p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5 class="fw-bold">Payment Details</h5>
+                    <p class="mb-1"><strong>Payment Reference:</strong> @(string.IsNullOrWhiteSpace(Model.PaymentReference) ? "-" : Model.PaymentReference)</p>
+                    <p class="mb-1"><strong>Bank Reference:</strong> @(string.IsNullOrWhiteSpace(Model.BankReference) ? "-" : Model.BankReference)</p>
+                    <p class="mb-1"><strong>Created:</strong> @Model.CreatedAt.ToString("dd MMM yyyy HH:mm")</p>
+                    <p class="mb-1"><strong>Processed:</strong> @(Model.ProcessedAt.HasValue ? Model.ProcessedAt.Value.ToString("dd MMM yyyy HH:mm") : "-")</p>
+                    <p class="mb-1"><strong>Paid:</strong> @(Model.PaidAt.HasValue ? Model.PaidAt.Value.ToString("dd MMM yyyy HH:mm") : "-")</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card border-0 bg-light rounded-4 mb-3">
+                        <div class="card-body">
+                            <h5 class="fw-bold text-success">Earnings</h5>
+                            <p class="d-flex justify-content-between"><span>Basic Salary</span><strong>R @Model.BasicSalary.ToString("N2")</strong></p>
+                            <p class="d-flex justify-content-between"><span>Overtime Pay</span><strong>R @Model.OvertimePay.ToString("N2")</strong></p>
+                            <p class="d-flex justify-content-between"><span>Holiday Pay</span><strong>R @Model.HolidayPay.ToString("N2")</strong></p>
+                            <p class="d-flex justify-content-between"><span>Allowances</span><strong>R @Model.Allowances.ToString("N2")</strong></p>
+                            <p class="d-flex justify-content-between"><span>Bonus</span><strong>R @Model.Bonus.ToString("N2")</strong></p>
+                            <hr />
+                            <p class="d-flex justify-content-between fs-5"><span>Gross Pay</span><strong>R @Model.GrossPay.ToString("N2")</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card border-0 bg-light rounded-4 mb-3">
+                        <div class="card-body">
+                            <h5 class="fw-bold text-danger">Deductions</h5>
+                            <p class="d-flex justify-content-between"><span>Tax</span><strong>R @Model.Tax.ToString("N2")</strong></p>
+                            <p class="d-flex justify-content-between"><span>UIF</span><strong>R @Model.UIF.ToString("N2")</strong></p>
+                            <p class="d-flex justify-content-between"><span>Pension</span><strong>R @Model.Pension.ToString("N2")</strong></p>
+                            <p class="d-flex justify-content-between"><span>Medical Aid</span><strong>R @Model.MedicalAid.ToString("N2")</strong></p>
+                            <p class="d-flex justify-content-between"><span>Other Deductions</span><strong>R @Model.OtherDeductions.ToString("N2")</strong></p>
+                            <hr />
+                            <p class="d-flex justify-content-between fs-5"><span>Total Deductions</span><strong>R @Model.TotalDeductions.ToString("N2")</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-success fs-4 fw-bold text-center">
+                Net Pay: R @Model.NetPay.ToString("N2")
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a href="@Url.Action("Index", "Payroll", new { year = Model.Year, month = Model.Month })" class="btn btn-outline-secondary">
+                    Back
+                </a>
+
+                @if (Model.Status == ScalaPharmacy.Models.PayrollStatus.Draft)
+                {
+                    using (Html.BeginForm("SubmitForApproval", "Payroll", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", Model.Id)
+                        <button class="btn btn-warning">Submit For Approval</button>
+                    }
+                }
+
+                @if (Model.Status == ScalaPharmacy.Models.PayrollStatus.PendingApproval)
+                {
+                    using (Html.BeginForm("Approve", "Payroll", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", Model.Id)
+                        <button class="btn btn-success">Approve</button>
+                    }
+                }
+
+                @if (Model.Status == ScalaPharmacy.Models.PayrollStatus.Approved)
+                {
+                    using (Html.BeginForm("Process", "Payroll", FormMethod.Post, new { @class = "d-flex flex-wrap gap-2" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", Model.Id)
+                        <input name="paymentReference" class="form-control" placeholder="Payment reference" required />
+                        <input name="bankReference" class="form-control" placeholder="Bank reference" />
+                        <button class="btn btn-primary">Process</button>
+                    }
+                }
+
+                @if (Model.Status == ScalaPharmacy.Models.PayrollStatus.Processed)
+                {
+                    using (Html.BeginForm("MarkAsPaid", "Payroll", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", Model.Id)
+                        <button class="btn btn-success">Mark As Paid</button>
+                    }
+                }
+
+                @if (Model.Status != ScalaPharmacy.Models.PayrollStatus.Paid)
+                {
+                    using (Html.BeginForm("Delete", "Payroll", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", Model.Id)
+                        <button class="btn btn-danger" onclick="return confirm('Delete this payroll?')">Delete</button>
+                    }
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

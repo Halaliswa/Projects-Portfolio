@@ -1,0 +1,109 @@
+﻿<!-- Views/ManageUsers/AssignShift.cshtml -->
+@model ScalaPharmacy.Models.Shift
+@{
+    ViewBag.Title = "Assign Shift";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .assign-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .assign-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .assign-header {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        padding: 25px;
+        color: white;
+    }
+
+    .assign-body {
+        padding: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        padding: 10px 15px;
+        width: 100%;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        color: white;
+        font-weight: 600;
+        width: 100%;
+    }
+</style>
+
+<div class="assign-container">
+    <div class="assign-card">
+        <div class="assign-header">
+            <h2><i class="fas fa-calendar-plus me-2"></i>Assign Shift</h2>
+            <p>Schedule a shift for an employee</p>
+        </div>
+
+        <div class="assign-body">
+            @using (Html.BeginForm("AssignShift", "ManageUsers", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label class="form-label">Select Employee</label>
+                    <select name="EmployeeId" class="form-select" required>
+                        <option value="">-- Select Employee --</option>
+                        @foreach (var employee in ViewBag.Employees)
+                        {
+                            <option value="@employee.Id">@employee.FirstName @employee.LastName - @employee.Role</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Shift Date</label>
+                    <input type="date" name="ShiftDate" class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Shift Type</label>
+                    <select name="ShiftType" class="form-select" required>
+                        <option value="">-- Select Shift Type --</option>
+                        <option value="Morning">Morning (06:00 - 14:00)</option>
+                        <option value="Afternoon">Afternoon (14:00 - 22:00)</option>
+                        <option value="Night">Night (22:00 - 06:00)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notes (Optional)</label>
+                    <textarea name="Notes" class="form-control" rows="3" placeholder="Add any notes about this shift..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save me-2"></i>Assign Shift
+                </button>
+            }
+        </div>
+    </div>
+</div>

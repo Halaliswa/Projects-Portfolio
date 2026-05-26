@@ -1,0 +1,583 @@
+﻿@model ScalaPharmacy.ViewModels.CustomerDashboardViewModel
+@{
+    ViewBag.Title = "My Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .dashboard-container {
+        background: linear-gradient(135deg, #F4F7FB, #EEF4F8);
+        min-height: 100vh;
+        padding: 28px 0;
+    }
+
+    .welcome-banner {
+        background: radial-gradient(circle at top right, rgba(244,162,97,.35), transparent 30%), linear-gradient(135deg, #073B52, #1A6F8F);
+        border-radius: 28px;
+        padding: 34px;
+        margin-bottom: 30px;
+        color: white;
+        box-shadow: 0 20px 45px rgba(11,79,108,.18);
+        overflow: hidden;
+    }
+
+    .welcome-title {
+        font-size: 2rem;
+        font-weight: 900;
+        margin-bottom: 8px;
+    }
+
+    .welcome-subtitle {
+        opacity: .82;
+        margin-bottom: 0;
+    }
+
+    .quick-btn {
+        border-radius: 16px;
+        padding: 12px 18px;
+        font-weight: 800;
+        border: 1px solid rgba(255,255,255,.35);
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+        margin: 4px;
+        background: rgba(255,255,255,.12);
+        transition: .25s ease;
+    }
+
+        .quick-btn:hover {
+            color: white;
+            background: rgba(255,255,255,.22);
+            transform: translateY(-2px);
+        }
+
+    .stat-card {
+        color: white;
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 22px;
+        min-height: 170px;
+        cursor: pointer;
+        box-shadow: 0 16px 35px rgba(0,0,0,.10);
+        transition: .25s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+        }
+
+    .stat-primary {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+    }
+
+    .stat-accent {
+        background: linear-gradient(135deg, #F4A261, #E76F51);
+    }
+
+    .stat-info {
+        background: linear-gradient(135deg, #0dcaf0, #0aa5c4);
+    }
+
+    .stat-gold {
+        background: linear-gradient(135deg, #D4AF37, #B8942E);
+    }
+
+    .stat-icon {
+        font-size: 2.3rem;
+        opacity: .95;
+        margin-bottom: 14px;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 900;
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        opacity: .9;
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+
+    .dashboard-card {
+        background: white;
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 16px 35px rgba(0,0,0,.07);
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .dashboard-card-header {
+        padding: 18px 22px;
+        color: white;
+        font-weight: 900;
+    }
+
+    .header-primary {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+    }
+
+    .header-accent {
+        background: linear-gradient(135deg, #F4A261, #E76F51);
+    }
+
+    .header-dark {
+        background: linear-gradient(135deg, #1B2A3A, #2C3E50);
+    }
+
+    .dashboard-card-header h5 {
+        margin: 0;
+        font-weight: 900;
+    }
+
+    .list-item {
+        padding: 16px 20px;
+        border-bottom: 1px solid #EEF2F7;
+        transition: .2s ease;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+        .list-item:hover {
+            background: #F8FAFC;
+            transform: translateX(4px);
+        }
+
+    .badge-status {
+        padding: 7px 13px;
+        border-radius: 999px;
+        font-size: .75rem;
+        font-weight: 900;
+        display: inline-block;
+    }
+
+    .badge-approved,
+    .badge-delivered,
+    .badge-completed {
+        background: #E8F5E9;
+        color: #2E8B57;
+    }
+
+    .badge-pending,
+    .badge-warning {
+        background: #FFF3E0;
+        color: #F4A261;
+    }
+
+    .badge-rejected,
+    .badge-cancelled {
+        background: #FFEBEE;
+        color: #E76F51;
+    }
+
+    .badge-paid,
+    .badge-info {
+        background: #E0F7FA;
+        color: #0aa5c4;
+    }
+
+    .badge-closed {
+        background: #ECEFF1;
+        color: #607D8B;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 42px 20px;
+    }
+
+        .empty-state p {
+            color: #6C757D;
+        }
+
+    .btn-custom-primary,
+    .btn-custom-accent {
+        border: none;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-weight: 800;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-custom-primary {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+    }
+
+    .btn-custom-accent {
+        background: linear-gradient(135deg, #F4A261, #E76F51);
+    }
+
+    .btn-link-custom {
+        color: #0B4F6C;
+        text-decoration: none;
+        font-weight: 900;
+    }
+
+    .card-footer-custom {
+        padding: 14px 20px;
+        background: #F8FAFC;
+        text-align: right;
+    }
+
+    @@media(max-width:768px) {
+        .welcome-banner {
+            text-align: center;
+            padding: 26px 18px;
+        }
+
+        .welcome-title {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="container-fluid">
+
+        <div class="welcome-banner">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <i class="fas fa-prescription-bottle-alt fa-2x mb-3" style="color:#F4A261;"></i>
+                    <div class="welcome-title">Welcome back, @Model.User.FirstName!</div>
+                    <p class="welcome-subtitle">
+                        Manage prescriptions, orders, refill requests, and support tickets from one clean dashboard.
+                    </p>
+                </div>
+
+                <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+                    <a href="@Url.Action("Index", "Product")" class="quick-btn">
+                        <i class="fas fa-pills me-1"></i> Browse Medication
+                    </a>
+
+                    <a href="@Url.Action("Upload", "Prescription")" class="quick-btn">
+                        <i class="fas fa-upload me-1"></i> Upload Prescription
+                    </a>
+
+                    <a href="@Url.Action("MyRequests", "RefillRequest")" class="quick-btn">
+                        <i class="fas fa-repeat me-1"></i> Refills
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-md-3">
+                <div class="stat-card stat-primary text-center" onclick="location.href='@Url.Action("MyPrescriptions", "Prescription")'">
+                    <i class="fas fa-file-prescription stat-icon"></i>
+                    <div class="stat-number">@Model.ActivePrescriptionsCount</div>
+                    <p class="stat-label">Active Prescriptions</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card stat-accent text-center" onclick="location.href='@Url.Action("MyOrders", "Order")'">
+                    <i class="fas fa-truck stat-icon"></i>
+                    <div class="stat-number">@Model.PendingOrdersCount</div>
+                    <p class="stat-label">Pending Orders</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card stat-info text-center" onclick="location.href='@Url.Action("MyTickets", "Support")'">
+                    <i class="fas fa-headset stat-icon"></i>
+                    <div class="stat-number">@Model.OpenTicketsCount</div>
+                    <p class="stat-label">Open Tickets</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="stat-card stat-gold text-center" onclick="location.href='@Url.Action("MyRequests", "RefillRequest")'">
+                    <i class="fas fa-prescription-bottle-medical stat-icon"></i>
+                    <div class="stat-number">@Model.RefillRequestsCount</div>
+                    <p class="stat-label">Refill Requests</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header header-primary">
+                        <h5><i class="fas fa-file-prescription me-2"></i>Recent Prescriptions</h5>
+                    </div>
+
+                    @if (Model.RecentPrescriptions == null || !Model.RecentPrescriptions.Any())
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-muted"></i>
+                            <p>No prescriptions uploaded yet.</p>
+                            <a href="@Url.Action("Upload", "Prescription")" class="btn-custom-primary">
+                                <i class="fas fa-upload me-1"></i> Upload Prescription
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var prescription in Model.RecentPrescriptions)
+                        {
+                            <div class="list-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>@prescription.PrescriptionNumber</strong><br />
+                                        <small class="text-muted">Uploaded: @prescription.UploadedAt.ToString("dd MMM yyyy")</small>
+                                    </div>
+
+                                    <span class="badge-status @(prescription.Status == ScalaPharmacy.Models.PrescriptionStatus.Approved ? "badge-approved" :
+                                                            prescription.Status == ScalaPharmacy.Models.PrescriptionStatus.Pending ? "badge-pending" : "badge-rejected")">
+                                        @prescription.Status
+                                    </span>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="card-footer-custom">
+                            <a href="@Url.Action("MyPrescriptions", "Prescription")" class="btn-link-custom">
+                                View All <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header header-accent">
+                        <h5><i class="fas fa-shopping-cart me-2"></i>Recent Orders</h5>
+                    </div>
+
+                    @if (Model.RecentOrders == null || !Model.RecentOrders.Any())
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-store fa-3x mb-3 text-muted"></i>
+                            <p>No orders placed yet.</p>
+                            <a href="@Url.Action("Index", "Product")" class="btn-custom-accent">
+                                <i class="fas fa-shopping-bag me-1"></i> Start Shopping
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var order in Model.RecentOrders)
+                        {
+                            <a href="@Url.Action("Details", "Order", new { id = order.Id })" class="list-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>@order.OrderNumber</strong><br />
+                                        <small class="text-muted">@order.OrderDate.ToString("dd MMM yyyy")</small>
+                                    </div>
+
+                                    <div class="text-end">
+                                        <span class="badge-status @(order.Status == ScalaPharmacy.Models.OrderStatus.Delivered ? "badge-approved" :
+                                                                order.Status == ScalaPharmacy.Models.OrderStatus.Paid ? "badge-paid" :
+                                                                order.Status == ScalaPharmacy.Models.OrderStatus.Cancelled ? "badge-cancelled" : "badge-pending")">
+                                            @order.Status
+                                        </span>
+                                        <br />
+                                        <strong class="text-success">R @order.TotalAmount.ToString("N2")</strong>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+
+                        <div class="card-footer-custom">
+                            <a href="@Url.Action("MyOrders", "Order")" class="btn-link-custom">
+                                View All <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header header-dark">
+                        <h5><i class="fas fa-prescription-bottle-medical me-2"></i>Medication Refill Requests</h5>
+                    </div>
+
+                    @if (Model.RecentRefillRequests == null || !Model.RecentRefillRequests.Any())
+                    {
+                        <div class="empty-state">
+
+                            <div class="mb-4">
+                                <div style="width:110px;height:110px;background:linear-gradient(135deg,#F4A261,#E76F51);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:auto;box-shadow:0 15px 35px rgba(244,162,97,.25);">
+                                    <i class="fas fa-prescription-bottle-medical" style="font-size:3rem;color:white;"></i>
+                                </div>
+                            </div>
+
+                            <h3 class="fw-bold mb-3" style="color:#1B2A3A;">No Refill Requests Yet</h3>
+
+                            <p class="mb-4 text-muted" style="max-width:700px;margin:auto;font-size:1rem;line-height:1.7;">
+                                Start by browsing prescription medication, then open the product and click Request Refill.
+                            </p>
+
+                            <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                                <a href="@Url.Action("Create", "RefillRequest")" class="btn-custom-primary" style="padding:14px 24px;border-radius:16px;">
+                                    <i class="fas fa-prescription-bottle-medical me-2"></i> Create Refill Request
+                                </a>
+
+                                <a href="@Url.Action("Upload", "Prescription")" class="btn-custom-accent" style="padding:14px 24px;border-radius:16px;">
+                                    <i class="fas fa-upload me-2"></i> Upload Prescription
+                                </a>
+
+                                <a href="@Url.Action("MyPrescriptions", "Prescription")" class="btn btn-outline-dark fw-bold" style="padding:14px 24px;border-radius:16px;">
+                                    <i class="fas fa-file-prescription me-2"></i> My Prescriptions
+                                </a>
+
+                                <a href="@Url.Action("MyRequests", "RefillRequest")" class="btn btn-outline-success fw-bold" style="padding:14px 24px;border-radius:16px;">
+                                    <i class="fas fa-list me-2"></i> View My Refills
+                                </a>
+                            </div>
+
+                            <div class="row justify-content-center mt-4">
+                                <div class="col-lg-10">
+                                    <div style="background:linear-gradient(135deg,#F8FAFC,#EEF4F8);border-radius:24px;padding:28px;border:1px solid rgba(11,79,108,.08);">
+                                        <div class="row g-4">
+
+                                            <div class="col-md-3 text-center">
+                                                <div style="width:65px;height:65px;background:rgba(11,79,108,.1);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:auto auto 14px;">
+                                                    <i class="fas fa-upload" style="font-size:1.5rem;color:#0B4F6C;"></i>
+                                                </div>
+                                                <h6 class="fw-bold">1. Upload</h6>
+                                                <small class="text-muted">Upload your doctor prescription securely.</small>
+                                            </div>
+
+                                            <div class="col-md-3 text-center">
+                                                <div style="width:65px;height:65px;background:rgba(244,162,97,.12);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:auto auto 14px;">
+                                                    <i class="fas fa-user-md" style="font-size:1.5rem;color:#F4A261;"></i>
+                                                </div>
+                                                <h6 class="fw-bold">2. Review</h6>
+                                                <small class="text-muted">Pharmacists review and approve your prescription.</small>
+                                            </div>
+
+                                            <div class="col-md-3 text-center">
+                                                <div style="width:65px;height:65px;background:rgba(13,202,240,.12);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:auto auto 14px;">
+                                                    <i class="fas fa-repeat" style="font-size:1.5rem;color:#0dcaf0;"></i>
+                                                </div>
+                                                <h6 class="fw-bold">3. Request</h6>
+                                                <small class="text-muted">Choose medication and submit the refill request.</small>
+                                            </div>
+
+                                            <div class="col-md-3 text-center">
+                                                <div style="width:65px;height:65px;background:rgba(46,139,87,.12);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:auto auto 14px;">
+                                                    <i class="fas fa-check-circle" style="font-size:1.5rem;color:#2E8B57;"></i>
+                                                </div>
+                                                <h6 class="fw-bold">4. Checkout</h6>
+                                                <small class="text-muted">Approved refill medication becomes available for delivery.</small>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var refill in Model.RecentRefillRequests)
+                        {
+                            <div class="list-item">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div>
+                                        <strong>@refill.Product.Name</strong><br />
+                                        <small class="text-muted">
+                                            Quantity: @refill.RequestedQuantity |
+                                            Requested: @refill.RequestedAt.ToString("dd MMM yyyy")
+                                        </small>
+
+                                        @if (!string.IsNullOrWhiteSpace(refill.CustomerNote))
+                                        {
+                                            <br />
+                                            <small class="text-muted">
+                                                <i class="fas fa-comment"></i> @refill.CustomerNote
+                                            </small>
+                                        }
+                                    </div>
+
+                                    <div class="text-end">
+                                        <span class="badge-status @(refill.Status == ScalaPharmacy.Models.RefillRequestStatus.Approved ? "badge-approved" :
+                                                                refill.Status == ScalaPharmacy.Models.RefillRequestStatus.Pending ? "badge-pending" :
+                                                                refill.Status == ScalaPharmacy.Models.RefillRequestStatus.Completed ? "badge-completed" :
+                                                                refill.Status == ScalaPharmacy.Models.RefillRequestStatus.Cancelled ? "badge-cancelled" : "badge-rejected")">
+                                            @refill.Status
+                                        </span>
+
+                                        @if (!string.IsNullOrWhiteSpace(refill.StaffNote))
+                                        {
+                                            <br />
+                                            <small class="text-muted">
+                                                <i class="fas fa-reply-all"></i> @refill.StaffNote
+                                            </small>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="card-footer-custom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <a href="@Url.Action("Index", "Product")"
+                               class="btn btn-success fw-bold rounded-pill px-4"
+                               style="background:linear-gradient(135deg,#2E8B57,#198754);border:none;">
+                                <i class="fas fa-plus-circle me-2"></i> Create Request
+                            </a>
+
+                            <a href="@Url.Action("MyRequests", "RefillRequest")" class="btn-link-custom">
+                                View All Refill Requests <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header header-primary">
+                        <h5><i class="fas fa-headset me-2"></i>Recent Support Tickets</h5>
+                    </div>
+
+                    @if (Model.RecentTickets == null || !Model.RecentTickets.Any())
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-ticket-alt fa-3x mb-3 text-muted"></i>
+                            <p>No support tickets yet.</p>
+                            <a href="@Url.Action("Create", "Support")" class="btn-custom-primary">
+                                <i class="fas fa-plus-circle me-1"></i> Create Ticket
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var ticket in Model.RecentTickets)
+                        {
+                            <a href="@Url.Action("Details", "Support", new { id = ticket.Id })" class="list-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>@ticket.TicketNumber</strong><br />
+                                        <small><i class="fas fa-tag"></i> @ticket.Subject</small>
+                                    </div>
+
+                                    <span class="badge-status @(ticket.Status == ScalaPharmacy.Models.TicketStatus.Closed ? "badge-closed" : "badge-pending")">
+                                        @ticket.Status
+                                    </span>
+                                </div>
+                            </a>
+                        }
+
+                        <div class="card-footer-custom">
+                            <a href="@Url.Action("MyTickets", "Support")" class="btn-link-custom">
+                                View All <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

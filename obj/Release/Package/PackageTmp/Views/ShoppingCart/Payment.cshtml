@@ -1,0 +1,173 @@
+﻿@model ScalaPharmacy.Models.Order
+@{
+    ViewBag.Title = "Payment - Scala Pharmacy";
+}
+
+<style>
+    :root {
+        --pm-primary: #0B4F6C;
+        --pm-secondary: #1A6F8F;
+        --pm-dark: #162635;
+        --pm-muted: #7B8794;
+        --pm-bg: #F4F7FB;
+        --pm-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    body {
+        background: var(--pm-bg);
+    }
+
+    .payment-page {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .payment-hero {
+        background: linear-gradient(135deg,#0B4F6C,#1A6F8F);
+        padding: 35px;
+        border-radius: 25px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+        .payment-hero h2 {
+            font-weight: 900;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .payment-hero p {
+            opacity: .9;
+            margin-bottom: 0;
+        }
+
+    .payment-card {
+        background: white;
+        border-radius: 25px;
+        box-shadow: var(--pm-shadow);
+        border: none;
+        overflow: hidden;
+    }
+
+    .payment-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid #EEF2F7;
+        font-weight: 800;
+        color: var(--pm-dark);
+    }
+
+    .payment-body {
+        padding: 25px;
+    }
+
+    .summary-box {
+        background: linear-gradient(135deg,#F8FAFC,#EEF4F8);
+        padding: 20px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-weight: 500;
+    }
+
+    .summary-total {
+        font-size: 1.3rem;
+        font-weight: 900;
+        color: var(--pm-primary);
+    }
+
+    .method-card {
+        border: 2px solid #EEF2F7;
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 14px;
+        transition: .3s;
+        cursor: pointer;
+    }
+
+        .method-card:hover {
+            border-color: var(--pm-primary);
+            background: #F8FBFD;
+        }
+
+    .btn-pay {
+        background: linear-gradient(135deg,#0B4F6C,#1A6F8F);
+        border: none;
+        border-radius: 18px;
+        padding: 16px;
+        font-weight: 800;
+        width: 100%;
+        color: white;
+        box-shadow: 0 15px 30px rgba(11,79,108,0.2);
+    }
+
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+</style>
+
+<div class="payment-page">
+    <div class="payment-hero">
+        <h2><i class="fas fa-credit-card me-2"></i>Complete Payment</h2>
+        <p>Choose a payment method and complete your order securely.</p>
+    </div>
+
+    @using (Html.BeginForm("Payment", "ShoppingCart", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("id", Model.Id)
+
+        <div class="payment-card">
+            <div class="payment-header">Order Payment</div>
+            <div class="payment-body">
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Order Number</span>
+                        <span>@Model.OrderNumber</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>R @Model.SubTotal.ToString("N2")</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>VAT</span>
+                        <span>R @Model.TaxAmount.ToString("N2")</span>
+                    </div>
+                    <div class="summary-row d-flex justify-content-between">
+                        <span class="summary-total">Total</span>
+                        <span class="summary-total">R @Model.TotalAmount.ToString("N2")</span>
+                    </div>
+                </div>
+
+                <label class="method-card">
+                    <input type="radio" name="paymentMethod" value="Credit Card" class="me-2" />
+                    <strong>Pay with Card (Stripe)</strong>
+                    <div class="text-muted small mt-1">Secure online card payment through Stripe Checkout.</div>
+                </label>
+
+                <label class="method-card">
+                    <input type="radio" name="paymentMethod" value="EFT" class="me-2" />
+                    <strong>EFT</strong>
+                    <div class="text-muted small mt-1">Manual electronic funds transfer.</div>
+                </label>
+
+                <label class="method-card">
+                    <input type="radio" name="paymentMethod" value="Cash on Delivery" class="me-2" />
+                    <strong>Cash on Delivery</strong>
+                    <div class="text-muted small mt-1">Pay when your order is delivered.</div>
+                </label>
+
+                <button type="submit" class="btn-pay mt-3">
+                    <i class="fas fa-lock me-2"></i>Continue to Payment
+                </button>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,1138 @@
+﻿@model ScalaPharmacy.ViewModels.AdminDashboardViewModel
+@{
+    ViewBag.Title = "Admin Dashboard - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --primary: #0B4F6C;
+        --primary-dark: #073B52;
+        --primary-light: #1A6F8F;
+        --accent: #F4A261;
+        --success: #2E8B57;
+        --danger: #DC3545;
+        --warning: #F4A261;
+        --info: #0dcaf0;
+        --dark: #1B2A3A;
+        --gray: #6C757D;
+        --light: #F8F9FA;
+        --white: #FFFFFF;
+        --shadow-sm: 0 4px 20px rgba(0,0,0,0.05);
+        --shadow-md: 0 8px 30px rgba(0,0,0,0.1);
+        --radius-md: 16px;
+        --radius-lg: 24px;
+    }
+
+    body {
+        background: #F0F4F8;
+    }
+
+    .admin-dashboard {
+        padding: 24px;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    .welcome-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        margin-bottom: 28px;
+        color: white;
+        box-shadow: var(--shadow-md);
+    }
+
+    .welcome-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .welcome-subtitle {
+        color: rgba(255,255,255,0.88);
+    }
+
+    .quick-stats {
+        display: flex;
+        gap: 16px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .quick-stat-card {
+        background: rgba(255,255,255,0.15);
+        border-radius: var(--radius-md);
+        padding: 14px 24px;
+        text-align: center;
+        min-width: 120px;
+    }
+
+    .quick-stat-number {
+        font-size: 1.5rem;
+        font-weight: 900;
+    }
+
+    .quick-stat-label {
+        font-size: 0.72rem;
+        opacity: 0.85;
+    }
+
+    .quick-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 12px;
+        padding: 10px 18px;
+        color: white;
+        cursor: pointer;
+        font-weight: 700;
+        transition: 0.25s;
+    }
+
+        .action-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card,
+    .dashboard-card,
+    .revenue-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card {
+        padding: 24px;
+        transition: 0.25s;
+    }
+
+        .stat-card:hover,
+        .revenue-card:hover,
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .stat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: rgba(11,79,108,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 1.4rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--dark);
+    }
+
+    .stat-label {
+        color: var(--gray);
+        font-size: 0.82rem;
+        font-weight: 700;
+    }
+
+    .stat-change {
+        font-size: 0.7rem;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: rgba(46,139,87,0.12);
+        color: var(--success);
+        font-weight: 800;
+    }
+
+        .stat-change.negative {
+            background: rgba(220,53,69,0.12);
+            color: var(--danger);
+        }
+
+    .revenue-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 28px;
+    }
+
+    .revenue-card {
+        padding: 24px;
+        text-align: center;
+        transition: 0.25s;
+    }
+
+    .revenue-icon {
+        width: 52px;
+        height: 52px;
+        background: rgba(11,79,108,0.1);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+        color: var(--primary);
+        font-size: 1.3rem;
+    }
+
+    .revenue-amount {
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: var(--primary);
+        margin: 10px 0;
+    }
+
+    .dashboard-card {
+        margin-bottom: 28px;
+        overflow: hidden;
+        transition: 0.25s;
+    }
+
+    .card-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid #edf2f7;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+        .card-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--dark);
+        }
+
+            .card-header h3 i {
+                color: var(--primary);
+                margin-right: 8px;
+            }
+
+    .view-link {
+        color: var(--primary);
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 800;
+    }
+
+        .view-link:hover {
+            text-decoration: underline;
+        }
+
+    .admin-tile {
+        display: block;
+        height: 100%;
+        background: #F8F9FA;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        padding: 20px;
+        text-decoration: none;
+        color: var(--dark);
+        transition: 0.25s;
+    }
+
+        .admin-tile:hover {
+            background: white;
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+        .admin-tile i {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .admin-tile strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .admin-tile span {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+    .inventory-tile {
+        border-color: rgba(244,162,97,0.45);
+        background: linear-gradient(135deg, #fff, #fff8f2);
+    }
+
+        .inventory-tile i {
+            color: var(--warning);
+        }
+
+    .two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .alert-item {
+        padding: 16px 24px;
+        border-bottom: 1px solid #edf2f7;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 4px solid var(--warning);
+    }
+
+    .alert-item-name {
+        font-weight: 800;
+        color: var(--dark);
+    }
+
+    .alert-item-detail {
+        font-size: 0.75rem;
+        color: var(--gray);
+    }
+
+    .alert-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 800;
+    }
+
+    .badge-warning {
+        background: rgba(244,162,97,0.15);
+        color: var(--warning);
+    }
+
+    .table-custom,
+    .employee-table {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+        .table-custom th,
+        .employee-table th {
+            padding: 14px 20px;
+            background: #F8F9FA;
+            font-size: 0.78rem;
+            color: var(--gray);
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .table-custom td,
+        .employee-table td {
+            padding: 13px 20px;
+            vertical-align: middle;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .table-custom tr:hover,
+        .employee-table tr:hover {
+            background: #F8F9FA;
+        }
+
+    .status-badge,
+    .employee-badge,
+    .role-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 800;
+    }
+
+    .status-pending,
+    .badge-pending {
+        background: rgba(244,162,97,0.15);
+        color: var(--warning);
+    }
+
+    .status-delivered,
+    .status-approved,
+    .employee-active {
+        background: rgba(46,139,87,0.15);
+        color: var(--success);
+    }
+
+    .status-cancelled,
+    .status-rejected,
+    .employee-inactive {
+        background: rgba(220,53,69,0.15);
+        color: var(--danger);
+    }
+
+    .status-paid,
+    .status-confirmed {
+        background: rgba(13,202,240,0.15);
+        color: var(--info);
+    }
+
+    .role-pharmacist {
+        background: rgba(244,162,97,0.15);
+        color: var(--warning);
+    }
+
+    .role-manager {
+        background: rgba(13,202,240,0.15);
+        color: var(--info);
+    }
+
+    .role-cashier {
+        background: rgba(46,139,87,0.15);
+        color: var(--success);
+    }
+
+    .role-driver {
+        background: rgba(108,117,125,0.15);
+        color: var(--gray);
+    }
+
+    .role-admin {
+        background: rgba(220,53,69,0.15);
+        color: var(--danger);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 20px;
+        color: var(--gray);
+    }
+
+        .empty-state i {
+            font-size: 2.3rem;
+            margin-bottom: 12px;
+            opacity: 0.6;
+        }
+
+    @@media (max-width: 1200px) {
+        .stats-grid {
+            grid-template-columns: repeat(2,1fr);
+        }
+
+        .revenue-grid {
+            grid-template-columns: repeat(2,1fr);
+        }
+
+        .two-columns {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .admin-dashboard {
+            padding: 16px;
+        }
+
+        .stats-grid,
+        .revenue-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-actions {
+            justify-content: flex-start;
+            margin-top: 18px;
+        }
+    }
+</style>
+
+<div class="admin-dashboard">
+
+    @Html.AntiForgeryToken()
+
+    <div class="welcome-header">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="welcome-title">
+                    <i class="fas fa-user-shield me-2"></i>
+                    Good day, @User.Identity.Name.Split('@')[0]!
+                </div>
+
+                <div class="welcome-subtitle">
+                    Admin control centre for Scala Pharmacy operations, staff, stock, orders and approvals.
+                </div>
+
+                <div class="quick-stats">
+                    <div class="quick-stat-card">
+                        <div class="quick-stat-number">@Model.TotalOrders.ToString("N0")</div>
+                        <div class="quick-stat-label">Total Orders</div>
+                    </div>
+
+                    <div class="quick-stat-card">
+                        <div class="quick-stat-number">R @Model.TodayRevenue.ToString("N0")</div>
+                        <div class="quick-stat-label">Today Revenue</div>
+                    </div>
+
+                    <div class="quick-stat-card">
+                        <div class="quick-stat-number">@Model.PendingPrescriptions.ToString("N0")</div>
+                        <div class="quick-stat-label">Pending Rx</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="quick-actions">
+                    <div class="action-btn" onclick="location.href='@Url.Action("AddStaff", "ManageUsers")'">
+                        <i class="fas fa-user-plus"></i> Add Employee
+                    </div>
+
+                    <div class="action-btn" onclick="location.href='@Url.Action("ShiftManagement", "ManageUsers")'">
+                        <i class="fas fa-calendar-alt"></i> Manage Shifts
+                    </div>
+
+                    <div class="action-btn" onclick="location.href='@Url.Action("PlaceStockOrder", "Inventory")'">
+                        <i class="fas fa-truck-loading"></i> Place Stock Order
+                    </div>
+
+                    <div class="action-btn" onclick="location.href='@Url.Action("Index", "Report")'">
+                        <i class="fas fa-chart-line"></i> Reports
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <span class="stat-change">Customers</span>
+            </div>
+            <div class="stat-value">@Model.TotalCustomers.ToString("N0")</div>
+            <div class="stat-label">Total Customers</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                <span class="stat-change">Orders</span>
+            </div>
+            <div class="stat-value">@Model.TotalOrders.ToString("N0")</div>
+            <div class="stat-label">Total Orders</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon"><i class="fas fa-file-prescription"></i></div>
+                @if (Model.PendingPrescriptions > 0)
+                {
+                    <span class="stat-change negative">Action Needed</span>
+                }
+                else
+                {
+                    <span class="stat-change">All Good</span>
+                }
+            </div>
+            <div class="stat-value">@Model.PendingPrescriptions.ToString("N0")</div>
+            <div class="stat-label">Pending Prescriptions</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-header">
+                <div class="stat-icon"><i class="fas fa-headset"></i></div>
+                @if (Model.PendingTickets > 0)
+                {
+                    <span class="stat-change negative">Pending</span>
+                }
+                else
+                {
+                    <span class="stat-change">Resolved</span>
+                }
+            </div>
+            <div class="stat-value">@Model.PendingTickets.ToString("N0")</div>
+            <div class="stat-label">Open Support Tickets</div>
+        </div>
+    </div>
+
+    <div class="revenue-grid">
+        <div class="revenue-card">
+            <div class="revenue-icon"><i class="fas fa-calendar-day"></i></div>
+            <h6 class="text-muted mb-0">Today's Revenue</h6>
+            <div class="revenue-amount">R @Model.TodayRevenue.ToString("N2")</div>
+            <small class="text-muted">Updated from sales records</small>
+        </div>
+
+        <div class="revenue-card">
+            <div class="revenue-icon"><i class="fas fa-calendar-week"></i></div>
+            <h6 class="text-muted mb-0">This Week</h6>
+            <div class="revenue-amount">R @Model.WeekRevenue.ToString("N2")</div>
+            <small class="text-muted">Weekly pharmacy performance</small>
+        </div>
+
+        <div class="revenue-card">
+            <div class="revenue-icon"><i class="fas fa-calendar-alt"></i></div>
+            <h6 class="text-muted mb-0">This Month</h6>
+            <div class="revenue-amount">R @Model.MonthRevenue.ToString("N2")</div>
+            <small class="text-muted">Monthly pharmacy performance</small>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h3><i class="fas fa-toolbox"></i> Admin Management Centre</h3>
+            <span class="text-muted small">Main shortcuts for daily admin work</span>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("Suppliers", "Inventory")" class="admin-tile inventory-tile">
+                        <i class="fas fa-handshake"></i>
+                        <strong>Suppliers</strong>
+                        <span>Add, edit and manage medication suppliers</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("PlaceStockOrder", "Inventory")" class="admin-tile inventory-tile">
+                        <i class="fas fa-truck-loading"></i>
+                        <strong>Place Stock Order</strong>
+                        <span>Request medication stock from suppliers</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("StockOrders", "Inventory")" class="admin-tile inventory-tile">
+                        <i class="fas fa-boxes-stacked"></i>
+                        <strong>Stock Orders</strong>
+                        <span>Manage and receive supplier stock orders</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("Manage", "RefillRequest")" class="admin-tile inventory-tile">
+                        <i class="fas fa-prescription-bottle-medical"></i>
+                        <strong>Refill Requests</strong>
+                        <span>Approve or reject medication refill requests</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("Alerts", "Inventory")" class="admin-tile inventory-tile">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <strong>Expiry & Low Stock</strong>
+                        <span>Monitor stock levels and expiry warnings</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("Index", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-users"></i>
+                        <strong>Manage Users</strong>
+                        <span>Employees, pharmacists, admins and roles</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("AddStaff", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-user-plus"></i>
+                        <strong>Add Employee</strong>
+                        <span>Create a new staff profile</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("AddDriver", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-truck"></i>
+                        <strong>Add Driver</strong>
+                        <span>Create a new driver profile</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("AddPharmacist", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-user-md"></i>
+                        <strong>Add Pharmacist</strong>
+                        <span>Register pharmacy professionals</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("ShiftManagement", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-calendar-alt"></i>
+                        <strong>Manage Shifts</strong>
+                        <span>Create and assign work shifts</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("LeaveRequests", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-calendar-check"></i>
+                        <strong>Leave Requests</strong>
+                        <span>Approve or reject staff leave</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("ShiftSwapRequests", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-exchange-alt"></i>
+                        <strong>Shift Swaps</strong>
+                        <span>Review shift swap requests</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("AttendanceManagement", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-clock"></i>
+                        <strong>Attendance</strong>
+                        <span>Clock-ins, late arrivals and overtime</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("Index", "Payroll")" class="admin-tile">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <strong>Payroll</strong>
+                        <span>Salaries, deductions and payslips</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("Index", "Inventory")" class="admin-tile">
+                        <i class="fas fa-boxes"></i>
+                        <strong>Inventory</strong>
+                        <span>Products, batches and stock levels</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("AddStock", "Inventory")" class="admin-tile">
+                        <i class="fas fa-plus-circle"></i>
+                        <strong>Add Stock</strong>
+                        <span>Capture new inventory batches manually</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("Pending", "Prescription")" class="admin-tile">
+                        <i class="fas fa-file-prescription"></i>
+                        <strong>Prescriptions</strong>
+                        <span>Review uploaded prescriptions</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("AllOrders", "Order")" class="admin-tile">
+                        <i class="fas fa-shopping-cart"></i>
+                        <strong>Orders</strong>
+                        <span>Process and track customer orders</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("AllTickets", "Support")" class="admin-tile">
+                        <i class="fas fa-headset"></i>
+                        <strong>Support Tickets</strong>
+                        <span>Handle customer support issues</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("Index", "Report")" class="admin-tile">
+                        <i class="fas fa-chart-line"></i>
+                        <strong>Reports</strong>
+                        <span>Sales, stock, payroll and staff reports</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("IncidentReports", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        <strong>Incident Reports</strong>
+                        <span>Review workplace incidents</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("OvertimeRequests", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-business-time"></i>
+                        <strong>Overtime Requests</strong>
+                        <span>Approve or reject overtime</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("AttendanceQr", "ManageUsers")" class="admin-tile">
+                        <i class="fas fa-qrcode"></i>
+                        <strong>Attendance QR</strong>
+                        <span>Generate staff clock-in QR code</span>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="@Url.Action("Index", "Home")" class="admin-tile">
+                        <i class="fas fa-store"></i>
+                        <strong>View Storefront</strong>
+                        <span>Open the customer-facing website</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="two-columns">
+
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h3>
+                <a href="@Url.Action("Alerts", "Inventory")" class="view-link">View All</a>
+            </div>
+
+            <div class="alert-list">
+                @if (Model.LowStockAlerts == null || !Model.LowStockAlerts.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <p>All items are well stocked</p>
+                    </div>
+                }
+                else
+                {
+                    foreach (var item in Model.LowStockAlerts.Take(5))
+                    {
+                        <div class="alert-item">
+                            <div>
+                                <div class="alert-item-name">@item.ProductName</div>
+                                <div class="alert-item-detail">Batch: @item.BatchNumber</div>
+                            </div>
+                            <div class="text-end">
+                                <span class="alert-badge badge-warning">@item.AvailableQuantity left</span>
+                                <div class="alert-item-detail mt-1">Exp: @item.ExpiryDate.ToString("dd MMM yyyy")</div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h3><i class="fas fa-clock"></i> Recent Orders</h3>
+                <a href="@Url.Action("AllOrders", "Order")" class="view-link">View All</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.RecentOrders == null || !Model.RecentOrders.Any())
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No recent orders found</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var order in Model.RecentOrders.Take(6))
+                            {
+                                <tr onclick="location.href='@Url.Action("Details", "Order", new { id = order.OrderId })'">
+                                    <td><strong>#@order.OrderNumber</strong></td>
+                                    <td>@order.CustomerName</td>
+                                    <td>R @order.Amount.ToString("N2")</td>
+                                    <td>
+                                        <span class="status-badge status-@order.Status.ToLower()">@order.Status</span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h3><i class="fas fa-headset"></i> Recent Support Tickets</h3>
+            <a href="@Url.Action("AllTickets", "Support")" class="view-link">View All</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-custom">
+                <thead>
+                    <tr>
+                        <th>Ticket #</th>
+                        <th>Customer</th>
+                        <th>Subject</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.RecentTickets == null || !Model.RecentTickets.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">No support tickets found</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var ticket in Model.RecentTickets.Take(5))
+                        {
+                            <tr>
+                                <td><strong>#@ticket.TicketNumber</strong></td>
+                                <td>@ticket.CustomerName</td>
+                                <td>@ticket.Subject</td>
+                                <td>
+                                    <span class="status-badge status-@ticket.Status.ToString().ToLower()">@ticket.Status</span>
+                                </td>
+                                <td>@ticket.CreatedAt.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <a href="@Url.Action("Details", "Support", new { id = ticket.TicketId })" class="btn btn-sm btn-outline-primary">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h3><i class="fas fa-users"></i> Recent Employees</h3>
+            <a href="@Url.Action("Index", "ManageUsers")?role=Employee" class="view-link">View All</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="employee-table">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Role</th>
+                        <th>Contact</th>
+                        <th>Hire Date</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentEmployees">
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <div class="spinner-border text-primary"></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-body p-4">
+            <div class="row text-center g-4">
+                <div class="col-md-3">
+                    <i class="fas fa-user-md fa-2x mb-2" style="color: var(--primary);"></i>
+                    <h5 class="mb-0">@Model.TotalPharmacists</h5>
+                    <small class="text-muted">Total Pharmacists</small>
+                    <div class="mt-2">
+                        <a href="@Url.Action("AddPharmacist", "ManageUsers")" class="btn btn-sm btn-primary">Add New</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <i class="fas fa-users fa-2x mb-2" style="color: var(--primary);"></i>
+                    <h5 class="mb-0" id="totalEmployees">0</h5>
+                    <small class="text-muted">Total Employees</small>
+                    <div class="mt-2">
+                        <a href="@Url.Action("AddStaff", "ManageUsers")" class="btn btn-sm btn-primary">Add Employee</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <i class="fas fa-boxes-stacked fa-2x mb-2" style="color: var(--primary);"></i>
+                    <h5 class="mb-0">Stock</h5>
+                    <small class="text-muted">Stock Orders & Receiving</small>
+                    <div class="mt-2">
+                        <a href="@Url.Action("StockOrders", "Inventory")" class="btn btn-sm btn-outline-primary">View Stock Orders</a>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <i class="fas fa-prescription-bottle-medical fa-2x mb-2" style="color: var(--primary);"></i>
+                    <h5 class="mb-0">Refills</h5>
+                    <small class="text-muted">Customer Refill Requests</small>
+                    <div class="mt-2">
+                        <a href="@Url.Action("RefillRequests", "Inventory")" class="btn btn-sm btn-outline-primary">Review Refills</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            loadRecentEmployees();
+            loadTotalEmployees();
+        });
+
+        function loadRecentEmployees() {
+            $.get('@Url.Action("GetRecentEmployees", "ManageUsers")', function (data) {
+                var html = '';
+
+                if (!data || data.length === 0) {
+                    html = '<tr><td colspan="6" class="text-center py-4 text-muted">No employees found</td></tr>';
+                } else {
+                    $.each(data, function (i, emp) {
+                        var statusClass = emp.IsActive ? 'employee-active' : 'employee-inactive';
+                        var statusText = emp.IsActive ? 'Active' : 'Inactive';
+                        var roleClass = getRoleClass(emp.Role);
+
+                        html += `<tr>
+                            <td onclick="location.href='@Url.Action("Edit", "ManageUsers")/${emp.UserId}'">
+                                <strong>${emp.FirstName} ${emp.LastName}</strong><br />
+                                <small class="text-muted">${emp.Email}</small>
+                            </td>
+
+                            <td onclick="location.href='@Url.Action("Edit", "ManageUsers")/${emp.UserId}'">
+                                <span class="role-badge ${roleClass}">${emp.Role}</span>
+                            </td>
+
+                            <td onclick="location.href='@Url.Action("Edit", "ManageUsers")/${emp.UserId}'">
+                                <i class="fas fa-phone me-1"></i>${emp.PhoneNumber || 'N/A'}<br />
+                                <i class="fas fa-id-card me-1"></i>${emp.SouthAfricanID || 'N/A'}
+                            </td>
+
+                            <td onclick="location.href='@Url.Action("Edit", "ManageUsers")/${emp.UserId}'">
+                                ${emp.HireDate ? new Date(emp.HireDate).toLocaleDateString() : 'N/A'}
+                            </td>
+
+                            <td onclick="location.href='@Url.Action("Edit", "ManageUsers")/${emp.UserId}'">
+                                <span class="employee-badge ${statusClass}">${statusText}</span>
+                            </td>
+
+                            <td>
+                                <div class="btn-group">
+                                    <a href="@Url.Action("Edit", "ManageUsers")/${emp.UserId}" class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+
+                                    <button class="btn btn-sm btn-outline-danger" onclick="event.stopPropagation(); deleteEmployee('${emp.UserId}', '${emp.FirstName} ${emp.LastName}')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>`;
+                    });
+                }
+
+                $('#recentEmployees').html(html);
+            }).fail(function () {
+                $('#recentEmployees').html('<tr><td colspan="6" class="text-center py-4 text-danger">Could not load employees</td></tr>');
+            });
+        }
+
+        function loadTotalEmployees() {
+            $.get('@Url.Action("GetTotalEmployees", "ManageUsers")', function (data) {
+                $('#totalEmployees').text(data);
+            }).fail(function () {
+                $('#totalEmployees').text('0');
+            });
+        }
+
+        function getRoleClass(role) {
+            switch (role) {
+                case 'Pharmacist':
+                    return 'role-pharmacist';
+                case 'Manager':
+                    return 'role-manager';
+                case 'Cashier':
+                    return 'role-cashier';
+                case 'Driver':
+                    return 'role-driver';
+                case 'Admin':
+                    return 'role-admin';
+                default:
+                    return '';
+            }
+        }
+
+        function deleteEmployee(userId, name) {
+            if (!confirm(`Are you sure you want to delete ${name}?`)) {
+                return;
+            }
+
+            $.post('@Url.Action("DeleteEmployee", "ManageUsers")', {
+                id: userId,
+                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+            }, function (result) {
+                if (result.success) {
+                    loadRecentEmployees();
+                    loadTotalEmployees();
+                    showToast(result.message, 'success');
+                } else {
+                    showToast(result.message, 'error');
+                }
+            }).fail(function () {
+                showToast('Could not delete employee.', 'error');
+            });
+        }
+
+        function showToast(message, type) {
+            var bgColor = type === 'success' ? '#2E8B57' : '#E76F51;
+
+            var toast = `
+                <div class="position-fixed bottom-0 end-0 p-3 dashboard-toast" style="z-index: 9999">
+                    <div class="toast show" role="alert" style="background: ${bgColor}; color: white; border-radius: 12px; padding: 12px 20px;">
+                        <div class="d-flex align-items-center">
+                            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>
+                            <span>${message}</span>
+                            <button type="button" class="btn-close btn-close-white ms-3" onclick="$(this).closest('.dashboard-toast').remove();"></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            $('body').append(toast);
+
+            setTimeout(function () {
+                $('.dashboard-toast').fadeOut(function () {
+                    $(this).remove();
+                });
+            }, 3000);
+        }
+    </script>
+}

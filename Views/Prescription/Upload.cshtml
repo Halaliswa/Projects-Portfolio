@@ -1,0 +1,177 @@
+﻿<!-- Views/Prescription/Upload.cshtml -->
+@model ScalaPharmacy.ViewModels.UploadPrescriptionViewModel
+@{
+    ViewBag.Title = "Upload Prescription";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .upload-wrapper {
+        max-width: 950px;
+        margin: 0 auto;
+        padding: 25px 10px;
+    }
+
+    .upload-hero {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+        border-radius: 26px;
+        padding: 32px;
+        margin-bottom: 25px;
+        box-shadow: 0 18px 45px rgba(11, 79, 108, 0.18);
+    }
+
+    .upload-card {
+        background: white;
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+        border: 1px solid rgba(11,79,108,0.08);
+    }
+
+    .form-control {
+        border-radius: 14px;
+        padding: 12px 15px;
+        border: 2px solid #E2E8F0;
+    }
+
+        .form-control:focus {
+            border-color: #0B4F6C;
+            box-shadow: none;
+        }
+
+    .file-box {
+        border: 2px dashed #0B4F6C;
+        border-radius: 20px;
+        padding: 25px;
+        background: rgba(11,79,108,0.04);
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+        .file-box i {
+            font-size: 44px;
+            color: #0B4F6C;
+            margin-bottom: 12px;
+        }
+
+    .info-box {
+        background: #EEF4F8;
+        border-left: 5px solid #0B4F6C;
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 22px;
+    }
+
+    .btn-upload {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+        border: none;
+        border-radius: 14px;
+        padding: 13px 22px;
+        font-weight: 800;
+    }
+
+        .btn-upload:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-back {
+        border-radius: 14px;
+        padding: 13px 22px;
+        font-weight: 700;
+    }
+</style>
+
+<div class="upload-wrapper">
+
+    <div class="upload-hero">
+        <h2 class="fw-bold mb-2">
+            <i class="fas fa-file-prescription me-2"></i>
+            Upload Prescription
+        </h2>
+        <p class="mb-0 opacity-75">
+            Upload a clear prescription so a pharmacist can review it and link it to the correct medication.
+        </p>
+    </div>
+
+    <div class="upload-card">
+        <div class="info-box">
+            <strong>
+                <i class="fas fa-info-circle me-1"></i>
+                Important:
+            </strong>
+            Please upload a clear image or PDF of your prescription. Supported formats are JPG, PNG, and PDF. Maximum file size is 5MB.
+        </div>
+
+        @using (Html.BeginForm("Upload", "Prescription", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+            <div class="file-box">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h5 class="fw-bold">Select Prescription File</h5>
+                <p class="text-muted mb-3">JPG, PNG, or PDF only</p>
+
+                <input type="file"
+                       name="PrescriptionFile"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.pdf"
+                       required />
+
+                @Html.ValidationMessageFor(m => m.PrescriptionFile, "", new { @class = "text-danger d-block mt-2" })
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(m => m.DoctorName, new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(m => m.DoctorName, new
+                    {
+                        @class = "form-control",
+                        placeholder = "Doctor name"
+                    })
+                    @Html.ValidationMessageFor(m => m.DoctorName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(m => m.PracticeNumber, new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(m => m.PracticeNumber, new
+                    {
+                        @class = "form-control",
+                        placeholder = "Practice number"
+                    })
+                    @Html.ValidationMessageFor(m => m.PracticeNumber, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="mb-4">
+                @Html.LabelFor(m => m.Notes, new { @class = "form-label fw-bold" })
+                @Html.TextAreaFor(m => m.Notes, new
+                {
+                    @class = "form-control",
+                    rows = 4,
+                    placeholder = "Example: Repeat medication, dosage instruction, or anything the pharmacist must know..."
+                })
+                @Html.ValidationMessageFor(m => m.Notes, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="submit" class="btn-upload">
+                    <i class="fas fa-upload me-2"></i>
+                    Upload Prescription
+                </button>
+
+                <a href="@Url.Action("MyPrescriptions", "Prescription")" class="btn btn-outline-secondary btn-back">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Back
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

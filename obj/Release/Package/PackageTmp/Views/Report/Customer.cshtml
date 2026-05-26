@@ -1,0 +1,70 @@
+﻿<!-- Views/Report/Customer.cshtml -->
+@model IEnumerable<dynamic>
+@{
+    ViewBag.Title = "Customer Report - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .report-container {
+        padding: 20px;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #0B4F6C 0%, #1A6F8F 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+    }
+
+    .customer-table {
+        background: rgba(255,255,255,0.95);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(11,79,108,0.15);
+    }
+
+        .customer-table th {
+            background: rgba(11,79,108,0.05);
+            padding: 12px;
+        }
+
+        .customer-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+    .btn-export {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        color: white;
+        font-weight: 600;
+    }
+</style>
+
+<div class="report-container">
+    <div class="report-header">
+        <h2><i class="fas fa-users me-2"></i>Customer Report</h2>
+        <p>Customer insights and purchasing behavior</p>
+    </div>
+
+    <div class="customer-table">
+        <table class="table mb-0">
+            <thead><tr><th>Customer</th><th>Email</th><th>Total Orders</th><th>Total Spent</th><th>Registered</th></tr></thead>
+            <tbody>
+                @foreach (var customer in Model)
+                {
+                    <tr><td>@customer.Customer.FirstName @customer.Customer.LastName</td><td>@customer.Customer.Email</td><td>@customer.TotalOrders</td><td>R @customer.TotalSpent.ToString("N2")</td><td>@customer.Customer.CreatedAt.ToString("dd MMM yyyy")</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="action-buttons mt-3 text-end">
+        <a href="@Url.Action("ExportCustomer")" class="btn-export"><i class="fas fa-download me-2"></i>Export to CSV</a>
+        <a href="@Url.Action("Index")" class="btn-export" style="background: #6C757D;"><i class="fas fa-arrow-left me-2"></i>Back</a>
+    </div>
+</div>

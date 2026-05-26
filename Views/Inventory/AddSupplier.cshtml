@@ -1,0 +1,59 @@
+﻿@model ScalaPharmacy.Models.Supplier
+@{
+    ViewBag.Title = "Add Supplier";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm rounded-4 mx-auto" style="max-width:750px;">
+        <div class="card-header text-white" style="background:linear-gradient(135deg,#0B4F6C,#1A6F8F);">
+            <h3 class="mb-0">
+                <i class="fas fa-handshake me-2"></i>Add Supplier
+            </h3>
+        </div>
+
+        <div class="card-body p-4">
+            @using (Html.BeginForm("AddSupplier", "Inventory", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Supplier Name</label>
+                    @Html.TextBoxFor(m => m.SupplierName, new { @class = "form-control", required = "required" })
+                    @Html.ValidationMessageFor(m => m.SupplierName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Contact Person</label>
+                    @Html.TextBoxFor(m => m.ContactPerson, new { @class = "form-control" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Phone Number</label>
+                    @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email Address</label>
+                    @Html.TextBoxFor(m => m.EmailAddress, new { @class = "form-control", type = "email" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Address</label>
+                    @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = 3 })
+                </div>
+
+                <button type="submit" class="btn text-white fw-bold w-100" style="background:#0B4F6C;">
+                    <i class="fas fa-save me-2"></i>Save Supplier
+                </button>
+
+                <div class="text-center mt-3">
+                    <a href="@Url.Action("Suppliers", "Inventory")">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Suppliers
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

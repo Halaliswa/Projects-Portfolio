@@ -1,0 +1,1297 @@
+﻿<!-- Views/Driver/Dashboard.cshtml -->
+@model dynamic
+@{
+    ViewBag.Title = "Driver Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --primary: #0B4F6C;
+        --primary-dark: #073B52;
+        --primary-light: #1A6F8F;
+        --success: #2E8B57;
+        --danger: #E76F51;
+        --warning: #F4A261;
+        --dark: #1B2A3A;
+        --gray: #6C757D;
+        --soft: #EEF4F8;
+        --shadow: 0 18px 45px rgba(11, 79, 108, 0.12);
+    }
+
+    .driver-dashboard {
+        padding: 30px 10px;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    .hero-card {
+        background: radial-gradient(circle at top right, rgba(244,162,97,.35), transparent 32%), linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+        color: white;
+        border-radius: 30px;
+        padding: 34px;
+        margin-bottom: 28px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+        font-weight: 900;
+        margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+        opacity: .92;
+        margin-bottom: 0;
+        font-weight: 500;
+    }
+
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 50px;
+        font-weight: 900;
+        font-size: .85rem;
+        background: rgba(255,255,255,.18);
+        border: 1px solid rgba(255,255,255,.25);
+    }
+
+    .status-available {
+        background: rgba(46,139,87,.95);
+    }
+
+    .status-delivering {
+        background: rgba(244,162,97,.95);
+    }
+
+    .status-offline {
+        background: rgba(108,117,125,.95);
+    }
+
+    .btn-white {
+        background: white;
+        color: var(--primary);
+        border: none;
+        border-radius: 14px;
+        padding: 11px 18px;
+        font-weight: 900;
+        box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    }
+
+    .gps-card,
+    .stat-card,
+    .delivery-card,
+    .empty-box {
+        background: rgba(255,255,255,.96);
+        border: 1px solid rgba(11,79,108,.08);
+        box-shadow: var(--shadow);
+    }
+
+    .gps-card {
+        border-radius: 24px;
+        padding: 20px 24px;
+        margin-bottom: 28px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .gps-title {
+        font-weight: 900;
+        color: var(--dark);
+    }
+
+    .gps-text {
+        color: var(--gray);
+        font-size: .9rem;
+        margin-top: 4px;
+    }
+
+    .gps-dot {
+        width: 12px;
+        height: 12px;
+        background: var(--danger);
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+    }
+
+        .gps-dot.active {
+            background: var(--success);
+            box-shadow: 0 0 0 6px rgba(46,139,87,.13);
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        border-radius: 24px;
+        padding: 24px;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 18px;
+        background: rgba(11,79,108,.1);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        font-size: 1.25rem;
+    }
+
+    .stat-value {
+        font-size: 1.9rem;
+        font-weight: 900;
+        color: var(--dark);
+    }
+
+    .stat-label {
+        margin-top: 6px;
+        color: var(--gray);
+        font-size: .82rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .section-title {
+        font-size: 1.15rem;
+        font-weight: 900;
+        color: var(--dark);
+        margin: 28px 0 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .delivery-card {
+        border-radius: 26px;
+        padding: 24px;
+        margin-bottom: 18px;
+    }
+
+    .order-number {
+        font-size: 1.15rem;
+        font-weight: 900;
+        color: var(--dark);
+    }
+
+    .customer-name {
+        color: var(--gray);
+        font-weight: 800;
+        margin-top: 5px;
+    }
+
+    .info-line {
+        color: var(--gray);
+        margin-bottom: 9px;
+        font-size: .92rem;
+    }
+
+        .info-line i {
+            color: var(--primary);
+            width: 22px;
+        }
+
+    .delivery-meta {
+        background: var(--soft);
+        border-radius: 18px;
+        padding: 14px;
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        text-align: center;
+    }
+
+    .meta-label {
+        color: var(--gray);
+        font-size: .72rem;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .meta-value {
+        color: var(--dark);
+        font-weight: 900;
+        margin-top: 4px;
+    }
+
+    .tracking-progress {
+        display: flex;
+        justify-content: space-between;
+        margin: 18px 0;
+    }
+
+    .tracking-step {
+        text-align: center;
+        flex: 1;
+        color: var(--gray);
+        font-size: .75rem;
+        font-weight: 900;
+    }
+
+    .step-icon {
+        width: 44px;
+        height: 44px;
+        background: #E2E8F0;
+        color: var(--gray);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+    }
+
+    .tracking-step.completed .step-icon {
+        background: var(--success);
+        color: white;
+    }
+
+    .tracking-step.active .step-icon {
+        background: var(--primary);
+        color: white;
+        animation: pulse 1.5s infinite;
+    }
+
+    @@keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(11,79,108,.35);
+        }
+
+        70% {
+            box-shadow: 0 0 0 10px rgba(11,79,108,0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(11,79,108,0);
+        }
+    }
+
+    .btn-action {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        color: white;
+        border: none;
+        border-radius: 14px;
+        padding: 10px 16px;
+        font-weight: 900;
+        margin: 4px;
+    }
+
+    .btn-nav {
+        background: linear-gradient(135deg, #198754, #2E8B57);
+    }
+
+    .btn-nav-active {
+        background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+        animation: pulse 1.2s infinite;
+    }
+
+    .btn-issue {
+        background: linear-gradient(135deg, var(--danger), #c82333);
+    }
+
+    .delivered-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #198754, #2E8B57);
+        color: white;
+        padding: 13px 18px;
+        border-radius: 14px;
+        font-weight: 900;
+    }
+
+    .empty-box {
+        border-radius: 24px;
+        padding: 38px;
+        text-align: center;
+        color: var(--gray);
+    }
+
+        .empty-box i {
+            font-size: 2.4rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+    .map-modal-map {
+        height: 500px;
+        width: 100%;
+        border-radius: 18px;
+    }
+
+    .map-directions-panel {
+        max-height: 300px;
+        overflow-y: auto;
+        background: var(--soft);
+        border-radius: 16px;
+        padding: 15px;
+        margin-top: 15px;
+    }
+
+    .distance-card {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        color: white;
+        border-radius: 18px;
+        padding: 16px;
+        margin-top: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .distance-value,
+    .eta-value {
+        font-size: 24px;
+        font-weight: 900;
+    }
+
+    .live-tracking-badge {
+        background: #dc3545;
+        color: white;
+        border-radius: 20px;
+        padding: 6px 13px;
+        font-size: .75rem;
+        font-weight: 900;
+        animation: pulse 1s infinite;
+    }
+
+    @@media (max-width: 992px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .delivery-meta {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-card {
+            text-align: center;
+        }
+
+        .hero-actions {
+            text-align: center !important;
+            margin-top: 18px;
+        }
+    }
+</style>
+
+<div class="driver-dashboard">
+
+    @Html.AntiForgeryToken()
+
+    <div class="hero-card">
+        <div class="row align-items-center position-relative">
+            <div class="col-md-7">
+                <div class="hero-title">
+                    <i class="fas fa-truck-fast me-2"></i>Driver Command Centre
+                </div>
+                <p class="hero-subtitle">Track assigned deliveries, live movement, route distance, and secure delivery-code confirmation.</p>
+            </div>
+
+            <div class="col-md-5 text-end hero-actions">
+                <div id="driverStatusBadge" class="status-pill status-offline">
+                    <i class="fas fa-circle"></i> Loading...
+                </div>
+
+                <button class="btn-white ms-2 mt-2" onclick="toggleDriverStatus()">
+                    <i class="fas fa-power-off me-1"></i> Toggle Status
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="gps-card">
+        <div>
+            <div class="gps-title">
+                <span id="gpsDot" class="gps-dot"></span>
+                Live GPS Tracking
+            </div>
+            <div id="gpsText" class="gps-text">GPS not started yet.</div>
+        </div>
+
+        <div>
+            <button class="btn btn-success rounded-4 fw-bold" onclick="startGpsTracking()">
+                <i class="fas fa-location-crosshairs me-1"></i> Start GPS
+            </button>
+            <button class="btn btn-outline-secondary rounded-4 fw-bold" onclick="stopGpsTracking()">
+                <i class="fas fa-location-slash me-1"></i> Stop
+            </button>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+            <div id="todayDeliveries" class="stat-value">0</div>
+            <div class="stat-label">Today’s Deliveries</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+            <div id="totalEarnings" class="stat-value">R0</div>
+            <div class="stat-label">Total Earnings</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div id="completedDeliveries" class="stat-value">0</div>
+            <div class="stat-label">Completed Deliveries</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-road"></i></div>
+            <div id="kmDriven" class="stat-value">0</div>
+            <div class="stat-label">KM Driven</div>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <i class="fas fa-route"></i> Current Delivery
+        <span id="liveTrackingBadge" class="live-tracking-badge ms-2" style="display:none;">
+            <i class="fas fa-satellite-dish me-1"></i> LIVE TRACKING ACTIVE
+        </span>
+    </div>
+
+    <div id="currentDeliveryContent">
+        <div class="empty-box">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-3">Loading current delivery...</p>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <i class="fas fa-clock"></i> Pending Deliveries
+    </div>
+
+    <div id="pendingDeliveriesList">
+        <div class="empty-box">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-3">Loading pending deliveries...</p>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mapModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content rounded-5 border-0 shadow-lg">
+            <div class="modal-header" style="background: linear-gradient(135deg, #0B4F6C, #1A6F8F); color: white;">
+                <h5 class="modal-title fw-bold">
+                    <i class="fas fa-map-marked-alt me-2"></i>
+                    Live Navigation - <span id="modalOrderNumber"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="stopLiveNavigation()"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                <div id="embeddedMap" class="map-modal-map"></div>
+
+                <div class="distance-card" id="distanceCard">
+                    <div>
+                        <i class="fas fa-road me-2"></i> Distance:
+                        <span class="distance-value" id="distanceKm">--</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-clock me-2"></i> ETA:
+                        <span class="eta-value" id="etaTime">--</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-chart-line me-2"></i> Progress:
+                        <span id="progressPercent">0</span>%
+                    </div>
+                </div>
+
+                <div class="map-directions-panel" id="directionsPanel">
+                    <div class="text-center text-muted">
+                        <i class="fas fa-compass me-1"></i>
+                        Calculating route and starting live navigation...
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary rounded-4 fw-bold" data-bs-dismiss="modal" onclick="stopLiveNavigation()">
+                    <i class="fas fa-times me-1"></i> Close Navigation
+                </button>
+
+                <button type="button" class="btn btn-success rounded-4 fw-bold" id="completeDeliveryBtn" onclick="completeDeliveryFromNav()" style="display:none;">
+                    <i class="fas fa-check-double me-1"></i> Complete Delivery
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        let gpsWatchId = null;
+        let latestLatitude = null;
+        let latestLongitude = null;
+
+        let map = null;
+        let driverMarker = null;
+        let destinationMarker = null;
+        let currentRoute = null;
+
+        let currentDestination = null;
+        let liveTrackingInterval = null;
+        let currentDeliveryId = null;
+        let isNavigating = false;
+
+        let latestDistanceKm = null;
+        let initialDistanceKm = null;
+        let deliveryCompletionWarningDistanceKm = 0.25;
+
+        $(document).ready(function () {
+            loadDriverDashboard();
+            startGpsTracking();
+            setInterval(loadDriverDashboard, 30000);
+        });
+
+        function loadDriverDashboard() {
+            loadDriverStats();
+            loadCurrentDelivery();
+            loadPendingDeliveries();
+        }
+
+        function loadDriverStats() {
+            $.get('@Url.Action("GetDriverStats", "Driver")', function (data) {
+                if (!data || data.success === false) return;
+
+                $('#todayDeliveries').text(data.todayDeliveries || 0);
+                $('#totalEarnings').text('R' + Number(data.totalEarnings || 0).toFixed(2));
+                $('#completedDeliveries').text(data.completedDeliveries || 0);
+                $('#kmDriven').text(Number(data.kmDriven || 0).toFixed(1));
+
+                updateStatusBadge(data.status, data.isOnline);
+
+                if (data.latitude && data.longitude && !latestLatitude && !latestLongitude) {
+                    latestLatitude = data.latitude;
+                    latestLongitude = data.longitude;
+                }
+            });
+        }
+
+        function updateStatusBadge(status, isOnline) {
+            $('#driverStatusBadge').removeClass('status-available status-delivering status-offline');
+
+            if (!isOnline || status === 'Offline') {
+                $('#driverStatusBadge').addClass('status-offline').html('<i class="fas fa-circle"></i> Offline');
+            }
+            else if (status === 'OnDelivery') {
+                $('#driverStatusBadge').addClass('status-delivering').html('<i class="fas fa-truck"></i> On Delivery');
+            }
+            else {
+                $('#driverStatusBadge').addClass('status-available').html('<i class="fas fa-circle"></i> Available');
+            }
+        }
+
+        function startGpsTracking() {
+            if (!navigator.geolocation) {
+                $('#gpsText').text('GPS is not supported by this browser.');
+                showToast('GPS is not supported by this browser.', 'error');
+                return;
+            }
+
+            if (gpsWatchId !== null) return;
+
+            $('#gpsText').text('Requesting GPS permission...');
+
+            gpsWatchId = navigator.geolocation.watchPosition(
+                function (position) {
+                    latestLatitude = position.coords.latitude;
+                    latestLongitude = position.coords.longitude;
+
+                    $('#gpsDot').addClass('active');
+                    $('#gpsText').text('GPS active | Lat: ' + latestLatitude.toFixed(5) + ', Lng: ' + latestLongitude.toFixed(5));
+
+                    updateLocation(latestLatitude, latestLongitude);
+                    updateDriverMarker(latestLatitude, latestLongitude);
+
+                    if (isNavigating && currentDestination) {
+                        updateLiveRoute();
+                    }
+                },
+                function (error) {
+                    $('#gpsDot').removeClass('active');
+                    $('#gpsText').text('GPS error: ' + error.message);
+                },
+                {
+                    enableHighAccuracy: true,
+                    maximumAge: 2000,
+                    timeout: 15000
+                }
+            );
+        }
+
+        function stopGpsTracking() {
+            if (gpsWatchId !== null) {
+                navigator.geolocation.clearWatch(gpsWatchId);
+                gpsWatchId = null;
+                $('#gpsDot').removeClass('active');
+                $('#gpsText').text('GPS tracking stopped.');
+            }
+        }
+
+        function updateLocation(latitude, longitude) {
+            $.ajax({
+                url: '@Url.Action("UpdateLocation", "Driver")',
+                type: 'POST',
+                data: {
+                    latitude: latitude,
+                    longitude: longitude
+                }
+            });
+        }
+
+        function updateDriverMarker(latitude, longitude) {
+            if (!map) return;
+
+            var position = [latitude, longitude];
+
+            var driverIcon = L.divIcon({
+                className: 'driver-live-pin',
+                html: `
+                    <div style="
+                        width: 24px;
+                        height: 24px;
+                        background: #0B4F6C;
+                        border: 4px solid white;
+                        border-radius: 50%;
+                        box-shadow: 0 0 0 7px rgba(11,79,108,0.25);
+                    "></div>
+                `,
+                iconSize: [24, 24],
+                iconAnchor: [12, 12]
+            });
+
+            if (!driverMarker) {
+                driverMarker = L.marker(position, { icon: driverIcon }).addTo(map).bindPopup('Driver Live Location');
+            } else {
+                driverMarker.setLatLng(position);
+            }
+        }
+
+        function loadCurrentDelivery() {
+            $.get('@Url.Action("GetCurrentDelivery", "Driver")', function (data) {
+                if (!data) {
+                    $('#currentDeliveryContent').html(`
+                        <div class="empty-box">
+                            <i class="fas fa-truck-loading"></i>
+                            <h5 class="fw-bold">No active delivery</h5>
+                            <p>You currently have no delivery in progress.</p>
+                        </div>
+                    `);
+                    $('#liveTrackingBadge').hide();
+                    return;
+                }
+
+                $('#currentDeliveryContent').html(renderDeliveryCard(data));
+                currentDeliveryId = data.DeliveryId;
+
+                if (data.Status === 'OutForDelivery') {
+                    $('#liveTrackingBadge').show();
+                } else {
+                    $('#liveTrackingBadge').hide();
+                }
+            });
+        }
+
+        function loadPendingDeliveries() {
+            $.get('@Url.Action("GetPendingDeliveries", "Driver")', function (data) {
+                if (!data || data.length === 0) {
+                    $('#pendingDeliveriesList').html(`
+                        <div class="empty-box">
+                            <i class="fas fa-box-open"></i>
+                            <h5 class="fw-bold">No pending deliveries</h5>
+                            <p>New assigned deliveries will appear here.</p>
+                        </div>
+                    `);
+                    return;
+                }
+
+                var html = '';
+
+                $.each(data, function (i, delivery) {
+                    html += renderDeliveryCard(delivery);
+                });
+
+                $('#pendingDeliveriesList').html(html);
+            });
+        }
+
+        function renderDeliveryCard(delivery) {
+            var status = delivery.Status;
+
+            var pickupClass = status === 'PickedUp' || status === 'OutForDelivery' || status === 'Delivered' ? 'completed' : '';
+            var outClass = status === 'OutForDelivery' || status === 'Delivered' ? 'completed' : '';
+            var deliveredClass = status === 'Delivered' ? 'completed' : '';
+
+            if (status === 'PickedUp') pickupClass = 'active';
+            if (status === 'OutForDelivery') outClass = 'active';
+
+            var actionButtons = '';
+
+            if (status === 'Assigned') {
+                actionButtons = `
+                    <button class="btn-action" onclick="acceptDelivery(${delivery.DeliveryId})">
+                        <i class="fas fa-check-circle me-1"></i> Accept / Pick Up
+                    </button>
+                `;
+            }
+            else if (status === 'PickedUp') {
+                actionButtons = `
+                    <button class="btn-action btn-nav" onclick="startLiveNavigation(${delivery.DeliveryId}, '${delivery.OrderNumber}', '${escapeJs(delivery.DeliveryAddress)}')">
+                        <i class="fas fa-play me-1"></i> Start Live Navigation
+                    </button>
+                `;
+            }
+            else if (status === 'OutForDelivery') {
+                actionButtons = `
+                    <button class="btn-action btn-nav-active" onclick="continueLiveNavigation(${delivery.DeliveryId}, '${delivery.OrderNumber}', '${escapeJs(delivery.DeliveryAddress)}')">
+                        <i class="fas fa-satellite-dish me-1"></i> Continue Navigation
+                    </button>
+
+                    <button class="btn-action" onclick="markDelivered(${delivery.DeliveryId}, '${escapeJs(delivery.DeliveryAddress)}')">
+                        <i class="fas fa-check-double me-1"></i> Mark Delivered
+                    </button>
+                `;
+            }
+            else if (status === 'Delivered') {
+                actionButtons = `
+                    <span class="delivered-badge">
+                        <i class="fas fa-check-circle"></i> Delivered Successfully
+                    </span>
+                `;
+            }
+
+            var mapButton = '';
+
+            if (status !== 'OutForDelivery' && status !== 'Delivered') {
+                mapButton = `
+                    <button class="btn-action btn-nav" onclick="previewMap('${delivery.OrderNumber}', '${escapeJs(delivery.DeliveryAddress)}')">
+                        <i class="fas fa-map-location-dot me-1"></i> Preview Map
+                    </button>
+                `;
+            }
+
+            var issueButton = '';
+
+            if (status !== 'Delivered') {
+                issueButton = `
+                    <button class="btn-action btn-issue" onclick="reportIssue(${delivery.DeliveryId})">
+                        <i class="fas fa-triangle-exclamation me-1"></i> Issue
+                    </button>
+                `;
+            }
+
+            return `
+                <div class="delivery-card">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <div class="order-number">Order #${delivery.OrderNumber}</div>
+                            <div class="customer-name"><i class="fas fa-user me-1"></i>${delivery.CustomerName}</div>
+
+                            <div class="mt-3">
+                                <div class="info-line"><i class="fas fa-location-dot"></i>${delivery.DeliveryAddress || 'No address'}</div>
+                                <div class="info-line"><i class="fas fa-phone"></i>${delivery.CustomerPhone || 'No phone number'}</div>
+                                <div class="info-line"><i class="fas fa-clock"></i>Assigned: ${delivery.AssignedAt || 'N/A'}</div>
+                            </div>
+
+                            <div class="delivery-meta">
+                                <div>
+                                    <div class="meta-label">Fee</div>
+                                    <div class="meta-value">R${Number(delivery.DeliveryFee || 0).toFixed(2)}</div>
+                                </div>
+                                <div>
+                                    <div class="meta-label">Distance</div>
+                                    <div class="meta-value">${Number(delivery.DistanceKm || 0).toFixed(1)} km</div>
+                                </div>
+                                <div>
+                                    <div class="meta-label">Status</div>
+                                    <div class="meta-value">${delivery.Status}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="tracking-progress">
+                                <div class="tracking-step ${pickupClass}">
+                                    <div class="step-icon"><i class="fas fa-box"></i></div>
+                                    <div>Picked Up</div>
+                                </div>
+
+                                <div class="tracking-step ${outClass}">
+                                    <div class="step-icon"><i class="fas fa-truck-fast"></i></div>
+                                    <div>Out</div>
+                                </div>
+
+                                <div class="tracking-step ${deliveredClass}">
+                                    <div class="step-icon"><i class="fas fa-check"></i></div>
+                                    <div>Delivered</div>
+                                </div>
+                            </div>
+
+                            <div class="text-end mt-3">
+                                ${mapButton}
+                                ${actionButtons}
+                                ${issueButton}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function previewMap(orderNumber, destinationAddress) {
+            $('#modalOrderNumber').text(orderNumber);
+            $('#completeDeliveryBtn').hide();
+            $('#mapModal').modal('show');
+
+            setTimeout(function () {
+                initializeMap(destinationAddress, false);
+            }, 500);
+        }
+
+        function startLiveNavigation(deliveryId, orderNumber, destinationAddress) {
+            isNavigating = true;
+            currentDeliveryId = deliveryId;
+
+            $('#modalOrderNumber').text(orderNumber);
+            $('#completeDeliveryBtn').show();
+            $('#mapModal').modal('show');
+
+            $.post('@Url.Action("MarkOutForDelivery", "Driver")', { deliveryId: deliveryId }, function (data) {
+                if (data.success) {
+                    showToast('Navigation started. Delivery status updated to Out for Delivery.', 'success');
+                    loadDriverDashboard();
+                }
+            });
+
+            setTimeout(function () {
+                initializeMap(destinationAddress, true);
+            }, 500);
+        }
+
+        function continueLiveNavigation(deliveryId, orderNumber, destinationAddress) {
+            isNavigating = true;
+            currentDeliveryId = deliveryId;
+
+            $('#modalOrderNumber').text(orderNumber);
+            $('#completeDeliveryBtn').show();
+            $('#mapModal').modal('show');
+
+            setTimeout(function () {
+                initializeMap(destinationAddress, true);
+            }, 500);
+        }
+
+        function initializeMap(destinationAddress, isLiveTracking) {
+            if (!map) {
+                map = L.map('embeddedMap').setView([-29.8587, 31.0218], 13);
+
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                    attribution: '&copy; OpenStreetMap &copy; CartoDB',
+                    subdomains: 'abcd',
+                    maxZoom: 19
+                }).addTo(map);
+            }
+
+            setTimeout(function () {
+                map.invalidateSize();
+            }, 300);
+
+            if (!latestLatitude || !latestLongitude) {
+                $('#directionsPanel').html('<div class="alert alert-warning">Please enable GPS to get navigation directions.</div>');
+                return;
+            }
+
+            updateDriverMarker(latestLatitude, latestLongitude);
+
+            var origin = [latestLatitude, latestLongitude];
+            var geocodeUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(destinationAddress + ", South Africa")}&limit=1`;
+
+            $('#directionsPanel').html('<div class="text-center"><i class="fas fa-spinner fa-spin me-2"></i> Searching for address...</div>');
+
+            $.get(geocodeUrl, function (data) {
+                if (data && data.length > 0) {
+                    var destLat = parseFloat(data[0].lat);
+                    var destLng = parseFloat(data[0].lon);
+
+                    currentDestination = [destLat, destLng];
+
+                    if (destinationMarker) {
+                        map.removeLayer(destinationMarker);
+                    }
+
+                    destinationMarker = L.marker(currentDestination).addTo(map).bindPopup('Delivery Destination');
+
+                    calculateAndDisplayRoute(origin, currentDestination, isLiveTracking);
+
+                    var bounds = L.latLngBounds(origin, currentDestination);
+                    map.fitBounds(bounds, { padding: [50, 50] });
+
+                    if (isLiveTracking && !liveTrackingInterval) {
+                        liveTrackingInterval = setInterval(function () {
+                            if (latestLatitude && latestLongitude && currentDestination) {
+                                updateLiveRoute();
+                            }
+                        }, 10000);
+                    }
+                } else {
+                    $('#directionsPanel').html(`
+                        <div class="alert alert-warning">
+                            Could not locate: "${destinationAddress}"
+                            <hr>
+                            <input type="text" id="manualAddress" class="form-control mt-2" placeholder="Enter address manually">
+                            <button class="btn btn-primary mt-2 rounded-4 fw-bold" onclick="searchManualAddress()">
+                                <i class="fas fa-search me-1"></i> Search Address
+                            </button>
+                        </div>
+                    `);
+
+                    map.setView(origin, 13);
+                }
+            }).fail(function () {
+                $('#directionsPanel').html('<div class="alert alert-danger">Error searching address. Please try again.</div>');
+            });
+        }
+
+        function searchManualAddress() {
+            var manualAddress = $('#manualAddress').val();
+
+            if (!manualAddress) {
+                showToast('Please enter an address.', 'error');
+                return;
+            }
+
+            var geocodeUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(manualAddress + ", South Africa")}&limit=1`;
+
+            $.get(geocodeUrl, function (data) {
+                if (data && data.length > 0) {
+                    currentDestination = [parseFloat(data[0].lat), parseFloat(data[0].lon)];
+
+                    if (destinationMarker) {
+                        map.removeLayer(destinationMarker);
+                    }
+
+                    destinationMarker = L.marker(currentDestination).addTo(map).bindPopup('Delivery Destination');
+
+                    calculateAndDisplayRoute([latestLatitude, latestLongitude], currentDestination, true);
+                    showToast('Address found. Route calculated.', 'success');
+                } else {
+                    showToast('Could not find that address.', 'error');
+                }
+            });
+        }
+
+        function updateLiveRoute() {
+            if (!latestLatitude || !latestLongitude || !currentDestination) return;
+
+            updateDriverMarker(latestLatitude, latestLongitude);
+            calculateAndDisplayRoute([latestLatitude, latestLongitude], currentDestination, true);
+        }
+
+        function calculateAndDisplayRoute(origin, destination, isLiveTracking) {
+            var osrmUrl = `https://router.project-osrm.org/route/v1/driving/${origin[1]},${origin[0]};${destination[1]},${destination[0]}?overview=full&geometries=geojson`;
+
+            $.get(osrmUrl, function (response) {
+                if (response.code === 'Ok' && response.routes && response.routes.length > 0) {
+                    var route = response.routes[0];
+                    var distanceKm = route.distance / 1000;
+                    var durationMin = Math.round(route.duration / 60);
+
+                    latestDistanceKm = distanceKm;
+
+                    if (!initialDistanceKm || !isLiveTracking) {
+                        initialDistanceKm = distanceKm;
+                    }
+
+                    if (currentRoute) {
+                        map.removeLayer(currentRoute);
+                    }
+
+                    var coordinates = route.geometry.coordinates.map(coord => [coord[1], coord[0]]);
+                    currentRoute = L.polyline(coordinates, {
+                        color: '#0B4F6C',
+                        weight: 5,
+                        opacity: .85
+                    }).addTo(map);
+
+                    $('#distanceKm').text(distanceKm.toFixed(2) + ' km');
+                    $('#etaTime').text(durationMin + ' min');
+
+                    var progress = 0;
+
+                    if (initialDistanceKm && distanceKm) {
+                        progress = Math.max(0, Math.min(100, ((initialDistanceKm - distanceKm) / initialDistanceKm) * 100));
+                    }
+
+                    $('#progressPercent').text(Math.round(progress));
+
+                    var stepsHtml = '';
+
+                    if (isLiveTracking) {
+                        stepsHtml += '<div class="alert alert-success mb-2"><i class="fas fa-satellite-dish me-1"></i><strong>Live tracking active</strong> — driver pin updates as the driver moves.</div>';
+                    }
+
+                    stepsHtml += `<div class="fw-bold mb-2">Route Information</div>`;
+                    stepsHtml += `<p><i class="fas fa-road me-1"></i> Distance remaining: ${distanceKm.toFixed(2)} km<br>`;
+                    stepsHtml += `<i class="fas fa-clock me-1"></i> ETA: ${durationMin} minutes</p>`;
+
+                    if (distanceKm <= deliveryCompletionWarningDistanceKm) {
+                        stepsHtml += `<div class="alert alert-success mb-0">
+                            <i class="fas fa-check-circle me-1"></i>
+                            Driver is close enough to complete this delivery.
+                        </div>`;
+                    } else {
+                        stepsHtml += `<div class="alert alert-warning mb-0">
+                            <i class="fas fa-triangle-exclamation me-1"></i>
+                            Driver is still ${distanceKm.toFixed(2)} km away from the delivery point.
+                        </div>`;
+                    }
+
+                    $('#directionsPanel').html(stepsHtml);
+                } else {
+                    latestDistanceKm = getStraightLineDistance(origin, destination);
+
+                    $('#directionsPanel').html(`
+                        <div class="alert alert-warning">
+                            Could not calculate driving route. Straight-line distance is about ${latestDistanceKm.toFixed(2)} km.
+                        </div>
+                    `);
+                }
+            }).fail(function () {
+                latestDistanceKm = getStraightLineDistance(origin, destination);
+
+                $('#directionsPanel').html(`
+                    <div class="alert alert-warning">
+                        Route service failed. Straight-line distance is about ${latestDistanceKm.toFixed(2)} km.
+                    </div>
+                `);
+            });
+        }
+
+        function getStraightLineDistance(origin, destination) {
+            var R = 6371;
+            var lat1 = origin[0] * Math.PI / 180;
+            var lat2 = destination[0] * Math.PI / 180;
+            var dLat = (destination[0] - origin[0]) * Math.PI / 180;
+            var dLon = (destination[1] - origin[1]) * Math.PI / 180;
+
+            var a =
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1) * Math.cos(lat2) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+            var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+            return R * c;
+        }
+
+        function stopLiveNavigation() {
+            if (liveTrackingInterval) {
+                clearInterval(liveTrackingInterval);
+                liveTrackingInterval = null;
+            }
+
+            isNavigating = false;
+            initialDistanceKm = null;
+        }
+
+        function completeDeliveryFromNav() {
+            if (currentDeliveryId) {
+                markDelivered(currentDeliveryId);
+            }
+        }
+
+        function acceptDelivery(deliveryId) {
+            $.post('@Url.Action("AcceptDelivery", "Driver")', { deliveryId: deliveryId }, function (data) {
+                handleResponse(data);
+            });
+        }
+
+        function markDelivered(deliveryId, destinationAddress) {
+            if ((!currentDestination || latestDistanceKm === null) && destinationAddress) {
+                showToast('Checking delivery distance first...', 'success');
+
+                initializeMap(destinationAddress, true);
+
+                setTimeout(function () {
+                    markDelivered(deliveryId);
+                }, 1800);
+
+                return;
+            }
+
+            if (latestDistanceKm !== null && latestDistanceKm > deliveryCompletionWarningDistanceKm) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'You are not close to the delivery point',
+                    html: `
+                        <p>You are currently about <strong>${latestDistanceKm.toFixed(2)} km</strong> away from the delivery location.</p>
+                        <p>Are you sure you want to continue marking this order as delivered?</p>
+                    `,
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, continue',
+                    cancelButtonText: 'Cancel',
+                    confirmButtonColor: '#E76F51'
+                }).then((warningResult) => {
+                    if (warningResult.isConfirmed) {
+                        showDeliveryConfirmationForm(deliveryId);
+                    }
+                });
+
+                return;
+            }
+
+            showDeliveryConfirmationForm(deliveryId);
+        }
+
+        function showDeliveryConfirmationForm(deliveryId) {
+            Swal.fire({
+                title: 'Confirm Delivery',
+                html: `
+                    <input type="text" id="deliveryCode" class="swal2-input" placeholder="Customer delivery code" maxlength="20" required>
+                    <input type="text" id="receiverName" class="swal2-input" placeholder="Receiver name" required>
+                    <input type="text" id="receiverSignature" class="swal2-input" placeholder="Signature / receiver confirmation" required>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Confirm Delivered',
+                confirmButtonColor: '#2E8B57',
+                preConfirm: () => {
+                    var deliveryCode = document.getElementById('deliveryCode').value;
+                    var receiverName = document.getElementById('receiverName').value;
+                    var signature = document.getElementById('receiverSignature').value;
+
+                    if (!deliveryCode || !receiverName || !signature) {
+                        Swal.showValidationMessage('Delivery code, receiver name, and confirmation are required.');
+                        return false;
+                    }
+
+                    return {
+                        deliveryCode: deliveryCode,
+                        receiverName: receiverName,
+                        signature: signature
+                    };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.post('@Url.Action("MarkDelivered", "Driver")', {
+                        deliveryId: deliveryId,
+                        deliveryCode: result.value.deliveryCode,
+                        customerName: result.value.receiverName,
+                        signature: result.value.signature,
+                        latitude: latestLatitude,
+                        longitude: latestLongitude
+                    }, function (data) {
+                        handleResponse(data);
+
+                        if (data && data.success) {
+                            $('#mapModal').modal('hide');
+                            stopLiveNavigation();
+                            loadDriverDashboard();
+                        }
+                    });
+                }
+            });
+        }
+
+        function reportIssue(deliveryId) {
+            Swal.fire({
+                title: 'Report Delivery Issue',
+                input: 'textarea',
+                inputPlaceholder: 'Describe the issue...',
+                showCancelButton: true,
+                confirmButtonText: 'Submit Issue',
+                confirmButtonColor: '#E76F51',
+                preConfirm: (value) => {
+                    if (!value) {
+                        Swal.showValidationMessage('Please describe the issue.');
+                        return false;
+                    }
+
+                    return value;
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.post('@Url.Action("ReportDeliveryIssue", "Driver")', {
+                        deliveryId: deliveryId,
+                        issue: result.value
+                    }, function (data) {
+                        handleResponse(data);
+                    });
+                }
+            });
+        }
+
+        function toggleDriverStatus() {
+            $.post('@Url.Action("ToggleDriverStatus", "Driver")', function (data) {
+                handleResponse(data);
+            });
+        }
+
+        function handleResponse(data) {
+            if (data && data.success) {
+                showToast(data.message || 'Action completed successfully.', 'success');
+                loadDriverDashboard();
+            } else {
+                showToast((data && data.message) ? data.message : 'Action failed.', 'error');
+            }
+        }
+
+        function showToast(message, type) {
+            var bgColor = type === 'success' ? '#2E8B57' : '#E76F51';
+            var icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+
+            var toast = `
+                <div class="position-fixed bottom-0 end-0 p-3 dashboard-toast" style="z-index:9999">
+                    <div class="toast show" role="alert" style="background:${bgColor}; color:white; border-radius:14px; padding:13px 20px;">
+                        <div class="d-flex align-items-center">
+                            <i class="fas ${icon} me-2"></i>
+                            <span>${message}</span>
+                            <button type="button" class="btn-close btn-close-white ms-3" onclick="$(this).closest('.dashboard-toast').remove();"></button>
+                        </div>
+                    </div>
+                </div>`;
+
+            $('body').append(toast);
+
+            setTimeout(function () {
+                $('.dashboard-toast').fadeOut(function () {
+                    $(this).remove();
+                });
+            }, 3000);
+        }
+
+        function escapeJs(value) {
+            if (!value) return '';
+            return value.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+    </script>
+}

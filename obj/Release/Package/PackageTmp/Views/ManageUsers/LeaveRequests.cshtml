@@ -1,0 +1,456 @@
+﻿@model IEnumerable<ScalaPharmacy.Models.LeaveRequest>
+
+@{
+    ViewBag.Title = "Leave Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .leave-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 24px;
+    }
+
+    .leave-header {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+        padding: 30px;
+        border-radius: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 10px 30px rgba(11,79,108,0.25);
+    }
+
+        .leave-header h2 {
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .summary-card {
+        background: white;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        border-left: 5px solid #0B4F6C;
+    }
+
+    .summary-number {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #1B2A3A;
+    }
+
+    .summary-label {
+        font-size: 0.8rem;
+        color: #6C757D;
+        font-weight: 600;
+    }
+
+    .filter-card {
+        background: white;
+        padding: 18px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        margin-bottom: 24px;
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .leave-table th {
+        background: #F8F9FA;
+        color: #6C757D;
+        font-size: 0.78rem;
+        padding: 15px;
+        border-bottom: 1px solid #E9ECEF;
+    }
+
+    .leave-table td {
+        padding: 15px;
+        vertical-align: middle;
+        border-bottom: 1px solid #F1F3F5;
+    }
+
+    .employee-name {
+        font-weight: 800;
+        color: #1B2A3A;
+    }
+
+    .employee-email {
+        font-size: 0.75rem;
+        color: #6C757D;
+    }
+
+    .status-pill {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        display: inline-block;
+    }
+
+    .status-pending {
+        background: rgba(244,162,97,0.16);
+        color: #C76D1D;
+    }
+
+    .status-approved {
+        background: rgba(46,139,87,0.16);
+        color: #2E8B57;
+    }
+
+    .status-rejected {
+        background: rgba(220,53,69,0.16);
+        color: #DC3545;
+    }
+
+    .type-pill {
+        background: rgba(11,79,108,0.1);
+        color: #0B4F6C;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.72rem;
+    }
+
+    .btn-approve {
+        background: #2E8B57;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .btn-reject {
+        background: #DC3545;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+        .btn-approve:hover, .btn-reject:hover {
+            opacity: 0.9;
+            color: white;
+        }
+
+    .reason-box {
+        max-width: 250px;
+        font-size: 0.78rem;
+        color: #495057;
+    }
+
+    .empty-state {
+        padding: 50px;
+        text-align: center;
+        color: #6C757D;
+    }
+
+    @@media(max-width: 992px) {
+        .summary-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media(max-width: 576px) {
+        .summary-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .leave-page {
+            padding: 14px;
+        }
+    }
+</style>
+
+<div class="leave-page">
+
+    <div class="leave-header">
+        <h2><i class="fas fa-calendar-check me-2"></i>Leave Requests</h2>
+        <p class="mb-0">Review, approve and reject employee leave requests.</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-number">@Model.Count()</div>
+            <div class="summary-label">Total Requests</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-number">@Model.Count(x => x.Status == ScalaPharmacy.Models.LeaveStatus.Pending)</div>
+            <div class="summary-label">Pending Approval</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-number">@Model.Count(x => x.Status == ScalaPharmacy.Models.LeaveStatus.Approved)</div>
+            <div class="summary-label">Approved</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-number">@Model.Count(x => x.Status == ScalaPharmacy.Models.LeaveStatus.Rejected)</div>
+            <div class="summary-label">Rejected</div>
+        </div>
+    </div>
+
+    <div class="filter-card">
+        <div class="row g-3">
+            <div class="col-md-5">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search employee, email, type or reason..." />
+            </div>
+
+            <div class="col-md-3">
+                <select id="statusFilter" class="form-select">
+                    <option value="">All statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select id="typeFilter" class="form-select">
+                    <option value="">All leave types</option>
+                    <option value="Annual">Annual</option>
+                    <option value="Sick">Sick</option>
+                    <option value="FamilyResponsibility">Family Responsibility</option>
+                </select>
+            </div>
+
+            <div class="col-md-1">
+                <button type="button" class="btn btn-outline-secondary w-100" onclick="clearFilters()">
+                    <i class="fas fa-undo"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table leave-table mb-0" id="leaveTable">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Type</th>
+                        <th>Dates</th>
+                        <th>Days</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Requested</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8">
+                                <div class="empty-state">
+                                    <i class="fas fa-inbox fa-2x mb-2"></i>
+                                    <div>No leave requests found</div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            var status = item.Status.ToString();
+                            var statusClass = "status-" + status.ToLower();
+                            var employeeName = item.Employee != null ? item.Employee.FirstName + " " + item.Employee.LastName : "Unknown Employee";
+                            var employeeEmail = item.Employee != null ? item.Employee.Email : "No email";
+
+                            <tr class="leave-row"
+                                data-search="@((employeeName + " " + employeeEmail + " " + item.LeaveType + " " + item.Reason).ToLower())"
+                                data-status="@status"
+                                data-type="@item.LeaveType">
+
+                                <td>
+                                    <div class="employee-name">@employeeName</div>
+                                    <div class="employee-email">@employeeEmail</div>
+                                </td>
+
+                                <td>
+                                    <span class="type-pill">@item.LeaveType</span>
+                                </td>
+
+                                <td>
+                                    <strong>@item.StartDate.ToString("dd MMM yyyy")</strong><br />
+                                    <small class="text-muted">to @item.EndDate.ToString("dd MMM yyyy")</small>
+                                </td>
+
+                                <td>
+                                    <strong>@item.DaysRequested</strong>
+                                </td>
+
+                                <td>
+                                    <div class="reason-box">
+                                        @(string.IsNullOrWhiteSpace(item.Reason) ? "No reason provided" : item.Reason)
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="status-pill @statusClass">@status</span>
+                                </td>
+
+                                <td>
+                                    @item.RequestedAt.ToString("dd MMM yyyy")<br />
+                                    <small class="text-muted">@item.RequestedAt.ToString("HH:mm")</small>
+                                </td>
+
+                                <td>
+                                    @if (item.Status == ScalaPharmacy.Models.LeaveStatus.Pending)
+                                    {
+                                        using (Html.BeginForm("ApproveLeave", "ManageUsers", FormMethod.Post, new { @class = "d-inline approve-form" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            @Html.Hidden("id", item.Id)
+
+                                            <button type="button"
+                                                    class="btn-approve"
+                                                    onclick="confirmApprove(this, '@employeeName')">
+                                                <i class="fas fa-check me-1"></i>Approve
+                                            </button>
+                                        }
+
+                                        using (Html.BeginForm("RejectLeave", "ManageUsers", FormMethod.Post, new { @class = "d-inline reject-form" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            @Html.Hidden("id", item.Id)
+                                            <input type="hidden" name="rejectionReason" class="reject-reason" />
+
+                                            <button type="button"
+                                                    class="btn-reject"
+                                                    onclick="confirmReject(this, '@employeeName')">
+                                                <i class="fas fa-times me-1"></i>Reject
+                                            </button>
+                                        }
+                                    }
+                                    else if (item.Status == ScalaPharmacy.Models.LeaveStatus.Rejected)
+                                    {
+                                        <small class="text-danger">
+                                            @(string.IsNullOrWhiteSpace(item.RejectionReason) ? "Rejected" : item.RejectionReason)
+                                        </small>
+                                    }
+                                    else
+                                    {
+                                        <small class="text-muted">Reviewed</small>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        $('#searchInput, #statusFilter, #typeFilter').on('input change', function () {
+            filterRows();
+        });
+
+        function filterRows() {
+            var search = ($('#searchInput').val() || '').toLowerCase();
+            var status = $('#statusFilter').val();
+            var type = $('#typeFilter').val();
+
+            $('.leave-row').each(function () {
+                var rowSearch = $(this).data('search');
+                var rowStatus = $(this).data('status');
+                var rowType = $(this).data('type');
+
+                var matchesSearch = !search || rowSearch.indexOf(search) !== -1;
+                var matchesStatus = !status || rowStatus === status;
+                var matchesType = !type || rowType === type;
+
+                $(this).toggle(matchesSearch && matchesStatus && matchesType);
+            });
+        }
+
+        function clearFilters() {
+            $('#searchInput').val('');
+            $('#statusFilter').val('');
+            $('#typeFilter').val('');
+            filterRows();
+        }
+
+        function confirmApprove(button, employeeName) {
+            Swal.fire({
+                title: 'Approve Leave?',
+                text: 'Approve leave request for ' + employeeName + '?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2E8B57',
+                cancelButtonColor: '#6C757D',
+                confirmButtonText: 'Yes, approve'
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    $(button).closest('form').submit();
+                }
+            });
+        }
+
+        function confirmReject(button, employeeName) {
+            Swal.fire({
+                title: 'Reject Leave?',
+                html: `
+                    <p class="text-muted">Enter reason for rejecting ${employeeName}'s leave request.</p>
+                    <textarea id="rejectReasonInput" class="swal2-textarea" placeholder="Example: Insufficient staff coverage on selected dates"></textarea>
+                `,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#DC3545',
+                cancelButtonColor: '#6C757D',
+                confirmButtonText: 'Reject request',
+                preConfirm: function () {
+                    var reason = $('#rejectReasonInput').val();
+
+                    if (!reason || reason.trim().length < 3) {
+                        Swal.showValidationMessage('Please enter a rejection reason.');
+                        return false;
+                    }
+
+                    return reason.trim();
+                }
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    var form = $(button).closest('form');
+                    form.find('.reject-reason').val(result.value);
+                    form.submit();
+                }
+            });
+        }
+    </script>
+}

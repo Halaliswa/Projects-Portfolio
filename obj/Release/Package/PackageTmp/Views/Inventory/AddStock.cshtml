@@ -1,0 +1,381 @@
+﻿<!-- Views/Inventory/AddStock.cshtml -->
+@model ScalaPharmacy.ViewModels.AddStockViewModel
+@{
+    ViewBag.Title = "Add New Stock - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .addstock-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* Header Section */
+    .addstock-header {
+        background: linear-gradient(135deg, #0B4F6C 0%, #1A6F8F 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .addstock-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.08) 1%, transparent 1%);
+        background-size: 20px 20px;
+        animation: shimmer 20s linear infinite;
+    }
+
+    @@keyframes shimmer {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+    }
+
+    .addstock-header h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .addstock-header p {
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    /* Form Card */
+    .form-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+        overflow: hidden;
+    }
+
+    .form-header {
+        padding: 20px 25px;
+        background: rgba(11, 79, 108, 0.05);
+        border-bottom: 1px solid rgba(11, 79, 108, 0.1);
+    }
+
+    .form-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1B2A3A;
+    }
+
+    .form-header h3 i {
+        color: #0B4F6C;
+        margin-right: 8px;
+    }
+
+    .form-body {
+        padding: 25px;
+    }
+
+    /* Form Groups */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #1B2A3A;
+        display: block;
+    }
+
+    .form-label i {
+        color: #0B4F6C;
+        width: 24px;
+    }
+
+    .form-label .required {
+        color: #E76F51;
+        margin-left: 4px;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #0B4F6C;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(11, 79, 108, 0.1);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    /* Product Select */
+    .product-select-wrapper {
+        position: relative;
+    }
+
+    /* Info Box */
+    .info-box {
+        background: rgba(11, 79, 108, 0.05);
+        border-radius: 12px;
+        padding: 15px;
+        margin: 20px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .info-box i {
+        font-size: 1.2rem;
+        color: #0B4F6C;
+    }
+
+    .info-box-content {
+        flex: 1;
+    }
+
+    .info-box-title {
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .info-box-text {
+        font-size: 0.8rem;
+        color: #6C757D;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .btn-submit {
+        flex: 1;
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(11, 79, 108, 0.3);
+    }
+
+    .btn-cancel {
+        flex: 1;
+        background: transparent;
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 12px;
+        color: #6C757D;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-cancel:hover {
+        border-color: #0B4F6C;
+        color: #0B4F6C;
+        transform: translateY(-2px);
+    }
+
+    /* Quantity Control */
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .quantity-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 2px solid #E2E8F0;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .quantity-btn:hover {
+        border-color: #0B4F6C;
+        color: #0B4F6C;
+    }
+
+    .quantity-input {
+        width: 100px;
+        text-align: center;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    @@media (max-width: 480px) {
+        .action-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="addstock-container">
+    <!-- Header Section -->
+    <div class="addstock-header">
+        <h2>
+            <i class="fas fa-plus-circle me-2"></i>
+            Add New Stock
+        </h2>
+        <p>Add inventory stock to existing products or create new batches</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+        <div class="form-header">
+            <h3>
+                <i class="fas fa-boxes me-2"></i>
+                Stock Information
+            </h3>
+        </div>
+
+        <div class="form-body">
+            @using (Html.BeginForm("AddStock", "Inventory", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-pills"></i> Select Product <span class="required">*</span>
+                    </label>
+                    @Html.DropDownListFor(m => m.ProductId, ViewBag.Products as SelectList, "-- Select Product --", new { @class = "form-select", required = "required" })
+                    @Html.ValidationMessageFor(m => m.ProductId, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-barcode"></i> Batch Number <span class="required">*</span>
+                    </label>
+                    @Html.TextBoxFor(m => m.BatchNumber, new { @class = "form-control", placeholder = "e.g., BATCH-2024-001", required = "required" })
+                    @Html.ValidationMessageFor(m => m.BatchNumber, "", new { @class = "text-danger" })
+                    <small class="text-muted">Unique identifier for this batch (e.g., BATCH-2024-001)</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-cubes"></i> Quantity <span class="required">*</span>
+                    </label>
+                    <div class="quantity-control">
+                        <button type="button" class="quantity-btn" onclick="decrementQuantity()">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        @Html.TextBoxFor(m => m.Quantity, new { @class = "form-control quantity-input", type = "number", min = "1", value = "1", id = "Quantity" })
+                        <button type="button" class="quantity-btn" onclick="incrementQuantity()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    @Html.ValidationMessageFor(m => m.Quantity, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-money-bill-wave"></i> Purchase Price (R) <span class="required">*</span>
+                    </label>
+                    @Html.TextBoxFor(m => m.PurchasePrice, new { @class = "form-control", type = "number", step = "0.01", min = "0", placeholder = "0.00", required = "required" })
+                    @Html.ValidationMessageFor(m => m.PurchasePrice, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-calendar-alt"></i> Expiry Date <span class="required">*</span>
+                    </label>
+                    @Html.TextBoxFor(m => m.ExpiryDate, new { @class = "form-control", type = "date", required = "required" })
+                    @Html.ValidationMessageFor(m => m.ExpiryDate, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-calendar-check"></i> Received Date
+                    </label>
+                    @Html.TextBoxFor(m => m.ReceivedDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                    @Html.ValidationMessageFor(m => m.ReceivedDate, "", new { @class = "text-danger" })
+                    <small class="text-muted">Leave empty to use today's date</small>
+                </div>
+
+                
+
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <div class="info-box-content">
+                        <div class="info-box-title">Important Information</div>
+                        <div class="info-box-text">
+                            • Adding a new batch will increase your inventory stock.<br />
+                            • If the batch number already exists for this product, quantity will be added to the existing batch.<br />
+                            • Ensure expiry date is set correctly for proper inventory management.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-save me-2"></i>Add Stock
+                    </button>
+                    <a href="@Url.Action("Index", "Inventory")" class="btn-cancel">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        function decrementQuantity() {
+            var input = $('#Quantity');
+            var value = parseInt(input.val());
+            if (value > 1) {
+                input.val(value - 1);
+            }
+        }
+
+        function incrementQuantity() {
+            var input = $('#Quantity');
+            var value = parseInt(input.val());
+            if (value < 99999) {
+                input.val(value + 1);
+            }
+        }
+
+        // Set default received date to today
+        $(document).ready(function() {
+            if ($('#ReceivedDate').val() === '') {
+                var today = new Date().toISOString().split('T')[0];
+                $('#ReceivedDate').val(today);
+            }
+
+            // Set minimum expiry date to today
+            var today = new Date().toISOString().split('T')[0];
+            $('#ExpiryDate').attr('min', today);
+        });
+    </script>
+}

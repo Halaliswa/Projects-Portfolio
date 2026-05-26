@@ -1,0 +1,596 @@
+﻿@model IEnumerable<ScalaPharmacy.Models.Employee>
+@{
+    ViewBag.Title = "Shift Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .shift-container {
+        padding: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .shift-header {
+        background: linear-gradient(135deg, #0B4F6C 0%, #1A6F8F 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+    }
+
+        .shift-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+    .date-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .date-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #1B2A3A;
+    }
+
+    .nav-btn {
+        background: white;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: #1B2A3A;
+    }
+
+        .nav-btn:hover {
+            background: #0B4F6C;
+            color: white;
+            border-color: #0B4F6C;
+            text-decoration: none;
+        }
+
+    .calendar-grid {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .calendar-weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        background: #F8F9FA;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .weekday {
+        padding: 15px;
+        text-align: center;
+        font-weight: 700;
+        color: #4A5568;
+    }
+
+    .calendar-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .calendar-day {
+        min-height: 200px;
+        border-right: 1px solid #E2E8F0;
+        border-bottom: 1px solid #E2E8F0;
+        padding: 10px;
+        position: relative;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+        .calendar-day:hover {
+            background: #F8F9FA;
+        }
+
+        .calendar-day.other-month {
+            background: #F8F9FA;
+            color: #CBD5E0;
+        }
+
+    .day-number {
+        font-weight: 700;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+    }
+
+    .today {
+        background: rgba(11, 79, 108, 0.05);
+        border: 2px solid #0B4F6C;
+    }
+
+    .shift-card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 8px;
+        margin-bottom: 6px;
+        transition: all 0.2s ease;
+        font-size: 0.75rem;
+        border-left: 4px solid #0B4F6C;
+    }
+
+        .shift-card:hover {
+            transform: translateX(2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+    .shift-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 0.7rem;
+        font-weight: 700;
+    }
+
+    .shift-morning {
+        background: rgba(244, 162, 97, 0.15);
+        color: #F4A261;
+    }
+
+    .shift-afternoon {
+        background: rgba(13, 202, 240, 0.15);
+        color: #0dcaf0;
+    }
+
+    .shift-night {
+        background: rgba(11, 79, 108, 0.15);
+        color: #0B4F6C;
+    }
+
+    .shift-time {
+        font-size: 0.68rem;
+        color: #6C757D;
+        margin-top: 3px;
+    }
+
+    .employee-name-small {
+        font-weight: 700;
+        color: #1B2A3A;
+        margin-top: 4px;
+    }
+
+    .add-shift-btn {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        width: 26px;
+        height: 26px;
+        background: #0B4F6C;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .calendar-day:hover .add-shift-btn {
+        opacity: 1;
+    }
+
+    .employee-list {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .employee-item {
+        padding: 10px;
+        border-bottom: 1px solid #E2E8F0;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+        .employee-item:hover {
+            background: #F8F9FA;
+        }
+
+        .employee-item.selected {
+            background: rgba(11, 79, 108, 0.1);
+            border-left: 3px solid #0B4F6C;
+        }
+
+    .btn-sm {
+        padding: 3px 8px;
+        font-size: 0.72rem;
+    }
+
+    .status-mini {
+        font-size: 0.65rem;
+        padding: 3px 7px;
+        border-radius: 20px;
+        font-weight: 700;
+    }
+
+    .access-code {
+        font-family: monospace;
+        font-size: 0.75rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .show-all-btn {
+        border-bottom: 1px solid #E2E8F0;
+        padding: 10px;
+        background: #F8F9FA;
+    }
+</style>
+
+<div class="shift-container">
+    <div class="shift-header">
+        <h2><i class="fas fa-calendar-alt me-2"></i>Shift Management</h2>
+        <p>Manage employee shifts, assign schedules, and view all assigned shifts</p>
+    </div>
+
+    <div class="date-navigation">
+        <a href="@Url.Action("ShiftManagement", new { year = ViewBag.Year, month = ViewBag.Month - 1 })" class="nav-btn">
+            <i class="fas fa-chevron-left"></i> Previous
+        </a>
+
+        <div class="date-title">@ViewBag.MonthName</div>
+
+        <a href="@Url.Action("ShiftManagement", new { year = ViewBag.Year, month = ViewBag.Month + 1 })" class="nav-btn">
+            Next <i class="fas fa-chevron-right"></i>
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-9">
+            <div class="calendar-grid">
+                <div class="calendar-weekdays">
+                    <div class="weekday">Sun</div>
+                    <div class="weekday">Mon</div>
+                    <div class="weekday">Tue</div>
+                    <div class="weekday">Wed</div>
+                    <div class="weekday">Thu</div>
+                    <div class="weekday">Fri</div>
+                    <div class="weekday">Sat</div>
+                </div>
+
+                <div class="calendar-days" id="calendarDays"></div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-users me-2"></i>Employees</h5>
+                </div>
+
+                <div class="employee-list" id="employeeList">
+                    <div class="show-all-btn">
+                        <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="showAllShifts()">
+                            <i class="fas fa-calendar-check me-1"></i>Show All Assigned Shifts
+                        </button>
+                    </div>
+
+                    @foreach (var employee in Model)
+                    {
+                        <div class="employee-item"
+                             data-employee-id="@employee.Id"
+                             data-employee-name="@employee.FirstName @employee.LastName">
+                            <strong>@employee.FirstName @employee.LastName</strong>
+                            <br />
+                            <small class="text-muted">@employee.Role</small>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Shift Types</h5>
+                </div>
+
+                <div class="card-body">
+                    <div><span class="shift-badge shift-morning">Morning</span> 06:00 - 14:00</div>
+                    <div class="mt-2"><span class="shift-badge shift-afternoon">Afternoon</span> 14:00 - 22:00</div>
+                    <div class="mt-2"><span class="shift-badge shift-night">Night</span> 22:00 - 06:00</div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Quick Stats</h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Total Employees:</span>
+                        <strong>@Model.Count()</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Visible Shifts:</span>
+                        <strong id="totalShifts">0</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Accepted:</span>
+                        <strong id="acceptedShifts">0</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <span>Days Without Shifts:</span>
+                        <strong id="unassignedDays">0</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Assign Shift Modal -->
+<div class="modal fade" id="assignShiftModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-calendar-plus me-2"></i>Assign Shift
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="assignShiftForm" method="post" action="@Url.Action("AssignShift", "ManageUsers")">
+                @Html.AntiForgeryToken()
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="text" id="shiftDate" name="ShiftDate" class="form-control" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Shift Type</label>
+                        <select name="ShiftType" class="form-select" required>
+                            <option value="">Select Shift Type</option>
+                            <option value="Morning">Morning (06:00 - 14:00)</option>
+                            <option value="Afternoon">Afternoon (14:00 - 22:00)</option>
+                            <option value="Night">Night (22:00 - 06:00)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Employee</label>
+                        <select name="EmployeeId" id="selectedEmployee" class="form-select" required>
+                            <option value="">Select Employee</option>
+                            @foreach (var employee in Model)
+                            {
+                                <option value="@employee.Id">@employee.FirstName @employee.LastName - @employee.Role</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea name="Notes" class="form-control" rows="2" placeholder="Add notes about this shift..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Assign Shift</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        var allShifts = [];
+        var shifts = [];
+
+        var currentYear = @ViewBag.Year;
+        var currentMonth = @ViewBag.Month;
+        var selectedEmployeeId = null;
+
+        $(document).ready(function () {
+            loadShifts();
+
+            $('.employee-item').click(function () {
+                $('.employee-item').removeClass('selected');
+                $(this).addClass('selected');
+
+                selectedEmployeeId = $(this).data('employee-id');
+
+                shifts = allShifts.filter(function (s) {
+                    return s.EmployeeId == selectedEmployeeId;
+                });
+
+                buildCalendar();
+                updateStats();
+            });
+        });
+
+        function loadShifts() {
+            $.get('@Url.Action("GetShiftsForMonth", "ManageUsers")',
+                { year: currentYear, month: currentMonth },
+                function (data) {
+                    allShifts = data || [];
+                    shifts = allShifts;
+
+                    buildCalendar();
+                    updateStats();
+                }
+            ).fail(function () {
+                alert('Failed to load shifts.');
+            });
+        }
+
+        function buildCalendar() {
+            var firstDay = new Date(currentYear, currentMonth - 1, 1);
+            var lastDay = new Date(currentYear, currentMonth, 0);
+            var startDay = firstDay.getDay();
+            var daysInMonth = lastDay.getDate();
+
+            var calendarHTML = '';
+            var dayCount = 1;
+
+            for (var i = 0; i < 6; i++) {
+                for (var j = 0; j < 7; j++) {
+                    if (i === 0 && j < startDay) {
+                        calendarHTML += '<div class="calendar-day other-month"></div>';
+                    }
+                    else if (dayCount > daysInMonth) {
+                        calendarHTML += '<div class="calendar-day other-month"></div>';
+                    }
+                    else {
+                        var isToday = isCurrentDate(currentYear, currentMonth, dayCount);
+                        var todayClass = isToday ? 'today' : '';
+                        var dayShifts = getShiftsForDay(dayCount);
+                        var shiftsHtml = '';
+
+                        if (dayShifts.length === 0) {
+                            shiftsHtml = '<div class="text-center text-muted p-2" style="font-size:0.7rem;">No shifts</div>';
+                        }
+                        else {
+                            dayShifts.forEach(function (shift) {
+                                var shiftClass = 'shift-' + shift.ShiftType.toLowerCase();
+
+                                var startTime = formatTime(shift.StartTime);
+                                var endTime = formatTime(shift.EndTime);
+
+                                var statusBadge = shift.IsAccepted
+                                    ? '<span class="badge bg-success mt-1">Accepted</span>'
+                                    : '<span class="badge bg-warning text-dark mt-1">Pending</span>';
+
+                                shiftsHtml += `
+                                    <div class="shift-card">
+                                        <div class="d-flex justify-content-between gap-2">
+                                            <div>
+                                                <span class="shift-badge ${shiftClass}">${shift.ShiftType}</span>
+                                                <div class="shift-time">${startTime} - ${endTime}</div>
+                                                <div class="employee-name-small">
+                                                    <i class="fas fa-user me-1"></i>${shift.EmployeeName}
+                                                </div>
+                                                <small class="text-muted">Status: ${shift.Status}</small>
+                                            </div>
+
+                                            <div class="text-end">
+                                                ${statusBadge}
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                        }
+
+                        calendarHTML += `
+                            <div class="calendar-day ${todayClass}" data-date="${formatDateValue(currentYear, currentMonth, dayCount)}">
+                                <div class="day-number">${dayCount}</div>
+                                ${shiftsHtml}
+                                <div class="add-shift-btn" onclick="event.stopPropagation(); openAssignShift(${dayCount})">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                            </div>
+                        `;
+
+                        dayCount++;
+                    }
+                }
+            }
+
+            $('#calendarDays').html(calendarHTML);
+        }
+
+        function getShiftsForDay(day) {
+            return shifts.filter(function (s) {
+                var shiftDate = new Date(s.ShiftDate + 'T00:00:00');
+                return shiftDate.getDate() === day &&
+                       shiftDate.getMonth() + 1 === currentMonth &&
+                       shiftDate.getFullYear() === currentYear;
+            });
+        }
+
+        function isCurrentDate(year, month, day) {
+            var today = new Date();
+
+            return today.getFullYear() === year &&
+                   today.getMonth() + 1 === month &&
+                   today.getDate() === day;
+        }
+
+        function updateStats() {
+            $('#totalShifts').text(shifts.length);
+
+            var accepted = shifts.filter(function (s) {
+                return s.IsAccepted === true;
+            }).length;
+
+            $('#acceptedShifts').text(accepted);
+
+            var daysWithShifts = {};
+
+            shifts.forEach(function (s) {
+                daysWithShifts[s.ShiftDate] = true;
+            });
+
+            $('#unassignedDays').text(daysInMonth() - Object.keys(daysWithShifts).length);
+        }
+
+        function daysInMonth() {
+            return new Date(currentYear, currentMonth, 0).getDate();
+        }
+
+        function openAssignShift(day) {
+            var dateValue = formatDateValue(currentYear, currentMonth, day);
+            $('#shiftDate').val(dateValue);
+
+            if (selectedEmployeeId) {
+                $('#selectedEmployee').val(selectedEmployeeId);
+            }
+
+            $('#assignShiftModal').modal('show');
+        }
+
+        function showAllShifts() {
+            $('.employee-item').removeClass('selected');
+            selectedEmployeeId = null;
+
+            shifts = allShifts;
+
+            buildCalendar();
+            updateStats();
+        }
+
+        function formatDateValue(year, month, day) {
+            return year + '-' +
+                String(month).padStart(2, '0') + '-' +
+                String(day).padStart(2, '0');
+        }
+
+        function formatTime(value) {
+            if (!value) {
+                return 'N/A';
+            }
+
+            var date = new Date(value);
+
+            if (isNaN(date.getTime())) {
+                return 'N/A';
+            }
+
+            return date.toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+    </script>
+}

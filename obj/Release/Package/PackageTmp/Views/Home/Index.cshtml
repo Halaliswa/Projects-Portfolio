@@ -1,0 +1,980 @@
+﻿<!-- Views/Home/Index.cshtml -->
+@model IEnumerable<ScalaPharmacy.Models.Product>
+@{
+    ViewBag.Title = "Scala Pharmacy - Your Trusted Healthcare Partner";
+}
+
+<style>
+    /* ========== ULTRA PREMIUM HOME PAGE ========== */
+    @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+    }
+
+    /* Custom Cursor */
+    .custom-cursor {
+        width: 8px;
+        height: 8px;
+        background: var(--primary);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.1s ease;
+    }
+
+    .custom-cursor-follower {
+        width: 30px;
+        height: 30px;
+        border: 2px solid rgba(11, 79, 108, 0.3);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        transition: transform 0.2s ease;
+    }
+
+    /* Global Variables */
+    :root {
+        --primary: #0B4F6C;
+        --primary-dark: #073B52;
+        --primary-light: #1A6F8F;
+        --accent: #F4A261;
+        --accent-dark: #E76F51;
+        --gold: #D4AF37;
+        --white: #FFFFFF;
+        --light: #F8F9FA;
+        --dark: #1B2A3A;
+        --gray: #6C757D;
+        --shadow-sm: 0 20px 35px -10px rgba(0,0,0,0.1);
+        --shadow-md: 0 30px 50px -15px rgba(0,0,0,0.15);
+        --shadow-lg: 0 40px 60px -20px rgba(0,0,0,0.2);
+    }
+
+    /* Premium Hero Slideshow */
+    .premium-hero {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        min-height: 800px;
+        overflow: hidden;
+        margin-top: -30px;
+    }
+
+    .hero-slideshow {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0;
+        transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-slide.active {
+        opacity: 1;
+    }
+
+    /* Premium Gradient Overlay */
+    .hero-slide::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(11, 79, 108, 0.3), rgba(0, 0, 0, 0.5));
+    }
+
+    /* Premium Content */
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 900px;
+        padding: 40px;
+        animation: premiumFadeInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @@keyframes premiumFadeInUp {
+        0% {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .premium-badge {
+        display: inline-block;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        padding: 8px 24px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+        border: 1px solid rgba(255,255,255,0.2);
+        font-weight: 500;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #FFFFFF, #F4A261);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: none;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        margin-bottom: 35px;
+        color: rgba(255,255,255,0.95);
+    }
+
+    /* Premium Buttons */
+    .btn-premium-primary {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        border: none;
+        border-radius: 50px;
+        padding: 14px 35px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-premium-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(11, 79, 108, 0.3);
+    }
+
+    .btn-premium-outline {
+        background: transparent;
+        border: 2px solid white;
+        border-radius: 50px;
+        padding: 14px 35px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-premium-outline:hover {
+        background: white;
+        color: var(--primary);
+        transform: translateY(-3px);
+    }
+
+    /* Premium Navigation */
+    .premium-nav {
+        position: absolute;
+        bottom: 40px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        z-index: 20;
+    }
+
+    .premium-dot {
+        width: 40px;
+        height: 4px;
+        background: rgba(255,255,255,0.4);
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .premium-dot.active {
+        width: 60px;
+        background: var(--accent);
+    }
+
+    /* Premium Arrows */
+    .premium-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 55px;
+        height: 55px;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 20;
+        transition: all 0.3s ease;
+        color: white;
+        font-size: 1.2rem;
+    }
+
+    .premium-arrow:hover {
+        background: rgba(255,255,255,0.3);
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .premium-arrow.prev { left: 40px; }
+    .premium-arrow.next { right: 40px; }
+
+    /* Premium Scroll Indicator */
+    .premium-scroll {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        text-align: center;
+        color: white;
+        cursor: pointer;
+        animation: premiumBounce 2s infinite;
+    }
+
+    .premium-scroll span {
+        display: block;
+        width: 2px;
+        height: 60px;
+        background: linear-gradient(180deg, white, transparent);
+        margin: 10px auto 0;
+    }
+
+    @@keyframes premiumBounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* Content Container */
+    .premium-content {
+        position: relative;
+        background: var(--light);
+        padding: 80px 0;
+        margin-top: -30px;
+        border-radius: 40px 40px 0 0;
+        z-index: 5;
+    }
+
+    /* Section Headers Premium */
+    .premium-section-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .premium-section-header .subtitle {
+        display: inline-block;
+        color: var(--accent);
+        font-weight: 600;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        font-size: 0.8rem;
+    }
+
+    .premium-section-header h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 15px;
+    }
+
+    .premium-section-header h2 span {
+        color: var(--primary);
+        position: relative;
+        display: inline-block;
+    }
+
+    .premium-section-header h2 span::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        border-radius: 3px;
+    }
+
+    .premium-section-header p {
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Premium Product Cards */
+    .premium-product-card {
+        background: var(--white);
+        border-radius: 24px;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        position: relative;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .premium-product-card:hover {
+        transform: translateY(-15px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .premium-product-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .premium-product-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .product-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        height: 260px;
+    }
+
+    .product-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s ease;
+    }
+
+    .premium-product-card:hover .product-image-wrapper img {
+        transform: scale(1.1);
+    }
+
+    .product-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(11, 79, 108, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .premium-product-card:hover .product-overlay {
+        opacity: 1;
+    }
+
+    .quick-view {
+        background: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        color: var(--primary);
+        transform: translateY(20px);
+        transition: transform 0.3s ease;
+    }
+
+    .premium-product-card:hover .quick-view {
+        transform: translateY(0);
+    }
+
+    .product-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        color: white;
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        z-index: 2;
+    }
+
+    .product-body {
+        padding: 25px;
+    }
+
+    .product-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: var(--dark);
+    }
+
+    .product-generic {
+        font-size: 0.75rem;
+        color: var(--gray);
+        margin-bottom: 15px;
+    }
+
+    .product-price {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 20px;
+    }
+
+    .product-price small {
+        font-size: 0.8rem;
+        font-weight: 400;
+        color: var(--gray);
+    }
+
+    .btn-premium-details {
+        background: transparent;
+        border: 2px solid var(--primary);
+        border-radius: 50px;
+        padding: 10px;
+        color: var(--primary);
+        font-weight: 600;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+    .btn-premium-details:hover {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    /* Premium Service Cards */
+    .premium-service-card {
+        background: var(--white);
+        border-radius: 24px;
+        padding: 40px 30px;
+        text-align: center;
+        transition: all 0.5s ease;
+        height: 100%;
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        z-index: 1;
+    }
+
+    .premium-service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        border-radius: 24px;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        z-index: -1;
+    }
+
+    .premium-service-card:hover::before {
+        opacity: 1;
+    }
+
+    .premium-service-card:hover {
+        transform: translateY(-10px);
+        color: white;
+    }
+
+    .service-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        background: rgba(11, 79, 108, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        transition: all 0.3s ease;
+    }
+
+    .premium-service-card:hover .service-icon-wrapper {
+        background: rgba(255,255,255,0.2);
+    }
+
+    .service-icon-wrapper i {
+        font-size: 2.2rem;
+        color: var(--primary);
+    }
+
+    .premium-service-card:hover .service-icon-wrapper i {
+        color: white;
+    }
+
+    .premium-service-card h5 {
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .premium-service-card p {
+        font-size: 0.9rem;
+        margin-bottom: 25px;
+    }
+
+    .premium-service-card:hover p,
+    .premium-service-card:hover h5 {
+        color: white;
+    }
+
+    .btn-premium-service {
+        background: transparent;
+        border: 2px solid var(--primary);
+        border-radius: 50px;
+        padding: 8px 25px;
+        color: var(--primary);
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .premium-service-card:hover .btn-premium-service {
+        border-color: white;
+        color: white;
+    }
+
+    .btn-premium-service:hover {
+        background: white;
+        color: var(--primary);
+    }
+
+    /* Premium Promo Banner */
+    .premium-promo {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        border-radius: 30px;
+        padding: 60px;
+        margin: 50px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .premium-promo::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -30%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+        border-radius: 50%;
+    }
+
+    .premium-promo h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        color: white;
+    }
+
+    .premium-promo p {
+        color: rgba(255,255,255,0.9);
+    }
+
+    .premium-promo .btn-premium-light {
+        background: white;
+        border: none;
+        border-radius: 50px;
+        padding: 15px 35px;
+        color: var(--primary);
+        font-weight: 700;
+        transition: all 0.3s ease;
+    }
+
+    .premium-promo .btn-premium-light:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    /* Premium Newsletter */
+    .premium-newsletter {
+        background: linear-gradient(135deg, var(--dark), #2A3A4A);
+        border-radius: 30px;
+        padding: 60px;
+        text-align: center;
+        color: white;
+        margin: 50px 0;
+    }
+
+    .premium-newsletter i {
+        font-size: 3rem;
+        color: var(--accent);
+        margin-bottom: 20px;
+    }
+
+    .premium-newsletter h4 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .premium-newsletter .input-group {
+        max-width: 500px;
+        margin: 30px auto 0;
+    }
+
+    .premium-newsletter input {
+        border: none;
+        border-radius: 50px 0 0 50px;
+        padding: 15px 25px;
+    }
+
+    .premium-newsletter button {
+        background: var(--accent);
+        border: none;
+        border-radius: 0 50px 50px 0;
+        padding: 15px 30px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .premium-newsletter button:hover {
+        background: var(--accent-dark);
+    }
+
+    /* Responsive */
+    @@media (max-width: 992px) {
+        .hero-content h1 { font-size: 2.8rem; }
+        .premium-arrow { display: none; }
+        .premium-promo { padding: 40px; }
+        .premium-promo h3 { font-size: 1.5rem; }
+    }
+
+    @@media (max-width: 768px) {
+        .hero-content h1 { font-size: 2rem; }
+        .premium-section-header h2 { font-size: 1.8rem; }
+        .premium-promo { text-align: center; }
+        .premium-newsletter { padding: 40px 20px; }
+    }
+</style>
+
+<!-- Custom Cursor -->
+<div class="custom-cursor"></div>
+<div class="custom-cursor-follower"></div>
+
+<!-- Premium Hero Slideshow -->
+<div class="premium-hero">
+    <div class="hero-slideshow">
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')">
+            <div class="hero-content">
+                <span class="premium-badge">✦ EST. 2024 ✦</span>
+                <h1>Welcome to Scala Pharmacy</h1>
+                <p>Your trusted healthcare partner. Quality medication delivered with care.</p>
+                <div>
+                    <a href="@Url.Action("Index", "Product")" class="btn-premium-primary me-3">
+                        <i class="fas fa-shopping-cart me-2"></i>Shop Now
+                    </a>
+                    <a href="@Url.Action("Upload", "Prescription")" class="btn-premium-outline">
+                        <i class="fas fa-file-prescription me-2"></i>Upload Prescription
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('https://plus.unsplash.com/premium_photo-1661766456250-bbde7dd079de?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0')">
+            <div class="hero-content">
+                <span class="premium-badge">✦ FREE DELIVERY ✦</span>
+                <h1>Free Delivery on Orders Over R500</h1>
+                <p>Enjoy free delivery within Durban metro area on all orders above R500</p>
+                <div>
+                    <a href="@Url.Action("Index", "Product")" class="btn-premium-primary">
+                        <i class="fas fa-truck me-2"></i>Shop Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')">
+            <div class="hero-content">
+                <span class="premium-badge">✦ PRESCRIPTION SERVICE ✦</span>
+                <h1>Upload Your Prescription Online</h1>
+                <p>Quick verification by our licensed pharmacists. Get your medication faster.</p>
+                <div>
+                    <a href="@Url.Action("Upload", "Prescription")" class="btn-premium-primary">
+                        <i class="fas fa-upload me-2"></i>Upload Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1585435557343-3b092031a7ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80')">
+            <div class="hero-content">
+                <span class="premium-badge">✦ 1000+ PRODUCTS ✦</span>
+                <h1>Wide Range of Products</h1>
+                <p>From prescription medications to wellness products, we have everything you need</p>
+                <div>
+                    <a href="@Url.Action("Index", "Product")" class="btn-premium-primary">
+                        <i class="fas fa-pills me-2"></i>Browse Products
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Navigation -->
+    <div class="premium-nav">
+        <div class="premium-dot active" data-slide="0"></div>
+        <div class="premium-dot" data-slide="1"></div>
+        <div class="premium-dot" data-slide="2"></div>
+        <div class="premium-dot" data-slide="3"></div>
+    </div>
+
+    <!-- Premium Arrows -->
+    <div class="premium-arrow prev">
+        <i class="fas fa-chevron-left"></i>
+    </div>
+    <div class="premium-arrow next">
+        <i class="fas fa-chevron-right"></i>
+    </div>
+
+    <!-- Premium Scroll Indicator -->
+    <div class="premium-scroll" onclick="scrollToContent()">
+        <i class="fas fa-chevron-down"></i>
+        <span></span>
+    </div>
+</div>
+
+<!-- Premium Content Container -->
+<div class="premium-content">
+    <div class="container">
+        <!-- Featured Products Section -->
+        <div class="premium-section-header">
+            <div class="subtitle">✦ CURATED COLLECTION ✦</div>
+            <h2>Featured <span>Products</span></h2>
+            <p>Discover our most popular medications and health products</p>
+        </div>
+
+        <div class="row">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var product in Model.Take(8))
+                {
+                    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                        <div class="premium-product-card">
+                            <div class="product-image-wrapper">
+                                <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/Content/images/default-product.png" : product.ImageUrl)"
+                                     alt="@product.Name"
+                                     onerror="this.src='/Content/images/default-product.png'" />
+                                <div class="product-overlay">
+                                    <button class="quick-view" onclick="location.href='@Url.Action("Details", "Product", new { id = product.Id })'">
+                                        Quick View
+                                    </button>
+                                </div>
+                                @if (product.RequiresPrescription)
+                                {
+                                    <span class="product-badge">
+                                        <i class="fas fa-prescription-bottle-alt me-1"></i>Rx Required
+                                    </span>
+                                }
+                            </div>
+                            <div class="product-body">
+                                <h5 class="product-title">@product.Name</h5>
+                                <div class="product-generic">@product.GenericName</div>
+                                <div class="product-price">
+                                    R @product.Price.ToString("N2")
+                                    <small>incl. VAT</small>
+                                </div>
+                                <a href="@Url.Action("Details", "Product", new { id = product.Id })" class="btn-premium-details">
+                                    <i class="fas fa-eye me-2"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-pills fa-4x text-muted mb-3"></i>
+                    <h4>No Products Available</h4>
+                    <p class="text-muted">Check back later for our latest products.</p>
+                </div>
+            }
+        </div>
+
+        <!-- Premium Promo Banner -->
+        <div class="premium-promo">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3><i class="fas fa-truck-fast me-2"></i>Free Delivery on Orders Over R500</h3>
+                    <p>Enjoy free delivery within Durban metro area on all orders above R500</p>
+                </div>
+                <div class="col-md-4 text-md-end text-center mt-md-0 mt-3">
+                    <a href="@Url.Action("Index", "Product")" class="btn-premium-light">
+                        Shop Now <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="premium-section-header mt-5">
+            <div class="subtitle">✦ OUR SERVICES ✦</div>
+            <h2>Why Choose <span>Us</span></h2>
+            <p>We provide comprehensive pharmaceutical services for your convenience</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="premium-service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-file-prescription"></i>
+                    </div>
+                    <h5>Prescription Upload</h5>
+                    <p>Upload your prescription online and our pharmacists will verify it quickly</p>
+                    <a href="@Url.Action("Upload", "Prescription")" class="btn-premium-service">
+                        Upload Now <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="premium-service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h5>Fast Delivery</h5>
+                    <p>Get your medication delivered to your doorstep with our reliable delivery service</p>
+                    <a href="@Url.Action("Index", "Product")" class="btn-premium-service">
+                        Shop Now <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="premium-service-card">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h5>24/7 Support</h5>
+                    <p>Our team of pharmacists is always ready to assist you with any questions</p>
+                    <a href="@Url.Action("Create", "Support")" class="btn-premium-service">
+                        Contact Us <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Newsletter -->
+        <div class="premium-newsletter">
+            <i class="fas fa-envelope-open-text"></i>
+            <h4>Subscribe to Our Newsletter</h4>
+            <p>Get the latest updates on new products, health tips, and special offers</p>
+            <div class="input-group">
+                <input type="email" class="form-control" placeholder="Enter your email address">
+                <button class="btn">
+                    Subscribe <i class="fas fa-paper-plane ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Premium Slideshow
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.premium-dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                dots[i].classList.remove('active');
+            });
+            currentSlide = (index + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        let slideInterval = setInterval(nextSlide, 6000);
+        const slideshow = document.querySelector('.hero-slideshow');
+        slideshow.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        slideshow.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+                clearInterval(slideInterval);
+                slideInterval = setInterval(nextSlide, 6000);
+            });
+        });
+
+        document.querySelector('.premium-arrow.prev').addEventListener('click', () => {
+            prevSlide();
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 6000);
+        });
+        document.querySelector('.premium-arrow.next').addEventListener('click', () => {
+            nextSlide();
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 6000);
+        });
+
+        function scrollToContent() {
+            document.querySelector('.premium-content').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorFollower = document.querySelector('.custom-cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
+            cursorFollower.style.transform = `translate(${e.clientX - 15}px, ${e.clientY - 15}px)`;
+        });
+
+        document.querySelectorAll('a, button, .quick-view').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                cursorFollower.style.transform = 'scale(1.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursorFollower.style.transform = 'scale(1)';
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.premium-product-card, .premium-service-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+}

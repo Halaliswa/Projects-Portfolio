@@ -1,0 +1,677 @@
+﻿<!-- Views/Product/Details.cshtml -->
+@model ScalaPharmacy.ViewModels.ProductDetailViewModel
+@{
+    ViewBag.Title = Model.Product.Name + " - Scala Pharmacy";
+    var isPrescriptionProduct = Model.Product.RequiresPrescription;
+}
+
+<style>
+    .product-details-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 24px;
+    }
+
+        .breadcrumb-custom .breadcrumb-item a {
+            color: #0B4F6C;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .breadcrumb-custom .breadcrumb-item.active {
+            color: #6C757D;
+        }
+
+    .product-image-card,
+    .product-info-card,
+    .description-card {
+        background: white;
+        border-radius: 24px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .product-image-card {
+        position: sticky;
+        top: 100px;
+    }
+
+    .product-image-container {
+        background: linear-gradient(135deg, #F8F9FA 0%, #F0F4F8 100%);
+        padding: 40px;
+        text-align: center;
+        position: relative;
+    }
+
+    .product-image {
+        max-width: 100%;
+        max-height: 350px;
+        object-fit: contain;
+    }
+
+    .prescription-badge-large {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #F4A261, #E76F51);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-info-card {
+        padding: 30px;
+    }
+
+    .product-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1B2A3A;
+        margin-bottom: 8px;
+    }
+
+    .product-generic {
+        font-size: 1rem;
+        color: #6C757D;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .product-price {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: #0B4F6C;
+        margin-bottom: 20px;
+    }
+
+        .product-price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #6C757D;
+        }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+        padding: 20px 0;
+        border-top: 1px solid #E2E8F0;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(11, 79, 108, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0B4F6C;
+    }
+
+    .info-label {
+        font-size: 0.7rem;
+        color: #6C757D;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-value {
+        font-weight: 700;
+        color: #1B2A3A;
+    }
+
+    .stock-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .stock-in {
+        background: #E8F5E9;
+        color: #2E8B57;
+    }
+
+    .stock-low {
+        background: #FFF3E0;
+        color: #F4A261;
+    }
+
+    .stock-out {
+        background: #FFEBEE;
+        color: #E76F51;
+    }
+
+    .quantity-selector {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .quantity-label {
+        font-weight: 700;
+        color: #1B2A3A;
+    }
+
+    .quantity-input {
+        width: 80px;
+        text-align: center;
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 10px;
+        font-weight: 600;
+    }
+
+    .btn-add-cart,
+    .btn-refill,
+    .btn-upload-prescription {
+        border: none;
+        border-radius: 14px;
+        padding: 14px 28px;
+        font-weight: 800;
+        font-size: 1rem;
+        width: 100%;
+        color: white;
+        transition: all 0.3s ease;
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .btn-add-cart {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+    }
+
+    .btn-refill {
+        background: linear-gradient(135deg, #F4A261, #E76F51);
+    }
+
+    .btn-upload-prescription {
+        background: linear-gradient(135deg, #2E8B57, #198754);
+    }
+
+        .btn-add-cart:hover,
+        .btn-refill:hover,
+        .btn-upload-prescription:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(11, 79, 108, 0.22);
+        }
+
+    .btn-continue {
+        background: transparent;
+        border: 2px solid #0B4F6C;
+        border-radius: 14px;
+        padding: 12px 24px;
+        font-weight: 700;
+        color: #0B4F6C;
+        width: 100%;
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+    }
+
+        .btn-continue:hover {
+            background: #0B4F6C;
+            color: white;
+        }
+
+    .prescription-alert {
+        background: #FFF3E0;
+        border: none;
+        border-radius: 16px;
+        padding: 16px 20px;
+        margin: 20px 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+        .prescription-alert i {
+            font-size: 1.5rem;
+            color: #F4A261;
+            margin-top: 3px;
+        }
+
+        .prescription-alert .alert-link {
+            color: #0B4F6C;
+            font-weight: 800;
+        }
+
+    .refill-note {
+        background: rgba(11, 79, 108, 0.06);
+        border-left: 5px solid #0B4F6C;
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 18px;
+        color: #1B2A3A;
+    }
+
+    .description-card {
+        margin-top: 30px;
+    }
+
+    .description-header {
+        background: linear-gradient(135deg, #F8F9FA, #F0F4F8);
+        padding: 18px 25px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+        .description-header h5 {
+            margin: 0;
+            font-weight: 800;
+            color: #1B2A3A;
+        }
+
+    .description-body {
+        padding: 25px;
+        line-height: 1.6;
+        color: #4A5568;
+    }
+
+    .toast-custom {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 9999;
+        animation: slideInRight 0.3s ease;
+    }
+
+    @@keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(100px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .product-title {
+            font-size: 1.5rem;
+        }
+
+        .product-price {
+            font-size: 2rem;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .product-image-container {
+            padding: 20px;
+        }
+
+        .product-image {
+            max-height: 250px;
+        }
+    }
+</style>
+
+<div class="product-details-container">
+    <nav aria-label="breadcrumb" class="breadcrumb-custom">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Home")">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Product")">Products</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                @Model.Product.Name
+            </li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="product-image-card">
+                <div class="product-image-container">
+                    <img src="@Url.Content(Model.Product.ImageUrl ?? "/Content/images/default-product.png")"
+                         class="product-image"
+                         alt="@Model.Product.Name"
+                         onerror="this.src='/Content/images/default-product.png'" />
+
+                    @if (isPrescriptionProduct)
+                    {
+                        <div class="prescription-badge-large">
+                            <i class="fas fa-prescription-bottle-alt me-1"></i>
+                            Prescription Required
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="product-info-card">
+                <h1 class="product-title">@Model.Product.Name</h1>
+
+                <div class="product-generic">
+                    <i class="fas fa-capsules me-1"></i>
+                    Generic Name: @(Model.Product.GenericName ?? "N/A")
+                </div>
+
+                <div class="product-price">
+                    R @Model.Product.Price.ToString("N2")
+                    <small>incl. VAT</small>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Dosage Form</div>
+                            <div class="info-value">@(Model.Product.DosageForm ?? "N/A")</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-weight-hanging"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Strength</div>
+                            <div class="info-value">@(Model.Product.Strength ?? "N/A")</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Category</div>
+                            <div class="info-value">@Model.Product.Category</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div>
+                            <div class="info-label">Availability</div>
+                            <div class="info-value">
+                                @if (Model.TotalAvailableQuantity > 20)
+                                {
+                                    <span class="stock-status stock-in">
+                                        <i class="fas fa-check-circle"></i> In Stock
+                                    </span>
+                                }
+                                else if (Model.TotalAvailableQuantity > 0)
+                                {
+                                    <span class="stock-status stock-low">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        Low Stock (@Model.TotalAvailableQuantity units)
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="stock-status stock-out">
+                                        <i class="fas fa-times-circle"></i> Out of Stock
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @if (isPrescriptionProduct)
+                {
+                    <div class="prescription-alert">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                        <div>
+                            <strong>Prescription Required</strong><br />
+                            <small>
+                                This medicine cannot be added directly to cart. Submit a refill request using an approved prescription linked to this product.
+                            </small>
+
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                if (Model.CustomerHasRequiredPrescription)
+                                {
+                                    <div class="text-success mt-2 fw-bold">
+                                        <i class="fas fa-check-circle"></i>
+                                        You have approved prescription records on file.
+                                    </div>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("Upload", "Prescription")" class="alert-link mt-2 d-inline-block">
+                                        <i class="fas fa-upload"></i>
+                                        Upload Prescription
+                                    </a>
+                                }
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("Login", "Account")" class="alert-link mt-2 d-inline-block">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    Login to upload prescription
+                                </a>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="refill-note">
+                        <strong><i class="fas fa-info-circle me-1"></i> Refill Process:</strong>
+                        The refill request will be sent to the pharmacist for review. Once approved, the pharmacist will add the correct medication to your cart.
+                    </div>
+
+                    if (User.Identity.IsAuthenticated)
+                    {
+                        if (Model.TotalAvailableQuantity > 0)
+                        {
+                            <a href="@Url.Action("Create", "RefillRequest", new { productId = Model.Product.Id })"
+                               class="btn-refill">
+                                <i class="fas fa-prescription-bottle-medical me-2"></i>
+                                Request Medication Refill
+                            </a>
+                        }
+                        else
+                        {
+                            <button class="btn-refill" disabled style="opacity:0.6; cursor:not-allowed;">
+                                <i class="fas fa-ban me-2"></i>
+                                Refill Unavailable - Out of Stock
+                            </button>
+                        }
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="btn-upload-prescription">
+                            <i class="fas fa-sign-in-alt me-2"></i>
+                            Login to Request Refill
+                        </a>
+                    }
+                }
+                else
+                {
+                    if (Model.TotalAvailableQuantity > 0)
+                    {
+                        <div class="quantity-selector">
+                            <span class="quantity-label">Quantity:</span>
+
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary btn-sm" onclick="decrementQuantity()">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+
+                                <input type="number"
+                                       id="quantity"
+                                       class="quantity-input"
+                                       value="1"
+                                       min="1"
+                                       max="@Model.TotalAvailableQuantity" />
+
+                                <button class="btn btn-outline-secondary btn-sm" onclick="incrementQuantity()">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+
+                            <span class="text-muted small">
+                                (@Model.TotalAvailableQuantity units available)
+                            </span>
+                        </div>
+
+                        <button class="btn-add-cart" onclick="addToCart()">
+                            <i class="fas fa-shopping-cart me-2"></i>
+                            Add to Cart
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn-add-cart" disabled style="opacity: 0.6; cursor: not-allowed;">
+                            <i class="fas fa-ban me-2"></i>
+                            Out of Stock
+                        </button>
+                    }
+                }
+
+                <hr class="my-4" />
+
+                <a href="@Url.Action("Index", "Product")" class="btn-continue">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Product.Description))
+    {
+        <div class="description-card">
+            <div class="description-header">
+                <h5>
+                    <i class="fas fa-info-circle me-2" style="color: #0B4F6C;"></i>
+                    Product Description
+                </h5>
+            </div>
+
+            <div class="description-body">
+                <p>@Model.Product.Description</p>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function decrementQuantity() {
+            var input = $('#quantity');
+            if (!input.length) return;
+
+            var value = parseInt(input.val());
+
+            if (value > 1) {
+                input.val(value - 1);
+            }
+        }
+
+        function incrementQuantity() {
+            var input = $('#quantity');
+            if (!input.length) return;
+
+            var value = parseInt(input.val());
+            var max = parseInt(input.attr('max'));
+
+            if (value < max) {
+                input.val(value + 1);
+            }
+        }
+
+        function addToCart() {
+            var quantityInput = $('#quantity');
+
+            if (!quantityInput.length) {
+                showToast('Prescription products must be requested through refill.', 'error');
+                return;
+            }
+
+            var quantity = quantityInput.val();
+
+            $.post('@Url.Action("AddToCart", "ShoppingCart")', {
+                productId: @Model.Product.Id,
+                quantity: quantity
+            }, function (data) {
+                if (data.success) {
+                    updateCartCount();
+                    showToast(data.message, 'success');
+                } else {
+                    showToast(data.message, 'error');
+                }
+            }).fail(function () {
+                showToast('An error occurred. Please try again.', 'error');
+            });
+        }
+
+        function showToast(message, type) {
+            var bgColor = type === 'success' ? '#2E8B57' : '#E76F51';
+            var icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+
+            var toast = `
+                <div class="toast-custom">
+                    <div class="toast show" role="alert" style="background: ${bgColor}; color: white; border-radius: 12px; min-width: 280px;">
+                        <div class="toast-body d-flex align-items-center justify-content-between">
+                            <div>
+                                <i class="fas ${icon} me-2"></i>
+                                ${message}
+                            </div>
+                            <button type="button" class="btn-close btn-close-white" onclick="$(this).closest('.toast-custom').remove();"></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            $('body').append(toast);
+
+            setTimeout(function () {
+                $('.toast-custom').fadeOut(function () {
+                    $(this).remove();
+                });
+            }, 3000);
+        }
+
+        $(document).on('change', '#quantity', function () {
+            var value = parseInt($(this).val());
+            var min = parseInt($(this).attr('min'));
+            var max = parseInt($(this).attr('max'));
+
+            if (isNaN(value) || value < min) {
+                $(this).val(min);
+            } else if (value > max) {
+                $(this).val(max);
+            }
+        });
+    </script>
+}

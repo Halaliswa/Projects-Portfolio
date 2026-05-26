@@ -1,0 +1,675 @@
+﻿@model IEnumerable<ScalaPharmacy.ViewModels.OrderSummaryViewModel>
+@{
+    ViewBag.Title = "All Orders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .orders-container {
+        padding: 20px;
+    }
+
+    .filter-section {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .orders-table {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        overflow: hidden;
+    }
+
+        .orders-table th {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        .orders-table td {
+            padding: 12px 15px;
+            vertical-align: middle;
+        }
+
+        .orders-table tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+            cursor: pointer;
+        }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .badge-pending {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+    }
+
+    .badge-confirmed {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+    }
+
+    .badge-paid {
+        background: rgba(72, 187, 120, 0.1);
+        color: #48bb78;
+    }
+
+    .badge-fulfilling {
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+    }
+
+    .badge-readyforpickup {
+        background: rgba(139, 92, 246, 0.1);
+        color: #8b5cf6;
+    }
+
+    .badge-dispatched {
+        background: rgba(14, 165, 233, 0.1);
+        color: #0ea5e9;
+    }
+
+    .badge-delivered {
+        background: rgba(72, 187, 120, 0.15);
+        color: #198754;
+    }
+
+    .badge-cancelled {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
+
+    .badge-refunded {
+        background: rgba(107, 114, 128, 0.12);
+        color: #6b7280;
+    }
+
+    .driver-info {
+        font-size: 0.85rem;
+        background: #f8f9fa;
+        padding: 8px 10px;
+        border-radius: 10px;
+        display: inline-block;
+    }
+
+    .driver-name {
+        font-weight: 700;
+        color: #0B4F6C;
+    }
+
+    .assign-driver-btn {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+        margin-top: 6px;
+    }
+
+    .action-btn {
+        border-radius: 10px;
+        padding: 6px 10px;
+    }
+
+    .modal-content {
+        border-radius: 18px;
+        border: none;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+        border-bottom: none;
+    }
+
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+
+    .delivery-status-timeline {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-size: 0.72rem;
+        gap: 5px;
+    }
+
+    .delivery-step {
+        text-align: center;
+        flex: 1;
+        color: #6c757d;
+    }
+
+        .delivery-step.active {
+            color: #0B4F6C;
+            font-weight: bold;
+        }
+</style>
+
+<div class="orders-container">
+    @Html.AntiForgeryToken()
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="fas fa-clipboard-list me-2" style="color: #667eea;"></i>All Orders
+        </h2>
+    </div>
+
+    <div class="filter-section">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Pending" @(ViewBag.StatusFilter == "Pending" ? "selected" : "")>Pending</option>
+                    <option value="Confirmed" @(ViewBag.StatusFilter == "Confirmed" ? "selected" : "")>Confirmed</option>
+                    <option value="Paid" @(ViewBag.StatusFilter == "Paid" ? "selected" : "")>Paid</option>
+                    <option value="Fulfilling" @(ViewBag.StatusFilter == "Fulfilling" ? "selected" : "")>Fulfilling</option>
+                    <option value="ReadyForPickup" @(ViewBag.StatusFilter == "ReadyForPickup" ? "selected" : "")>Ready For Pickup</option>
+                    <option value="Dispatched" @(ViewBag.StatusFilter == "Dispatched" ? "selected" : "")>Dispatched</option>
+                    <option value="Delivered" @(ViewBag.StatusFilter == "Delivered" ? "selected" : "")>Delivered</option>
+                    <option value="Cancelled" @(ViewBag.StatusFilter == "Cancelled" ? "selected" : "")>Cancelled</option>
+                    <option value="Refunded" @(ViewBag.StatusFilter == "Refunded" ? "selected" : "")>Refunded</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Start Date</label>
+                <input type="date" name="startDate" class="form-control" value="@ViewBag.StartDate" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">End Date</label>
+                <input type="date" name="endDate" class="form-control" value="@ViewBag.EndDate" />
+            </div>
+
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-filter me-2"></i>Filter
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="orders-table">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Driver / Assignment</th>
+                    <th>Status</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    bool isDelivered = order.Status.ToString() == "Delivered" || order.DeliveryStatus == "Delivered";
+
+                    <tr onclick="viewOrder(@order.Id)">
+                        <td><strong>#@order.OrderNumber</strong></td>
+                        <td>@order.CustomerName</td>
+                        <td>@order.OrderDate.ToString("dd MMM yyyy")</td>
+                        <td>R @order.TotalAmount.ToString("N2")</td>
+                        <td>@order.FulfillmentType</td>
+
+                        <td>
+                            @if (order.FulfillmentType == "Delivery")
+                            {
+                                if (isDelivered)
+                                {
+                                    <span class="text-success fw-bold">
+                                        <i class="fas fa-check-double"></i> Delivered
+                                    </span>
+                                }
+                                else if (!string.IsNullOrEmpty(order.DriverName))
+                                {
+                                    <div class="driver-info">
+                                        <i class="fas fa-truck"></i>
+                                        <span class="driver-name">@order.DriverName</span>
+
+                                        @if (order.DeliveryStatus == "Assigned")
+                                        {
+                                            <div class="small text-warning fw-bold mt-1">
+                                                <i class="fas fa-clock"></i> Waiting for driver acceptance
+                                            </div>
+
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-secondary assign-driver-btn"
+                                                    onclick="event.stopPropagation(); openAssignDriverModal(@order.Id, '@order.OrderNumber')">
+                                                <i class="fas fa-exchange-alt"></i> Change Driver
+                                            </button>
+                                        }
+                                        else if (order.DeliveryStatus == "PickedUp" || order.DeliveryStatus == "OutForDelivery")
+                                        {
+                                            <div class="delivery-status-timeline">
+                                                <span class="delivery-step @(order.DeliveryStatus == "PickedUp" ? "active" : "")">Picked Up</span>
+                                                <span class="delivery-step @(order.DeliveryStatus == "OutForDelivery" ? "active" : "")">Out</span>
+                                                <span class="delivery-step">Delivered</span>
+                                            </div>
+
+                                            <div class="small text-success fw-bold mt-1">
+                                                <i class="fas fa-check-circle"></i> Driver accepted assignment
+                                            </div>
+                                        }
+                                        else if (order.DeliveryStatus == "Failed")
+                                        {
+                                            <div class="small text-danger fw-bold mt-1">
+                                                <i class="fas fa-triangle-exclamation"></i> Delivery failed
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="btn btn-sm btn-warning assign-driver-btn"
+                                            onclick="event.stopPropagation(); openAssignDriverModal(@order.Id, '@order.OrderNumber')">
+                                        <i class="fas fa-user-plus"></i> Assign Driver
+                                    </button>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted">— Pickup —</span>
+                            }
+                        </td>
+
+                        <td>
+                            <span class="badge-status badge-@order.Status.ToString().ToLower()">@order.Status</span>
+                        </td>
+
+                        <td>
+                            @if (isDelivered)
+                            {
+                                <span class="text-success small fw-bold">
+                                    <i class="fas fa-check-circle"></i> Completed
+                                </span>
+                            }
+                            else if (order.Status.ToString() != "Paid"
+                                && order.Status.ToString() != "Cancelled"
+                                && order.Status.ToString() != "Refunded")
+                            {
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-primary action-btn"
+                                        onclick="event.stopPropagation(); openStatusModal(@order.Id, '@order.OrderNumber', '@order.Status')">
+                                    <i class="fas fa-edit"></i> Update
+                                </button>
+                            }
+                            else if (order.Status.ToString() == "Paid")
+                            {
+                                <span class="text-muted small" title="Auto-updated when payment completed">
+                                    <i class="fas fa-check-circle text-success"></i> Auto
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Update Status Modal -->
+<div class="modal fade" id="statusModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="statusForm" method="post" action="@Url.Action("UpdateStatus", "Order")">
+                @Html.AntiForgeryToken()
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Order Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="statusOrderId" name="id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Order Number</label>
+                        <input type="text" id="statusOrderNumber" class="form-control" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Current Status</label>
+                        <input type="text" id="currentStatus" class="form-control" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">New Status</label>
+                        <select id="newStatus" name="newStatus" class="form-select" required>
+                            <option value="">Select status</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Fulfilling">Fulfilling</option>
+                            <option value="ReadyForPickup">Ready For Pickup</option>
+                            <option value="Dispatched">Dispatched</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                            <option value="Refunded">Refunded</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-0">
+                        <label class="form-label">Note</label>
+                        <textarea id="statusNote" name="note" class="form-control" rows="3" placeholder="Optional note"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Assign Driver Modal -->
+<div class="modal fade" id="assignDriverModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="assignDriverForm" method="post" action="@Url.Action("AssignDeliveryDriver", "Order")">
+                @Html.AntiForgeryToken()
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Assign Delivery Driver</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="assignOrderId" name="orderId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Order Number</label>
+                        <input type="text" id="assignOrderNumber" class="form-control" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Driver</label>
+                        <div id="driversList" class="row">
+                            <div class="text-center py-3">
+                                <div class="spinner-border text-primary"></div>
+                                Loading drivers...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        Driver will receive a notification and order will be marked as "Dispatched" upon assignment.
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" id="submitAssignBtn" disabled>
+                        <i class="fas fa-paper-plane me-1"></i> Assign Driver
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        let selectedDriverId = null;
+
+        function viewOrder(id) {
+            window.location.href = '@Url.Action("Details", "Order")/' + id;
+        }
+
+        function openStatusModal(id, orderNumber, currentStatus) {
+            $('#statusOrderId').val(id);
+            $('#statusOrderNumber').val(orderNumber);
+            $('#currentStatus').val(currentStatus);
+            $('#newStatus').val('');
+            $('#statusNote').val('');
+
+            var modal = new bootstrap.Modal(document.getElementById('statusModal'));
+            modal.show();
+        }
+
+        function openAssignDriverModal(orderId, orderNumber) {
+            $('#assignOrderId').val(orderId);
+            $('#assignOrderNumber').val(orderNumber);
+            selectedDriverId = null;
+
+            $('#submitAssignBtn')
+                .prop('disabled', true)
+                .removeClass('btn-success')
+                .addClass('btn-primary')
+                .html('<i class="fas fa-paper-plane me-1"></i> Assign Driver');
+
+            $('#driversList').html(`
+                <div class="text-center py-3">
+                    <div class="spinner-border text-primary"></div>
+                    Loading drivers...
+                </div>
+            `);
+
+            $.ajax({
+                url: '@Url.Action("GetAvailableDrivers", "Order")',
+                type: 'GET',
+                data: { orderId: orderId },
+                success: function (response) {
+                    if (response.success) {
+                        displayDrivers(response.drivers);
+                    } else {
+                        $('#driversList').html('<div class="alert alert-warning">' + response.message + '</div>');
+                    }
+                },
+                error: function () {
+                    $('#driversList').html('<div class="alert alert-danger">Error loading drivers.</div>');
+                }
+            });
+
+            var modal = new bootstrap.Modal(document.getElementById('assignDriverModal'));
+            modal.show();
+        }
+
+        function displayDrivers(drivers) {
+            if (!drivers || drivers.length === 0) {
+                $('#driversList').html(`
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        No available drivers at the moment. Please try again later.
+                    </div>
+                `);
+                return;
+            }
+
+            var html = '';
+
+            $.each(drivers, function (index, driver) {
+                var isActive = driver.status === 'Available';
+
+                html += `
+                    <div class="col-md-6 mb-3">
+                        <div class="card driver-card"
+                             style="cursor: ${isActive ? 'pointer' : 'not-allowed'}; border: 1px solid #e2e8f0; border-radius: 12px; ${!isActive ? 'opacity: 0.5;' : ''}"
+                             data-driver-id="${driver.id}"
+                             data-driver-active="${isActive}">
+                            <div class="card-body">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           name="driverId"
+                                           id="driver_${driver.id}"
+                                           value="${driver.id}"
+                                           ${!isActive ? 'disabled' : ''}>
+
+                                    <label class="form-check-label w-100" for="driver_${driver.id}">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <strong>
+                                                    <i class="fas fa-user-circle"></i> ${driver.name}
+                                                </strong>
+                                                <br />
+                                                <small class="text-muted">
+                                                    <i class="fas fa-truck"></i> ${driver.vehicleType} (${driver.vehicleNumber})
+                                                </small>
+                                                <br />
+                                                <small class="text-muted">
+                                                    <i class="fas fa-phone"></i> ${driver.phone}
+                                                </small>
+                                            </div>
+
+                                            <div class="text-end">
+                                                <span class="badge ${driver.status === 'Available' ? 'bg-success' : 'bg-secondary'}">
+                                                    ${driver.status}
+                                                </span>
+                                                <br />
+                                                <small class="text-muted">
+                                                    Base: R${driver.baseDeliveryFee} | Per km: R${driver.perKmRate}
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            $('#driversList').html(html);
+
+            $('.driver-card').on('click', function () {
+                var isActive = $(this).data('driver-active') === true || $(this).data('driver-active') === 'true';
+
+                if (!isActive) return;
+
+                var driverId = $(this).data('driver-id');
+
+                if (driverId) {
+                    selectDriver(driverId);
+                }
+            });
+
+            $('input[name="driverId"]').on('change', function () {
+                if ($(this).prop('checked') && !$(this).prop('disabled')) {
+                    selectDriver($(this).val());
+                }
+            });
+        }
+
+        function selectDriver(driverId) {
+            selectedDriverId = driverId;
+
+            $('input[name="driverId"]').prop('checked', false);
+            $(`#driver_${driverId}`).prop('checked', true);
+
+            $('#submitAssignBtn')
+                .prop('disabled', false)
+                .removeClass('btn-primary')
+                .addClass('btn-success');
+
+            $('.driver-card').css({
+                'border-color': '#e2e8f0',
+                'box-shadow': 'none'
+            });
+
+            $(`.driver-card[data-driver-id="${driverId}"]`).css({
+                'border-color': '#0B4F6C',
+                'box-shadow': '0 0 0 2px rgba(11,79,108,0.2)'
+            });
+        }
+
+        $(document).ready(function () {
+            $('#assignDriverForm').on('submit', function (e) {
+                e.preventDefault();
+
+                if (!selectedDriverId) {
+                    Swal.fire('Error', 'Please select a driver.', 'error');
+                    return;
+                }
+
+                $('#submitAssignBtn')
+                    .prop('disabled', true)
+                    .html('<i class="fas fa-spinner fa-spin me-1"></i> Assigning...');
+
+                var token = $('input[name="__RequestVerificationToken"]').first().val();
+                var orderId = $('#assignOrderId').val();
+
+                $.ajax({
+                    url: '@Url.Action("AssignDeliveryDriver", "Order")',
+                    type: 'POST',
+                    data: {
+                        orderId: orderId,
+                        driverId: selectedDriverId,
+                        __RequestVerificationToken: token
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: response.message,
+                                timer: 2000,
+                                showConfirmButton: true
+                            }).then(() => {
+                                location.reload();
+                            });
+                        } else {
+                            Swal.fire('Error', response.message, 'error');
+
+                            $('#submitAssignBtn')
+                                .prop('disabled', false)
+                                .removeClass('btn-success')
+                                .addClass('btn-primary')
+                                .html('<i class="fas fa-paper-plane me-1"></i> Assign Driver');
+                        }
+                    },
+                    error: function () {
+                        Swal.fire('Error', 'Error assigning driver.', 'error');
+
+                        $('#submitAssignBtn')
+                            .prop('disabled', false)
+                            .removeClass('btn-success')
+                            .addClass('btn-primary')
+                            .html('<i class="fas fa-paper-plane me-1"></i> Assign Driver');
+                    }
+                });
+            });
+
+            $('#statusForm').on('submit', function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire('Success', response.message, 'success').then(() => {
+                                location.reload();
+                            });
+                        } else {
+                            Swal.fire('Error', response.message, 'error');
+                        }
+                    },
+                    error: function () {
+                        Swal.fire('Error', 'Error updating status.', 'error');
+                    }
+                });
+            });
+        });
+    </script>
+}

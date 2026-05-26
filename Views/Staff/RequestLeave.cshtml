@@ -1,0 +1,214 @@
+﻿@model ScalaPharmacy.Models.LeaveRequest
+@{
+    ViewBag.Title = "Request Leave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int annualLeaveBalance = ViewBag.AnnualLeaveDays != null ? (int)ViewBag.AnnualLeaveDays : 0;
+}
+
+<style>
+    .request-container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .request-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .request-header {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        padding: 25px;
+        color: white;
+    }
+
+    .request-body {
+        padding: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        padding: 10px 15px;
+        width: 100%;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        color: white;
+        font-weight: 600;
+        width: 100%;
+    }
+
+        .btn-submit:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+    .leave-summary {
+        background: #f8f9fa;
+        border-radius: 14px;
+        padding: 15px;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .summary-success {
+        color: #2E8B57;
+    }
+
+    .summary-danger {
+        color: #E76F51;
+    }
+</style>
+
+<div class="request-container">
+    <div class="request-card">
+        <div class="request-header">
+            <h2><i class="fas fa-calendar-plus me-2"></i>Request Leave</h2>
+            <p>Submit a leave request for approval</p>
+        </div>
+
+        <div class="request-body">
+            @using (Html.BeginForm("RequestLeave", "Staff", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                <div class="leave-summary">
+                    <div>Annual Leave Balance: <span id="leaveBalance">@annualLeaveBalance</span> days</div>
+                    <div>Days Requested: <span id="daysRequested">0</span> days</div>
+                    <div id="leaveWarning" class="mt-2"></div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LeaveType, new { @class = "form-label" })
+                    @Html.EnumDropDownListFor(m => m.LeaveType, new { @class = "form-select", id = "LeaveType" })
+                    @Html.ValidationMessageFor(m => m.LeaveType, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.StartDate, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", id = "StartDate" })
+                            @Html.ValidationMessageFor(m => m.StartDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.EndDate, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", id = "EndDate" })
+                            @Html.ValidationMessageFor(m => m.EndDate, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Reason, new { @class = "form-label" })
+                    @Html.TextAreaFor(m => m.Reason, new { @class = "form-control", rows = 4, placeholder = "Please provide reason for leave..." })
+                    @Html.ValidationMessageFor(m => m.Reason, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Your leave request will be sent to your manager for approval.
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-submit">
+                    <i class="fas fa-paper-plane me-2"></i>Submit Request
+                </button>
+
+                <div class="text-center mt-3">
+                    <a href="@Url.Action("MyLeaveRequests", "Staff")" class="text-decoration-none">
+                        <i class="fas fa-arrow-left me-1"></i>Back to My Leave Requests
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        var annualLeaveBalance = @annualLeaveBalance;
+
+        function calculateLeaveDays() {
+            var startDate = $('#StartDate').val();
+            var endDate = $('#EndDate').val();
+            var leaveType = $('#LeaveType option:selected').text().toLowerCase();
+
+            var warningBox = $('#leaveWarning');
+            var submitBtn = $('#submitBtn');
+
+            warningBox.removeClass('summary-success summary-danger').text('');
+            submitBtn.prop('disabled', false);
+
+            if (!startDate || !endDate) {
+                $('#daysRequested').text(0);
+                return;
+            }
+
+            var start = new Date(startDate);
+            var end = new Date(endDate);
+            var today = new Date();
+
+            today.setHours(0, 0, 0, 0);
+
+            if (start < today) {
+                $('#daysRequested').text(0);
+                warningBox.addClass('summary-danger').text('You cannot request leave for past dates.');
+                submitBtn.prop('disabled', true);
+                return;
+            }
+
+            if (end < start) {
+                $('#daysRequested').text(0);
+                warningBox.addClass('summary-danger').text('End date cannot be before start date.');
+                submitBtn.prop('disabled', true);
+                return;
+            }
+
+            var timeDiff = end.getTime() - start.getTime();
+            var daysRequested = Math.floor(timeDiff / (1000 * 3600 * 24)) + 1;
+
+            $('#daysRequested').text(daysRequested);
+
+            if (leaveType.includes('annual') && daysRequested > annualLeaveBalance) {
+                warningBox.addClass('summary-danger')
+                    .text('You do not have enough annual leave days. You only have ' + annualLeaveBalance + ' days available.');
+
+                submitBtn.prop('disabled', true);
+                return;
+            }
+
+            warningBox.addClass('summary-success').text('Leave days calculated successfully.');
+        }
+
+        $('#StartDate, #EndDate, #LeaveType').on('change keyup', function () {
+            calculateLeaveDays();
+        });
+
+        calculateLeaveDays();
+    </script>
+}

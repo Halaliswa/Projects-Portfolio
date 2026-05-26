@@ -1,0 +1,328 @@
+﻿@model ScalaPharmacy.ViewModels.CheckoutViewModel
+@{
+    ViewBag.Title = "Secure Checkout";
+}
+
+<style>
+    :root {
+        --pm-primary:#0B4F6C;
+        --pm-secondary:#1A6F8F;
+        --pm-accent:#F4A261;
+        --pm-success:#2E8B57;
+        --pm-danger:#DC3545;
+        --pm-dark:#162635;
+        --pm-muted:#7B8794;
+        --pm-bg:#F4F7FB;
+        --pm-shadow:0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    body {
+        background: var(--pm-bg);
+    }
+
+    .checkout-container {
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    /* HERO */
+    .checkout-hero {
+        background: linear-gradient(135deg,#0B4F6C,#1A6F8F);
+        padding: 35px;
+        border-radius: 25px;
+        color: white;
+        margin-bottom: 30px;
+    }
+
+    .checkout-hero h2 {
+        font-weight: 900;
+        font-size: 2.2rem;
+    }
+
+    .checkout-hero p {
+        opacity: .9;
+    }
+
+    /* CARDS */
+    .premium-card {
+        background: white;
+        border-radius: 25px;
+        box-shadow: var(--pm-shadow);
+        border: none;
+        margin-bottom: 25px;
+    }
+
+    .premium-header {
+        padding: 20px 25px;
+        border-bottom: 1px solid #EEF2F7;
+        font-weight: 800;
+        color: var(--pm-dark);
+    }
+
+    .premium-body {
+        padding: 25px;
+    }
+
+    /* DELIVERY SELECTOR */
+    .delivery-option {
+        border: 2px solid #EEF2F7;
+        border-radius: 16px;
+        padding: 15px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .delivery-option.active {
+        border-color: var(--pm-primary);
+        background: #F8FBFD;
+    }
+
+    /* INPUT */
+    .form-control, .form-select {
+        border-radius: 14px;
+        padding: 12px;
+        border: 1px solid #E2E8F0;
+    }
+
+    .form-control:focus {
+        border-color: var(--pm-primary);
+        box-shadow: 0 0 0 3px rgba(11,79,108,0.1);
+    }
+
+    /* ORDER SUMMARY */
+    .summary-box {
+        background: linear-gradient(135deg,#F8FAFC,#EEF4F8);
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .summary-row {
+        display:flex;
+        justify-content:space-between;
+        margin-bottom:10px;
+        font-weight:500;
+    }
+
+    .summary-total {
+        font-size:1.3rem;
+        font-weight:900;
+        color:var(--pm-primary);
+    }
+
+    /* BUTTON */
+    .btn-place-order {
+        background: linear-gradient(135deg,#0B4F6C,#1A6F8F);
+        border:none;
+        border-radius:18px;
+        padding:16px;
+        font-weight:800;
+        width:100%;
+        color:white;
+        box-shadow:0 15px 30px rgba(11,79,108,0.2);
+    }
+
+    .btn-place-order:hover {
+        transform:translateY(-2px);
+    }
+
+    /* PRESCRIPTION */
+    .prescription-box {
+        background:#FFF7EC;
+        border-radius:16px;
+        padding:15px;
+    }
+</style>
+
+<div class="checkout-container">
+
+    <!-- HERO -->
+    <div class="checkout-hero">
+        <h2><i class="fas fa-lock me-2"></i>Secure Checkout</h2>
+        <p>Complete your purchase safely and securely</p>
+    </div>
+
+    @using (Html.BeginForm("Checkout","ShoppingCart",FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="row g-4">
+
+            <!-- LEFT -->
+            <div class="col-lg-8">
+
+                <!-- ITEMS -->
+                <div class="premium-card">
+                    <div class="premium-header">Order Items</div>
+                    <div class="premium-body">
+
+                        @foreach (var item in Model.Items)
+                        {
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>@item.ProductName x @item.Quantity</span>
+                                <strong>R @item.TotalPrice.ToString("N2")</strong>
+                            </div>
+                        }
+
+                        <hr />
+
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>R @Model.SubTotal.ToString("N2")</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>VAT</span>
+                            <span>R @Model.TaxAmount.ToString("N2")</span>
+                        </div>
+
+                        <div class="summary-total d-flex justify-content-between">
+                            <span>Total</span>
+                            <span>R @Model.Total.ToString("N2")</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- DELIVERY -->
+                <div class="premium-card">
+                    <div class="premium-header">Delivery Options</div>
+                    <div class="premium-body">
+
+                        <div class="delivery-option" onclick="selectDelivery('pickup')">
+                            @Html.RadioButtonFor(m => m.FulfillmentType, ScalaPharmacy.Models.FulfillmentType.Pickup, new { id = "pickup" })
+                            <strong> In-Store Pickup</strong>
+                        </div>
+
+                        <div class="delivery-option" onclick="selectDelivery('delivery')">
+                            @Html.RadioButtonFor(m => m.FulfillmentType, ScalaPharmacy.Models.FulfillmentType.Delivery, new { id = "delivery" })
+                            <strong> Home Delivery</strong>
+                        </div>
+
+                        <!-- DELIVERY FIELDS -->
+                        <div id="deliveryFields" style="display:none;">
+                            @Html.TextBoxFor(m => m.DeliveryAddress, new { @class = "form-control mb-2", placeholder = "Address" })
+                            @Html.TextBoxFor(m => m.DeliveryCity, new { @class = "form-control mb-2", placeholder = "City" })
+                            @Html.TextBoxFor(m => m.DeliveryPostalCode, new { @class = "form-control mb-2", placeholder = "Postal Code" })
+                        </div>
+
+                        <!-- PICKUP -->
+                        <div id="pickupFields" style="display:none;">
+                            <select name="PickupTimeSlot" class="form-select">
+                                <option>Select Time Slot</option>
+                                <option>09:00 - 10:00</option>
+                                <option>10:00 - 11:00</option>
+                                <option>14:00 - 15:00</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- PRESCRIPTIONS -->
+                @if (Model.Items.Any(i => i.RequiresPrescription))
+                {
+                    <div class="premium-card">
+                        <div class="premium-header">Select Prescription</div>
+                        <div class="premium-body">
+                            @if (Model.RequiredPrescriptions != null && Model.RequiredPrescriptions.Any())
+                            {
+                                <div class="prescription-box">
+                                    <p class="text-muted mb-3">
+                                        Your cart contains prescription-only product(s). Please select the approved prescription you want to use for this order.
+                                    </p>
+
+                                    @foreach (var p in Model.RequiredPrescriptions)
+                                    {
+                                        <div class="form-check mb-3">
+                                            <input type="checkbox"
+                                                   name="SelectedPrescriptionIds"
+                                                   value="@p.Id"
+                                                   class="form-check-input"
+                                                   id="prescription_@p.Id"
+                                                   @(Model.SelectedPrescriptionIds != null && Model.SelectedPrescriptionIds.Contains(p.Id) ? "checked" : "") />
+
+                                            <label class="form-check-label" for="prescription_@p.Id">
+                                                <strong>@p.PrescriptionNumber</strong>
+                                                <span class="text-muted ms-2">
+                                                    Uploaded @p.UploadedAt.ToString("dd MMM yyyy")
+                                                </span>
+                                                @if (!string.IsNullOrWhiteSpace(p.DoctorName))
+                                                {
+                                                    <span class="text-muted ms-2">- Dr. @p.DoctorName</span>
+                                                }
+                                            </label>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning mb-0">
+                                    You have no approved prescriptions available. Please upload and get a prescription approved before placing this order.
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-lg-4">
+
+                <div class="premium-card">
+                    <div class="premium-header">Summary</div>
+
+                    <div class="premium-body">
+
+                        <div class="summary-box">
+
+                            <div class="summary-row">
+                                <span>Items</span>
+                                <span>@Model.Items.Sum(i=>i.Quantity)</span>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Total</span>
+                                <span class="summary-total">R @Model.Total.ToString("N2")</span>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-3">
+                            @Html.TextBoxFor(m=>m.DiscountCode,new {@class="form-control", placeholder="Promo Code"})
+                        </div>
+
+                        <button class="btn-place-order mt-4">
+                            <i class="fas fa-check-circle me-2"></i> Place Order
+                        </button>
+
+                        <div class="text-center mt-3 text-muted">
+                            🔒 Secure Payment • Trusted Checkout
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    }
+</div>
+
+@section Scripts{
+<script>
+function selectDelivery(type){
+    if(type==='delivery'){
+        $('#delivery').prop('checked',true);
+        $('#deliveryFields').show();
+        $('#pickupFields').hide();
+    }else{
+        $('#pickup').prop('checked',true);
+        $('#pickupFields').show();
+        $('#deliveryFields').hide();
+    }
+}
+</script>
+}

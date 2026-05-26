@@ -1,0 +1,183 @@
+﻿<!-- Views/Staff/IncidentReports.cshtml -->
+@model IEnumerable<ScalaPharmacy.Models.IncidentReport>
+@{
+    ViewBag.Title = "Incident Reports";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .incident-container {
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .incident-header {
+        background: linear-gradient(135deg, #E76F51 0%, #DC3545 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+    }
+
+        .incident-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+    .btn-new {
+        background: rgba(255,255,255,0.2);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 12px;
+        padding: 10px 20px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-new:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+    .incident-card {
+        background: white;
+        border-radius: 20px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+
+        .incident-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+    .incident-header-bar {
+        padding: 15px 20px;
+        border-left: 4px solid;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .incident-type {
+        font-weight: 700;
+    }
+
+    .incident-status {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .status-reported {
+        background: rgba(244, 162, 97, 0.15);
+        color: #F4A261;
+    }
+
+    .status-resolved {
+        background: rgba(46, 139, 87, 0.15);
+        color: #2E8B57;
+    }
+
+    .incident-body {
+        padding: 20px;
+    }
+
+    .incident-description {
+        color: #4A5568;
+        margin-bottom: 15px;
+    }
+
+    .incident-meta {
+        font-size: 0.8rem;
+        color: #6C757D;
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        background: white;
+        border-radius: 20px;
+    }
+</style>
+
+<div class="incident-container">
+    <div class="incident-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h2><i class="fas fa-exclamation-triangle me-2"></i>Incident Reports</h2>
+                <p>Report and track workplace incidents</p>
+            </div>
+            <a href="@Url.Action("ReportIncident", "Staff")" class="btn-new">
+                <i class="fas fa-plus-circle me-2"></i>Report Incident
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-shield-alt fa-4x text-muted mb-3"></i>
+            <h4>No Incident Reports</h4>
+            <p class="text-muted">You haven't submitted any incident reports yet.</p>
+            <a href="@Url.Action("ReportIncident", "Staff")" class="btn btn-primary mt-3">
+                <i class="fas fa-plus-circle me-2"></i>Report Incident
+            </a>
+        </div>
+    }
+    else
+    {
+        foreach (var incident in Model)
+        {
+            <div class="incident-card">
+                <div class="incident-header-bar" style="border-left-color: @(incident.Status ==IncidentStatus.Reported ? "#F4A261" : "#2E8B57")">
+                    <div>
+                        <span class="incident-type">#@incident.Id - @incident.IncidentType</span>
+                        <br />
+                        <small class="text-muted">@incident.IncidentDateTime.ToString("dd MMM yyyy, HH:mm")</small>
+                    </div>
+                    <div>
+                        <span class="incident-status status-@incident.Status.ToString().ToLower()">
+                            @incident.Status
+                        </span>
+                    </div>
+                </div>
+                <div class="incident-body">
+                    <div class="incident-description">
+                        <strong>Location:</strong> @incident.Location<br />
+                        <strong>Description:</strong> @incident.Description
+                    </div>
+                    <div class="incident-meta">
+                        @if (!string.IsNullOrEmpty(incident.PeopleInvolved))
+                        {
+                            <span><i class="fas fa-users me-1"></i>People Involved: @incident.PeopleInvolved</span>
+                        }
+                        @if (!string.IsNullOrEmpty(incident.Witnesses))
+                        {
+                            <span><i class="fas fa-eye me-1"></i>Witnesses: @incident.Witnesses</span>
+                        }
+                        @if (!string.IsNullOrEmpty(incident.Resolution))
+                        {
+                            <span><i class="fas fa-check-circle me-1 text-success"></i>Resolution: @incident.Resolution</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

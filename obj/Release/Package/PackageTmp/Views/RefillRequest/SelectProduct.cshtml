@@ -1,0 +1,153 @@
+﻿@{
+    ViewBag.Title = "Select Refill Medication";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var products = ViewBag.Products as List<ScalaPharmacy.Models.Product>;
+}
+
+<style>
+    .select-refill-wrapper {
+        padding: 30px 0;
+    }
+
+    .select-refill-hero {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+        border-radius: 26px;
+        padding: 32px;
+        margin-bottom: 28px;
+        box-shadow: 0 18px 45px rgba(11,79,108,.18);
+    }
+
+    .product-card {
+        border: none;
+        border-radius: 22px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.07);
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .product-img-box {
+        height: 160px;
+        background: #F8FAFC;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+    }
+
+    .product-img {
+        max-height: 130px;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .btn-refill {
+        background: linear-gradient(135deg, #2E8B57, #198754);
+        border: none;
+        color: white;
+        border-radius: 999px;
+        font-weight: 800;
+        padding: 10px 18px;
+        width: 100%;
+    }
+
+        .btn-refill:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .empty-state {
+        background: white;
+        border-radius: 24px;
+        padding: 35px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.06);
+        text-align: center;
+    }
+</style>
+
+<div class="container select-refill-wrapper">
+
+    <div class="select-refill-hero">
+        <h2 class="fw-bold mb-2">
+            <i class="fas fa-prescription-bottle-medical me-2"></i>
+            Select Medication for Refill
+        </h2>
+
+        <p class="mb-0 opacity-75">
+            Choose one of your approved prescription-linked medications to create a refill request.
+        </p>
+    </div>
+
+    @if (products == null || !products.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-file-prescription fa-3x text-warning mb-3"></i>
+
+            <h4 class="fw-bold">No Approved Refill Medication Found</h4>
+
+            <p class="text-muted">
+                You do not have any approved prescription medication available for refill yet.
+                Upload your prescription first, then wait for pharmacist approval.
+            </p>
+
+            <a href="@Url.Action("Upload", "Prescription")" class="btn btn-primary rounded-pill px-4">
+                <i class="fas fa-upload me-1"></i>
+                Upload Prescription
+            </a>
+
+            <a href="@Url.Action("Index", "Product")" class="btn btn-outline-secondary rounded-pill px-4 ms-2">
+                <i class="fas fa-pills me-1"></i>
+                Browse Medication
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var product in products)
+            {
+                <div class="col-md-4">
+                    <div class="product-card">
+
+                        <div class="product-img-box">
+                            <img src="@Url.Content(product.ImageUrl ?? "/Content/images/default-product.png")"
+                                 class="product-img"
+                                 alt="@product.Name"
+                                 onerror="this.src='/Content/images/default-product.png'" />
+                        </div>
+
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-1">@product.Name</h5>
+
+                            <div class="text-muted mb-2">
+                                @(product.GenericName ?? "No generic name")
+                            </div>
+
+                            <div class="mb-3">
+                                <span class="badge bg-light text-dark border">
+                                    @product.Strength
+                                </span>
+
+                                <span class="badge bg-light text-dark border">
+                                    @product.DosageForm
+                                </span>
+                            </div>
+
+                            <div class="fw-bold mb-3" style="color:#0B4F6C;">
+                                R @product.Price.ToString("N2")
+                            </div>
+
+                            <a href="@Url.Action("Create", "RefillRequest", new { productId = product.Id })"
+                               class="btn btn-refill">
+                                <i class="fas fa-repeat me-1"></i>
+                                Request Refill
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

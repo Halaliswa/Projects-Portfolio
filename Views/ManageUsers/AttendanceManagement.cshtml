@@ -1,0 +1,360 @@
+﻿@model IEnumerable<ScalaPharmacy.Models.Attendance>
+
+@{
+    ViewBag.Title = "Attendance Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var totalRecords = Model == null ? 0 : Model.Count();
+    var lateCount = Model == null ? 0 : Model.Count(x => x.Status == ScalaPharmacy.Models.AttendanceStatus.Late);
+    var presentCount = Model == null ? 0 : Model.Count(x => x.Status == ScalaPharmacy.Models.AttendanceStatus.Present);
+    var totalHours = Model == null ? 0 : Model.Sum(x => x.HoursWorked);
+    var totalOvertime = Model == null ? 0 : Model.Sum(x => x.OvertimeHours);
+}
+
+<style>
+    .attendance-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 24px;
+    }
+
+    .attendance-header {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+        padding: 30px;
+        border-radius: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 10px 30px rgba(11,79,108,0.25);
+    }
+
+        .attendance-header h2 {
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .summary-card {
+        background: white;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        border-left: 5px solid #0B4F6C;
+    }
+
+    .summary-number {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #1B2A3A;
+    }
+
+    .summary-label {
+        font-size: 0.78rem;
+        color: #6C757D;
+        font-weight: 600;
+    }
+
+    .filter-card {
+        background: white;
+        padding: 18px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        margin-bottom: 24px;
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .attendance-table th {
+        background: #F8F9FA;
+        color: #6C757D;
+        font-size: 0.78rem;
+        padding: 15px;
+        border-bottom: 1px solid #E9ECEF;
+    }
+
+    .attendance-table td {
+        padding: 15px;
+        vertical-align: middle;
+        border-bottom: 1px solid #F1F3F5;
+    }
+
+    .employee-name {
+        font-weight: 800;
+        color: #1B2A3A;
+    }
+
+    .employee-email {
+        font-size: 0.75rem;
+        color: #6C757D;
+    }
+
+    .status-pill {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        display: inline-block;
+    }
+
+    .status-present {
+        background: rgba(46,139,87,0.16);
+        color: #2E8B57;
+    }
+
+    .status-late {
+        background: rgba(244,162,97,0.16);
+        color: #C76D1D;
+    }
+
+    .status-absent {
+        background: rgba(220,53,69,0.16);
+        color: #DC3545;
+    }
+
+    .time-box {
+        background: #F8F9FA;
+        border: 1px solid #E9ECEF;
+        border-radius: 12px;
+        padding: 8px 12px;
+        display: inline-block;
+        font-weight: 700;
+        color: #1B2A3A;
+        font-size: 0.82rem;
+    }
+
+    .empty-state {
+        padding: 50px;
+        text-align: center;
+        color: #6C757D;
+    }
+
+    @@media(max-width: 1200px) {
+        .summary-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media(max-width: 576px) {
+        .summary-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .attendance-page {
+            padding: 14px;
+        }
+    }
+</style>
+
+<div class="attendance-page">
+
+    <div class="attendance-header">
+        <h2><i class="fas fa-clock me-2"></i>Attendance Management</h2>
+        <p class="mb-0">Monitor staff clock-ins, clock-outs, late arrivals and overtime.</p>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-number">@totalRecords</div>
+            <div class="summary-label">Attendance Records</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-number">@presentCount</div>
+            <div class="summary-label">Present</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-number">@lateCount</div>
+            <div class="summary-label">Late Arrivals</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-number">@totalHours.ToString("N1")</div>
+            <div class="summary-label">Total Hours</div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-number">@totalOvertime.ToString("N1")</div>
+            <div class="summary-label">Overtime Hours</div>
+        </div>
+    </div>
+
+    <div class="filter-card">
+        @using (Html.BeginForm("AttendanceManagement", "ManageUsers", FormMethod.Get))
+        {
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Start Date</label>
+                    <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">End Date</label>
+                    <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Search</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search employee, email or status..." />
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-filter me-1"></i>Filter
+                    </button>
+                </div>
+            </div>
+        }
+
+        <div class="row g-3 mt-1">
+            <div class="col-md-4">
+                <select id="statusFilter" class="form-select">
+                    <option value="">All statuses</option>
+                    <option value="Present">Present</option>
+                    <option value="Late">Late</option>
+                    <option value="Absent">Absent</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button type="button" class="btn btn-outline-secondary w-100" onclick="clearFilters()">
+                    <i class="fas fa-undo me-1"></i>Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table attendance-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Date</th>
+                        <th>Clock In</th>
+                        <th>Clock Out</th>
+                        <th>Hours Worked</th>
+                        <th>Overtime</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <i class="fas fa-inbox fa-2x mb-2"></i>
+                                    <div>No attendance records found</div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            var employeeName = item.Employee != null
+                                ? item.Employee.FirstName + " " + item.Employee.LastName
+                                : "Unknown Employee";
+
+                            var employeeEmail = item.Employee != null
+                                ? item.Employee.Email
+                                : "No email";
+
+                            var status = item.Status.ToString();
+                            var statusClass = "status-" + status.ToLower();
+
+                            var clockIn = item.ClockInTime.HasValue
+                                ? item.ClockInTime.Value.ToString("HH:mm")
+                                : "Not clocked in";
+
+                            var clockOut = item.ClockOutTime.HasValue
+                                ? item.ClockOutTime.Value.ToString("HH:mm")
+                                : "Not clocked out";
+
+                            var searchText = (employeeName + " " + employeeEmail + " " + status + " " + item.Date.ToString("dd MMM yyyy")).ToLower();
+
+                            <tr class="attendance-row"
+                                data-search="@searchText"
+                                data-status="@status">
+
+                                <td>
+                                    <div class="employee-name">@employeeName</div>
+                                    <div class="employee-email">@employeeEmail</div>
+                                </td>
+
+                                <td>
+                                    <strong>@item.Date.ToString("dd MMM yyyy")</strong><br />
+                                    <small class="text-muted">@item.Date.ToString("dddd")</small>
+                                </td>
+
+                                <td>
+                                    <span class="time-box">@clockIn</span>
+                                </td>
+
+                                <td>
+                                    <span class="time-box">@clockOut</span>
+                                </td>
+
+                                <td>
+                                    <strong>@item.HoursWorked.ToString("N2") hrs</strong>
+                                </td>
+
+                                <td>
+                                    <strong>@item.OvertimeHours.ToString("N2") hrs</strong>
+                                </td>
+
+                                <td>
+                                    <span class="status-pill @statusClass">@status</span>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script>
+        $('#searchInput, #statusFilter').on('input change', function () {
+            filterRows();
+        });
+
+        function filterRows() {
+            var search = ($('#searchInput').val() || '').toLowerCase();
+            var status = $('#statusFilter').val();
+
+            $('.attendance-row').each(function () {
+                var rowSearch = $(this).data('search');
+                var rowStatus = $(this).data('status');
+
+                var matchesSearch = !search || rowSearch.indexOf(search) !== -1;
+                var matchesStatus = !status || rowStatus === status;
+
+                $(this).toggle(matchesSearch && matchesStatus);
+            });
+        }
+
+        function clearFilters() {
+            $('#searchInput').val('');
+            $('#statusFilter').val('');
+            filterRows();
+        }
+    </script>
+}

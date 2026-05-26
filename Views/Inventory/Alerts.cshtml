@@ -1,0 +1,592 @@
+﻿<!-- Views/Inventory/Alerts.cshtml -->
+@model ScalaPharmacy.ViewModels.InventoryListViewModel
+@{
+    ViewBag.Title = "Inventory Alerts - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .alerts-container {
+        padding: 20px;
+    }
+
+    /* Header Section */
+    .alerts-header {
+        background: linear-gradient(135deg, #0B4F6C 0%, #1A6F8F 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .alerts-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.08) 1%, transparent 1%);
+        background-size: 20px 20px;
+        animation: shimmer 20s linear infinite;
+    }
+
+    @@keyframes shimmer {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+    }
+
+    .alerts-header h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .alerts-header p {
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    /* Stats Cards */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(11, 79, 108, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+    }
+
+    .stat-icon i {
+        font-size: 1.8rem;
+        color: #0B4F6C;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1B2A3A;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        color: #6C757D;
+        margin-top: 5px;
+    }
+
+    /* Alert Cards */
+    .alert-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    .alert-card-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .alert-card-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .alert-card-header h3 i {
+        margin-right: 8px;
+    }
+
+    .alert-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .badge-warning {
+        background: rgba(244, 162, 97, 0.15);
+        color: #F4A261;
+    }
+
+    .badge-danger {
+        background: rgba(231, 111, 81, 0.15);
+        color: #E76F51;
+    }
+
+    .badge-secondary {
+        background: rgba(108, 117, 125, 0.15);
+        color: #6C757D;
+    }
+
+    /* Alert Items */
+    .alert-items {
+        padding: 0;
+    }
+
+    .alert-item {
+        padding: 16px 24px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        transition: background 0.3s ease;
+    }
+
+    .alert-item:hover {
+        background: rgba(11, 79, 108, 0.03);
+    }
+
+    .alert-item:last-child {
+        border-bottom: none;
+    }
+
+    .item-info {
+        flex: 1;
+    }
+
+    .item-name {
+        font-weight: 700;
+        color: #1B2A3A;
+        margin-bottom: 4px;
+    }
+
+    .item-details {
+        font-size: 0.75rem;
+        color: #6C757D;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .item-status {
+        text-align: right;
+        min-width: 120px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .status-low {
+        background: rgba(244, 162, 97, 0.15);
+        color: #F4A261;
+    }
+
+    .status-expiring {
+        background: rgba(231, 111, 81, 0.15);
+        color: #E76F51;
+    }
+
+    .quantity {
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #6C757D;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        opacity: 0.5;
+    }
+
+    /* Tab Navigation */
+    .tab-navigation {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .tab-btn {
+        padding: 10px 24px;
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 30px;
+        font-weight: 600;
+        color: #6C757D;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .tab-btn.active {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+    }
+
+    .tab-btn:hover:not(.active) {
+        background: rgba(11, 79, 108, 0.1);
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .stats-row {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .alert-item {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .item-status {
+            text-align: center;
+        }
+
+        .alert-card-header {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="alerts-container">
+    <!-- Header Section -->
+    <div class="alerts-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2>
+                    <i class="fas fa-bell me-2"></i>
+                    Inventory Alerts
+                </h2>
+                <p>Monitor low stock items and products approaching expiry dates</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="d-inline-block bg-white bg-opacity-20 rounded-3 px-4 py-2">
+                    <i class="fas fa-sync-alt me-2"></i>
+                    Live Monitoring
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-number" id="lowStockTotal">@Model.LowStockAlerts.TotalLowStockCount</div>
+            <div class="stat-label">Low Stock Items</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-calendar-week"></i>
+            </div>
+            <div class="stat-number">@Model.ExpiryAlerts.ExpiringIn30Days.Count</div>
+            <div class="stat-label">Expiring in 30 Days</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="stat-number">@(Model.ExpiryAlerts.ExpiringIn60Days.Count + Model.ExpiryAlerts.ExpiringIn90Days.Count)</div>
+            <div class="stat-label">Expiring in 60-90 Days</div>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+        <button class="tab-btn active" data-tab="lowstock">
+            <i class="fas fa-exclamation-triangle me-2"></i>Low Stock
+        </button>
+        <button class="tab-btn" data-tab="expiring30">
+            <i class="fas fa-calendar-week me-2"></i>Expiring in 30 Days
+        </button>
+        <button class="tab-btn" data-tab="expiring60">
+            <i class="fas fa-calendar-alt me-2"></i>Expiring in 60 Days
+        </button>
+        <button class="tab-btn" data-tab="expiring90">
+            <i class="fas fa-calendar-alt me-2"></i>Expiring in 90 Days
+        </button>
+    </div>
+
+    <!-- Low Stock Tab -->
+    <div id="lowstock" class="tab-content active">
+        <div class="alert-card">
+            <div class="alert-card-header">
+                <h3>
+                    <i class="fas fa-exclamation-triangle" style="color: #F4A261;"></i>
+                    Low Stock Items
+                </h3>
+                <span class="alert-badge badge-warning">
+                    <i class="fas fa-bell me-1"></i>Reorder Required
+                </span>
+            </div>
+            <div class="alert-items">
+                @if (!Model.LowStockAlerts.LowStockItems.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <p>No low stock items found. All products are well stocked!</p>
+                    </div>
+                }
+                else
+                {
+                    foreach (var item in Model.LowStockAlerts.LowStockItems)
+                    {
+                        <div class="alert-item">
+                            <div class="item-info">
+                                <div class="item-name">@item.ProductName</div>
+                                <div class="item-details">
+                                    <span><i class="fas fa-barcode me-1"></i>Batch: @item.BatchNumber</span>
+                                    <span><i class="fas fa-calendar-alt me-1"></i>Expires: @item.ExpiryDate.ToString("dd MMM yyyy")</span>
+                                </div>
+                            </div>
+                            <div class="item-status">
+                                <div class="status-badge status-low">
+                                    <i class="fas fa-box me-1"></i>Only @item.AvailableQuantity left
+                                </div>
+                                <a href="@Url.Action("AddStock", "Inventory", new { productId = item.ProductId })" class="btn btn-sm btn-outline-primary mt-2">
+                                    <i class="fas fa-plus-circle me-1"></i>Reorder
+                                </a>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Expiring in 30 Days Tab -->
+    <div id="expiring30" class="tab-content">
+        <div class="alert-card">
+            <div class="alert-card-header">
+                <h3>
+                    <i class="fas fa-calendar-week" style="color: #E76F51;"></i>
+                    Expiring in 30 Days
+                </h3>
+                <span class="alert-badge badge-danger">
+                    <i class="fas fa-hourglass-half me-1"></i>Urgent Action Required
+                </span>
+            </div>
+            <div class="alert-items">
+                @if (!Model.ExpiryAlerts.ExpiringIn30Days.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <p>No products expiring in the next 30 days.</p>
+                    </div>
+                }
+                else
+                {
+                    foreach (var item in Model.ExpiryAlerts.ExpiringIn30Days)
+                    {
+                        <div class="alert-item">
+                            <div class="item-info">
+                                <div class="item-name">@item.ProductName</div>
+                                <div class="item-details">
+                                    <span><i class="fas fa-barcode me-1"></i>Batch: @item.BatchNumber</span>
+                                    <span><i class="fas fa-boxes me-1"></i>Quantity: @item.AvailableQuantity units</span>
+                                </div>
+                            </div>
+                            <div class="item-status">
+                                <div class="status-badge status-expiring">
+                                    <i class="fas fa-clock me-1"></i>@item.DaysToExpiry days left
+                                </div>
+                                <button class="btn btn-sm btn-warning mt-2" onclick="markForPromotion(@item.)">
+                                    <i class="fas fa-tags me-1"></i>Mark for Promotion
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Expiring in 60 Days Tab -->
+    <div id="expiring60" class="tab-content">
+        <div class="alert-card">
+            <div class="alert-card-header">
+                <h3>
+                    <i class="fas fa-calendar-alt" style="color: #F4A261;"></i>
+                    Expiring in 60 Days
+                </h3>
+                <span class="alert-badge badge-warning">
+                    <i class="fas fa-clock me-1"></i>Plan Ahead
+                </span>
+            </div>
+            <div class="alert-items">
+                @if (!Model.ExpiryAlerts.ExpiringIn60Days.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <p>No products expiring in 60 days.</p>
+                    </div>
+                }
+                else
+                {
+                    foreach (var item in Model.ExpiryAlerts.ExpiringIn60Days)
+                    {
+                        <div class="alert-item">
+                            <div class="item-info">
+                                <div class="item-name">@item.ProductName</div>
+                                <div class="item-details">
+                                    <span><i class="fas fa-barcode me-1"></i>Batch: @item.BatchNumber</span>
+                                    <span><i class="fas fa-boxes me-1"></i>Quantity: @item.AvailableQuantity units</span>
+                                </div>
+                            </div>
+                            <div class="item-status">
+                                <div class="status-badge status-expiring">
+                                    <i class="fas fa-calendar me-1"></i>@item.DaysToExpiry days left
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Expiring in 90 Days Tab -->
+    <div id="expiring90" class="tab-content">
+        <div class="alert-card">
+            <div class="alert-card-header">
+                <h3>
+                    <i class="fas fa-calendar-alt" style="color: #6C757D;"></i>
+                    Expiring in 90 Days
+                </h3>
+                <span class="alert-badge badge-secondary">
+                    <i class="fas fa-info-circle me-1"></i>Monitor
+                </span>
+            </div>
+            <div class="alert-items">
+                @if (!Model.ExpiryAlerts.ExpiringIn90Days.Any())
+                {
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <p>No products expiring in 90 days.</p>
+                    </div>
+                }
+                else
+                {
+                    foreach (var item in Model.ExpiryAlerts.ExpiringIn90Days)
+                    {
+                        <div class="alert-item">
+                            <div class="item-info">
+                                <div class="item-name">@item.ProductName</div>
+                                <div class="item-details">
+                                    <span><i class="fas fa-barcode me-1"></i>Batch: @item.BatchNumber</span>
+                                    <span><i class="fas fa-boxes me-1"></i>Quantity: @item.AvailableQuantity units</span>
+                                </div>
+                            </div>
+                            <div class="item-status">
+                                <div class="status-badge status-expiring">
+                                    <i class="fas fa-calendar me-1"></i>@item.DaysToExpiry days left
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a href="@Url.Action("Index", "Inventory")" class="btn btn-outline-primary me-2">
+                <i class="fas fa-boxes me-2"></i>View All Inventory
+            </a>
+            <a href="@Url.Action("AddStock", "Inventory")" class="btn btn-primary">
+                <i class="fas fa-plus-circle me-2"></i>Add New Stock
+            </a>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Tab switching functionality
+        $(document).ready(function() {
+            $('.tab-btn').on('click', function() {
+                var tabId = $(this).data('tab');
+
+                // Update active tab button
+                $('.tab-btn').removeClass('active');
+                $(this).addClass('active');
+
+                // Update active tab content
+                $('.tab-content').removeClass('active');
+                $('#' + tabId).addClass('active');
+            });
+        });
+
+        function markForPromotion(batchId) {
+            if (confirm('Mark this batch for promotion? This will apply a discount to clear stock.')) {
+                $.post('@Url.Action("MarkForPromotion", "Inventory")', { id: batchId, __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() }, function(result) {
+                    if (result.success) {
+                        alert('Batch marked for promotion successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error: ' + result.message);
+                    }
+                });
+            }
+        }
+
+        // Auto-refresh every 60 seconds (optional)
+        // setInterval(function() { location.reload(); }, 60000);
+    </script>
+}

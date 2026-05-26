@@ -1,0 +1,38 @@
+﻿@model IEnumerable<ScalaPharmacy.Models.RefillRequest>
+@{
+    ViewBag.Title = "My Refill Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4"><i class="fas fa-repeat me-2"></i>My Refill Requests</h2>
+
+    <div class="card shadow-sm rounded-4">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Medication</th>
+                        <th>Quantity</th>
+                        <th>Requested</th>
+                        <th>Status</th>
+                        <th>Staff Note</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.Product.Name</td>
+                            <td>@request.RequestedQuantity</td>
+                            <td>@request.RequestedAt.ToString("dd MMM yyyy")</td>
+                            <td><strong>@request.Status</strong></td>
+                            <td>@request.StaffNote</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

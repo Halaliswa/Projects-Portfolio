@@ -1,0 +1,366 @@
+﻿<!-- Views/Order/Track.cshtml -->
+@model ScalaPharmacy.Models.Order
+@{
+    ViewBag.Title = "Track Order - " + Model.OrderNumber;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .track-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .track-header {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95));
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+        text-align: center;
+    }
+
+    .order-number {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 10px;
+    }
+
+    .order-status-large {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 15px 0;
+    }
+
+    .track-progress {
+        display: flex;
+        justify-content: space-between;
+        margin: 40px 0;
+        position: relative;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 30px 20px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .track-progress::before {
+        content: '';
+        position: absolute;
+        top: 50px;
+        left: 10%;
+        right: 10%;
+        height: 3px;
+        background: linear-gradient(90deg, #e2e8f0, #667eea, #e2e8f0);
+        z-index: 0;
+    }
+
+    .track-step {
+        text-align: center;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+    }
+
+    .track-step-icon {
+        width: 60px;
+        height: 60px;
+        background: white;
+        border: 3px solid #e2e8f0;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        transition: all 0.3s ease;
+        font-size: 1.3rem;
+    }
+
+    .track-step.completed .track-step-icon {
+        background: linear-gradient(135deg, #48bb78, #38a169);
+        border-color: #48bb78;
+        color: white;
+    }
+
+    .track-step.active .track-step-icon {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-color: #667eea;
+        color: white;
+        animation: pulse 1.5s infinite;
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+    }
+
+    @@keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+        }
+        70% {
+            box-shadow: 0 0 0 15px rgba(102, 126, 234, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+        }
+    }
+
+    .track-step-label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #4a5568;
+    }
+
+    .track-step-date {
+        font-size: 0.7rem;
+        color: #a0aec0;
+        margin-top: 5px;
+    }
+
+    .track-step.completed .track-step-label {
+        color: #48bb78;
+    }
+
+    .track-step.active .track-step-label {
+        color: #667eea;
+    }
+
+    .info-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        padding: 25px;
+        margin-bottom: 20px;
+    }
+
+    .info-title {
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .timeline-item {
+        padding: 15px 0;
+        border-left: 3px solid #e2e8f0;
+        margin-left: 20px;
+        padding-left: 25px;
+        position: relative;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -9px;
+        top: 20px;
+        width: 15px;
+        height: 15px;
+        background: #667eea;
+        border-radius: 50%;
+    }
+
+    .timeline-date {
+        font-size: 0.8rem;
+        color: #a0aec0;
+        margin-bottom: 5px;
+    }
+
+    .timeline-status {
+        font-weight: 700;
+        color: #2d3748;
+    }
+
+    .timeline-note {
+        font-size: 0.85rem;
+        color: #718096;
+        margin-top: 5px;
+    }
+
+    @@media (max-width: 768px) {
+        .track-step-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 0.9rem;
+        }
+
+        .track-step-label {
+            font-size: 0.7rem;
+        }
+
+        .track-progress::before {
+            top: 35px;
+        }
+    }
+</style>
+
+<div class="track-container">
+    <!-- Track Header -->
+    <div class="track-header">
+        <div class="order-number">
+            <i class="fas fa-receipt me-2"></i>Order #@Model.OrderNumber
+        </div>
+        <div class="order-status-large">
+            @if (Model.Status == ScalaPharmacy.Models.OrderStatus.Delivered)
+            {
+                <i class="fas fa-check-circle me-2"></i>
+            }
+            else if (Model.Status == ScalaPharmacy.Models.OrderStatus.Cancelled)
+            {
+                <i class="fas fa-times-circle me-2"></i>
+            }
+            else
+            {
+                <i class="fas fa-truck-fast me-2"></i>
+            }
+            @Model.Status.ToString()
+        </div>
+        <p class="mb-0 opacity-75">
+            Ordered on @Model.OrderDate.ToString("dd MMMM yyyy, HH:mm")
+        </p>
+    </div>
+
+    <!-- Tracking Progress -->
+    <div class="track-progress">
+        @{
+            var statuses = new[] { "Pending", "Confirmed", "Paid", "Fulfilling", "Delivered" };
+            var currentStatus = Model.Status.ToString();
+            var currentIndex = Array.IndexOf(statuses, currentStatus);
+
+            var statusIcons = new Dictionary<string, string>
+            {
+                { "Pending", "fa-clock" },
+                { "Confirmed", "fa-check-circle" },
+                { "Paid", "fa-credit-card" },
+                { "Fulfilling", "fa-box" },
+                { "Delivered", "fa-truck-fast" }
+            };
+        }
+
+        @for (int i = 0; i < statuses.Length; i++)
+        {
+            var status = statuses[i];
+            var isCompleted = i <= currentIndex;
+            var isActive = i == currentIndex;
+            var icon = statusIcons[status];
+
+            <div class="track-step @(isCompleted ? "completed" : "") @(isActive ? "active" : "")">
+                <div class="track-step-icon">
+                    <i class="fas @icon"></i>
+                </div>
+                <div class="track-step-label">@status</div>
+            </div>
+        }
+    </div>
+
+    <!-- Order Information -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="info-card">
+                <div class="info-title">
+                    <i class="fas fa-info-circle me-2" style="color: #667eea;"></i>
+                    Order Summary
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal:</span>
+                    <span>R @Model.SubTotal.ToString("N2")</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>VAT (15%):</span>
+                    <span>R @Model.TaxAmount.ToString("N2")</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2 fw-bold">
+                    <span>Total:</span>
+                    <span style="color: #667eea;">R @Model.TotalAmount.ToString("N2")</span>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-between">
+                    <span>Payment Method:</span>
+                    <span>@(Model.PaymentMethod ?? "Pending")</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Fulfillment:</span>
+                    <span>@Model.FulfillmentType</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-card">
+                <div class="info-title">
+                    <i class="fas fa-map-marker-alt me-2" style="color: #667eea;"></i>
+                    Delivery / Pickup Information
+                </div>
+                @if (Model.FulfillmentType == ScalaPharmacy.Models.FulfillmentType.Delivery)
+                {
+                    <p class="mb-1"><strong>Address:</strong> @Model.DeliveryAddress</p>
+                    <p class="mb-1"><strong>City:</strong> @Model.DeliveryCity</p>
+                    <p><strong>Postal Code:</strong> @Model.DeliveryPostalCode</p>
+                }
+                else
+                {
+                    <p><strong>Pickup Time Slot:</strong> @(Model.PickupTimeSlot ?? "To be confirmed")</p>
+                    <p class="mb-0"><i class="fas fa-store me-2"></i>Scala Pharmacy - Durban Location</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Timeline -->
+    <div class="info-card">
+        <div class="info-title">
+            <i class="fas fa-history me-2" style="color: #667eea;"></i>
+            Order Timeline
+        </div>
+        @foreach (var history in Model.StatusHistories.OrderByDescending(h => h.ChangedAt))
+        {
+            <div class="timeline-item">
+                <div class="timeline-date">
+                    <i class="far fa-calendar-alt me-1"></i>
+                    @history.ChangedAt.ToString("dd MMMM yyyy, HH:mm")
+                </div>
+                <div class="timeline-status">
+                    @if (history.Status == ScalaPharmacy.Models.OrderStatus.Pending)
+                    {
+                        <i class="fas fa-clock text-warning me-1"></i>
+                    }
+                    else if (history.Status == ScalaPharmacy.Models.OrderStatus.Confirmed)
+                    {
+                        <i class="fas fa-check-circle text-info me-1"></i>
+                    }
+                    else if (history.Status == ScalaPharmacy.Models.OrderStatus.Paid)
+                    {
+                        <i class="fas fa-credit-card text-success me-1"></i>
+                    }
+                    else if (history.Status == ScalaPharmacy.Models.OrderStatus.Fulfilling)
+                    {
+                        <i class="fas fa-box text-primary me-1"></i>
+                    }
+                    else if (history.Status == ScalaPharmacy.Models.OrderStatus.Delivered)
+                    {
+                        <i class="fas fa-truck-fast text-success me-1"></i>
+                    }
+                    else if (history.Status == ScalaPharmacy.Models.OrderStatus.Cancelled)
+                    {
+                        <i class="fas fa-times-circle text-danger me-1"></i>
+                    }
+                    @history.Status.ToString()
+                </div>
+                @if (!string.IsNullOrEmpty(history.Note))
+                {
+                    <div class="timeline-note">
+                        <i class="fas fa-comment me-1"></i>@history.Note
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="text-center">
+        <a href="@Url.Action("Details", "Order", new { id = Model.Id })" class="btn btn-outline-primary me-2">
+            <i class="fas fa-info-circle me-2"></i>View Full Details
+        </a>
+        <a href="@Url.Action("MyOrders", "Order")" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Orders
+        </a>
+    </div>
+</div>

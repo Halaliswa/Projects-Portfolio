@@ -1,0 +1,548 @@
+﻿@model ScalaPharmacy.Models.Order
+@{
+    ViewBag.Title = "Payment Receipt - Scala Pharmacy";
+
+    var totalItems = Model.OrderItems != null ? Model.OrderItems.Sum(x => x.Quantity) : 0;
+    var isDelivery = Model.FulfillmentType == ScalaPharmacy.Models.FulfillmentType.Delivery;
+    var isPickup = Model.FulfillmentType == ScalaPharmacy.Models.FulfillmentType.Pickup;
+}
+
+<style>
+    :root {
+        --pm-primary: #0B4F6C;
+        --pm-primary-dark: #073B52;
+        --pm-secondary: #1A6F8F;
+        --pm-accent: #F4A261;
+        --pm-success: #2E8B57;
+        --pm-danger: #DC3545;
+        --pm-dark: #162635;
+        --pm-text: #233648;
+        --pm-muted: #7B8794;
+        --pm-white: #ffffff;
+        --pm-bg: #F4F7FB;
+        --pm-border: rgba(15, 23, 42, 0.06);
+        --pm-shadow-sm: 0 10px 25px rgba(15, 23, 42, 0.05);
+        --pm-shadow-md: 0 18px 40px rgba(15, 23, 42, 0.08);
+        --pm-shadow-lg: 0 28px 70px rgba(11, 79, 108, 0.14);
+    }
+
+    .receipt-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-bottom: 20px;
+    }
+
+    .receipt-hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 32px;
+        padding: 40px;
+        margin-bottom: 28px;
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+        box-shadow: var(--pm-shadow-lg);
+    }
+
+        .receipt-hero::before {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -80px;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+        }
+
+        .receipt-hero::after {
+            content: "";
+            position: absolute;
+            left: -60px;
+            bottom: -80px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244,162,97,0.18), transparent 70%);
+        }
+
+    .receipt-hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .success-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,0.18);
+        font-size: 0.8rem;
+        font-weight: 800;
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .receipt-hero h2 {
+        font-size: 2.4rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+    }
+
+    .receipt-hero p {
+        margin: 0;
+        color: rgba(255,255,255,0.88);
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .hero-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,0.18);
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .pm-card {
+        background: rgba(255,255,255,0.97);
+        border-radius: 28px;
+        border: 1px solid rgba(15,23,42,0.05);
+        box-shadow: var(--pm-shadow-md);
+        overflow: hidden;
+    }
+
+    .pm-card-header {
+        padding: 22px 24px;
+        background: linear-gradient(135deg, #F8FAFC, #EEF4F8);
+        border-bottom: 1px solid #E8EEF4;
+    }
+
+        .pm-card-header h5 {
+            margin: 0;
+            font-weight: 800;
+            color: var(--pm-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pm-card-header i {
+            color: var(--pm-primary);
+        }
+
+    .pm-card-body {
+        padding: 24px;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .detail-item {
+        background: #FBFDFF;
+        border: 1px solid #E9EFF5;
+        border-radius: 18px;
+        padding: 16px;
+    }
+
+    .detail-label {
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--pm-muted);
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .detail-value {
+        color: var(--pm-dark);
+        font-weight: 700;
+        line-height: 1.6;
+    }
+
+    .paid-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(46,139,87,0.12);
+        color: var(--pm-success);
+        font-weight: 800;
+        font-size: 0.84rem;
+    }
+
+    .receipt-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 16px 0;
+        border-bottom: 1px solid #EDF2F7;
+    }
+
+        .receipt-item:last-child {
+            border-bottom: none;
+        }
+
+    .receipt-item-title {
+        font-weight: 800;
+        color: var(--pm-dark);
+        margin-bottom: 4px;
+    }
+
+    .receipt-item-meta {
+        color: var(--pm-muted);
+        font-size: 0.84rem;
+    }
+
+    .receipt-item-price {
+        color: var(--pm-primary);
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .summary-box {
+        background: linear-gradient(135deg, #F8FAFC, #EEF4F8);
+        border: 1px solid #E7EDF4;
+        border-radius: 22px;
+        padding: 18px;
+    }
+
+    .summary-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 12px;
+        color: #4F6071;
+        font-weight: 600;
+    }
+
+        .summary-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-line.total {
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 2px solid #E2E8F0;
+            font-size: 1.08rem;
+            font-weight: 900;
+            color: var(--pm-dark);
+        }
+
+            .summary-line.total span:last-child {
+                color: var(--pm-primary);
+                font-size: 1.35rem;
+            }
+
+    .prescription-list {
+        background: linear-gradient(135deg, #FFF7EC, #FFF2E3);
+        border: 1px solid rgba(244,162,97,0.18);
+        border-radius: 22px;
+        padding: 18px;
+    }
+
+    .prescription-entry {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(244,162,97,0.12);
+    }
+
+        .prescription-entry:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .prescription-entry:first-child {
+            padding-top: 0;
+        }
+
+    .prescription-title {
+        font-weight: 800;
+        color: var(--pm-dark);
+        margin-bottom: 4px;
+    }
+
+    .prescription-meta {
+        color: #85684A;
+        font-size: 0.86rem;
+    }
+
+    .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 24px;
+    }
+
+    .btn-premium,
+    .btn-outline-premium {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 22px;
+        border-radius: 18px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-premium {
+        background: linear-gradient(135deg, var(--pm-primary), var(--pm-secondary));
+        color: white;
+        border: none;
+        box-shadow: 0 16px 28px rgba(11,79,108,0.18);
+    }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+
+    .btn-outline-premium {
+        background: transparent;
+        border: 2px solid rgba(11,79,108,0.14);
+        color: var(--pm-primary);
+    }
+
+        .btn-outline-premium:hover {
+            background: linear-gradient(135deg, var(--pm-primary), var(--pm-secondary));
+            color: white;
+            border-color: transparent;
+        }
+
+    @@media (max-width: 767px) {
+        .receipt-hero {
+            padding: 24px 18px;
+            border-radius: 24px;
+        }
+
+            .receipt-hero h2 {
+                font-size: 1.8rem;
+            }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pm-card {
+            border-radius: 24px;
+        }
+
+        .action-row {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="receipt-page">
+    <div class="receipt-hero">
+        <div class="receipt-hero-content">
+            <div class="success-badge">
+                <i class="fas fa-circle-check"></i>
+                Payment Successful
+            </div>
+
+            <h2>Receipt for Order @Model.OrderNumber</h2>
+            <p>
+                Your payment has been received successfully. Below is your official order receipt and fulfilment information.
+            </p>
+
+            <div class="hero-meta">
+                <div class="hero-chip">
+                    <i class="fas fa-receipt"></i>
+                    Receipt Ready
+                </div>
+                <div class="hero-chip">
+                    <i class="fas fa-boxes-stacked"></i>
+                    @totalItems Items
+                </div>
+                <div class="hero-chip">
+                    <i class="fas fa-shield-heart"></i>
+                    Trusted Pharmacy Order
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="pm-card mb-4">
+                <div class="pm-card-header">
+                    <h5><i class="fas fa-file-invoice"></i>Receipt Details</h5>
+                </div>
+                <div class="pm-card-body">
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Order Number</div>
+                            <div class="detail-value">@Model.OrderNumber</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label">Order Status</div>
+                            <div class="detail-value">
+                                <span class="paid-badge">
+                                    <i class="fas fa-check-circle"></i>
+                                    @Model.Status
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label">Order Date</div>
+                            <div class="detail-value">@Model.OrderDate.ToString("dd MMM yyyy, HH:mm")</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label">Payment Method</div>
+                            <div class="detail-value">@(string.IsNullOrWhiteSpace(Model.PaymentMethod) ? "Online Payment" : Model.PaymentMethod)</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label">Transaction Reference</div>
+                            <div class="detail-value">@(string.IsNullOrWhiteSpace(Model.PaymentTransactionId) ? "N/A" : Model.PaymentTransactionId)</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label">Fulfilment Type</div>
+                            <div class="detail-value">@Model.FulfillmentType</div>
+                        </div>
+
+                        @if (isDelivery)
+                        {
+                            <div class="detail-item">
+                                <div class="detail-label">Delivery Address</div>
+                                <div class="detail-value">
+                                    @Model.DeliveryAddress<br />
+                                    @Model.DeliveryCity @Model.DeliveryPostalCode
+                                </div>
+                            </div>
+                        }
+
+                        @if (isPickup)
+                        {
+                            <div class="detail-item">
+                                <div class="detail-label">Pickup Time Slot</div>
+                                <div class="detail-value">@(string.IsNullOrWhiteSpace(Model.PickupTimeSlot) ? "Not selected" : Model.PickupTimeSlot)</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="pm-card mb-4">
+                <div class="pm-card-header">
+                    <h5><i class="fas fa-box-open"></i>Purchased Items</h5>
+                </div>
+                <div class="pm-card-body">
+                    @if (Model.OrderItems != null && Model.OrderItems.Any())
+                    {
+                        foreach (var item in Model.OrderItems)
+                        {
+                            <div class="receipt-item">
+                                <div>
+                                    <div class="receipt-item-title">@(item.Product != null ? item.Product.Name : "Product") x @item.Quantity</div>
+                                    <div class="receipt-item-meta">
+                                        Unit Price: R @item.UnitPrice.ToString("N2")
+                                    </div>
+                                </div>
+                                <div class="receipt-item-price">
+                                    R @item.TotalPrice.ToString("N2")
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No receipt items available.</p>
+                    }
+                </div>
+            </div>
+
+            @if (Model.OrderPrescriptions != null && Model.OrderPrescriptions.Any())
+            {
+                <div class="pm-card">
+                    <div class="pm-card-header">
+                        <h5><i class="fas fa-file-prescription"></i>Linked Prescriptions</h5>
+                    </div>
+                    <div class="pm-card-body">
+                        <div class="prescription-list">
+                            @foreach (var orderPrescription in Model.OrderPrescriptions)
+                            {
+                                <div class="prescription-entry">
+                                    <div class="prescription-title">
+                                        @(orderPrescription.Prescription != null ? orderPrescription.Prescription.PrescriptionNumber : "Prescription")
+                                    </div>
+                                    <div class="prescription-meta">
+                                        Linked to this order successfully
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-4">
+            <div class="pm-card">
+                <div class="pm-card-header">
+                    <h5><i class="fas fa-receipt"></i>Order Summary</h5>
+                </div>
+                <div class="pm-card-body">
+                    <div class="summary-box">
+                        <div class="summary-line">
+                            <span>Items</span>
+                            <span>@totalItems</span>
+                        </div>
+
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span>R @Model.SubTotal.ToString("N2")</span>
+                        </div>
+
+                        <div class="summary-line">
+                            <span>VAT</span>
+                            <span>R @Model.TaxAmount.ToString("N2")</span>
+                        </div>
+
+                        <div class="summary-line total">
+                            <span>Total Paid</span>
+                            <span>R @Model.TotalAmount.ToString("N2")</span>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="button" class="btn-premium" onclick="window.print();">
+                            <i class="fas fa-print"></i> Print Receipt
+                        </button>
+
+                        <a href="@Url.Action("Index", "Product")" class="btn-outline-premium">
+                            <i class="fas fa-bag-shopping"></i> Continue Shopping
+                        </a>
+
+                        <a href="@Url.Action("Details", "Order", new { id = Model.Id })" class="btn-outline-premium">
+                            <i class="fas fa-eye"></i> View Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

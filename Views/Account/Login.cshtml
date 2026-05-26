@@ -1,0 +1,391 @@
+﻿@using ScalaPharmacy.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "Sign In - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Professional Login Page Styles */
+    .login-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .login-card {
+        max-width: 450px;
+        width: 100%;
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .login-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-header {
+        background: linear-gradient(135deg, #0B4F6C 0%, #1A6F8F 100%);
+        padding: 35px 30px;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.08) 1%, transparent 1%);
+        background-size: 20px 20px;
+    }
+
+    .login-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+    }
+
+    .login-header h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .login-header p {
+        opacity: 0.85;
+        margin-top: 8px;
+        font-size: 0.9rem;
+    }
+
+    .login-body {
+        padding: 35px 30px;
+    }
+
+    .form-group {
+        margin-bottom: 24px;
+    }
+
+    .input-group-custom {
+        position: relative;
+        margin-bottom: 5px;
+    }
+
+    .input-group-custom i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6C757D;
+        font-size: 1rem;
+        z-index: 1;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 14px 15px 14px 45px;
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .form-control-custom:focus {
+        border-color: #0B4F6C;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(11, 79, 108, 0.1);
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #1B2A3A;
+        font-size: 0.85rem;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 25px;
+    }
+
+    .checkbox-custom {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .checkbox-custom input {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+    }
+
+    .checkbox-custom label {
+        margin: 0;
+        font-size: 0.85rem;
+        color: #4A5568;
+        cursor: pointer;
+    }
+
+    .forgot-link {
+        font-size: 0.85rem;
+        color: #0B4F6C;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .forgot-link:hover {
+        color: #1A6F8F;
+        text-decoration: underline;
+    }
+
+    .btn-login {
+        width: 100%;
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        margin-bottom: 20px;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(11, 79, 108, 0.3);
+    }
+
+    .register-link {
+        text-align: center;
+        border-top: 1px solid #E2E8F0;
+        padding-top: 20px;
+        margin-top: 10px;
+    }
+
+    .register-link p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #6C757D;
+    }
+
+    .register-link a {
+        color: #0B4F6C;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .register-link a:hover {
+        text-decoration: underline;
+    }
+
+    /* Alert Styles */
+    .alert-custom {
+        background: #FEF3F2;
+        border-left: 4px solid #E76F51;
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 25px;
+        font-size: 0.85rem;
+        color: #E76F51;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .alert-custom i {
+        font-size: 1.1rem;
+    }
+
+    .validation-summary {
+        background: #FEF3F2;
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+    }
+
+    .validation-summary ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+    .validation-summary li {
+        color: #E76F51;
+        font-size: 0.85rem;
+    }
+
+    /* Divider */
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 25px 0;
+        color: #6C757D;
+        font-size: 0.8rem;
+    }
+
+    .divider::before,
+    .divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .divider span {
+        padding: 0 15px;
+    }
+
+    /* Social Login */
+    .social-login {
+        margin-top: 20px;
+    }
+
+    .btn-google {
+        width: 100%;
+        background: white;
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 12px;
+        color: #4A5568;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn-google:hover {
+        border-color: #0B4F6C;
+        background: #F8F9FA;
+    }
+
+    .btn-google i {
+        color: #DB4437;
+        font-size: 1.1rem;
+    }
+
+    /* Responsive */
+    @@media (max-width: 480px) {
+        .login-header {
+            padding: 25px 20px;
+        }
+
+        .login-body {
+            padding: 25px 20px;
+        }
+
+        .login-icon {
+            width: 55px;
+            height: 55px;
+            font-size: 1.5rem;
+        }
+
+        .login-header h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-icon">
+                <i class="fas fa-prescription-bottle-alt"></i>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to your pharmacy account</p>
+        </div>
+
+        <div class="login-body">
+            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+
+                if (!ViewData.ModelState.IsValid && ViewData.ModelState.Values.Any(v => v.Errors.Any()))
+                {
+                    <div class="alert-custom">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>@Html.ValidationSummary(true, "Please correct the following errors:")</span>
+                    </div>
+                }
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <div class="input-group-custom">
+                        <i class="fas fa-envelope"></i>
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control-custom", placeholder = "your@email.com" })
+                    </div>
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger", style = "font-size:0.75rem; margin-top:5px; display:block;" })
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-group-custom">
+                        <i class="fas fa-lock"></i>
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control-custom", placeholder = "••••••••" })
+                    </div>
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger", style = "font-size:0.75rem; margin-top:5px; display:block;" })
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-custom">
+                        @Html.CheckBoxFor(m => m.RememberMe)
+                        <span>Remember me</span>
+                    </label>
+                    <a href="@Url.Action("ForgotPassword", "Account")" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                </button>
+
+                <div class="divider">
+                    <span>New to Scala Pharmacy?</span>
+                </div>
+
+                <div class="register-link">
+                    <p>Don't have an account? <a href="@Url.Action("Register", "Account")">Create an account</a></p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        // Add animation to input fields
+        $(document).ready(function() {
+            $('.form-control-custom').on('focus', function() {
+                $(this).parent().find('i').css('color', '#0B4F6C');
+            }).on('blur', function() {
+                $(this).parent().find('i').css('color', '#6C757D');
+            });
+        });
+    </script>
+}

@@ -1,0 +1,361 @@
+﻿<!-- Views/Prescription/Pending.cshtml -->
+@model IEnumerable<ScalaPharmacy.Models.Prescription>
+@{
+    ViewBag.Title = "Pending Prescriptions";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .pending-container {
+        padding: 20px;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        border-radius: 24px;
+        padding: 25px 30px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .stats-row {
+        display: flex;
+        gap: 20px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    .stat-pill {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 12px 24px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .stat-pill .number {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #667eea;
+    }
+
+    .stat-pill .label {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    .prescriptions-table {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        overflow: hidden;
+    }
+
+    .prescriptions-table th {
+        background: rgba(102, 126, 234, 0.05);
+        padding: 16px 20px;
+        font-weight: 600;
+        color: #1a1a2e;
+        border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .prescriptions-table td {
+        padding: 16px 20px;
+        vertical-align: middle;
+        border-bottom: 1px solid rgba(102, 126, 234, 0.05);
+    }
+
+    .prescriptions-table tr:hover {
+        background: rgba(102, 126, 234, 0.04);
+    }
+
+    .patient-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .patient-avatar {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .patient-avatar i {
+        font-size: 1.3rem;
+        color: #667eea;
+    }
+
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-pending {
+        background: rgba(245, 158, 11, 0.15);
+        color: #f59e0b;
+    }
+
+    .status-urgent {
+        background: rgba(239, 68, 68, 0.15);
+        color: #ef4444;
+        animation: pulse 1.5s infinite;
+    }
+
+    @@keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+    }
+
+    .btn-review {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        border-radius: 10px;
+        padding: 8px 16px;
+        color: white;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-review:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: #cbd5e0;
+        margin-bottom: 20px;
+    }
+
+    .filter-section {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .filter-input {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 10px 16px;
+        transition: all 0.3s ease;
+    }
+
+    .filter-input:focus {
+        border-color: #667eea;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    @@media (max-width: 768px) {
+        .prescriptions-table {
+            font-size: 0.85rem;
+        }
+
+        .prescriptions-table th,
+        .prescriptions-table td {
+            padding: 12px;
+        }
+    }
+</style>
+
+<div class="pending-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-file-prescription me-2" style="color: #667eea;"></i>
+                    Pending Prescriptions
+                </h2>
+                <p class="text-muted mb-0">Review and verify patient prescriptions</p>
+            </div>
+            <div class="stats-row">
+                <div class="stat-pill">
+                    <div class="number" id="totalCount">0</div>
+                    <div class="label">Total Pending</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="number" id="urgentCount">0</div>
+                    <div class="label">Urgent (24h+)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <input type="text" id="searchInput" class="filter-input" placeholder="Search by patient name or prescription #" style="flex: 1;">
+        <select id="sortSelect" class="filter-input">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First (Urgent)</option>
+        </select>
+    </div>
+
+    <!-- Prescriptions Table -->
+    <div class="prescriptions-table">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Prescription #</th>
+                        <th>Patient Information</th>
+                        <th>Uploaded</th>
+                        <th>Doctor</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                </thead>
+                <tbody id="prescriptionsTableBody">
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty-state">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                    <h5>No Pending Prescriptions</h5>
+                                    <p class="text-muted">All prescriptions have been reviewed.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var prescription in Model)
+                        {
+                            var isUrgent = prescription.UploadedAt < DateTime.Now.AddDays(-1);
+                            <tr data-id="@prescription.Id" data-uploaded="@prescription.UploadedAt.ToString("yyyy-MM-dd HH:mm:ss")">
+                                <td>
+                                    >
+                                    <strong>@prescription.PrescriptionNumber</strong>
+                                </td>
+                                <td>
+                                    <div class="patient-info">
+                                        <div class="patient-avatar">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">@prescription.User.FirstName @prescription.User.LastName</div>
+                                            <small class="text-muted">@prescription.User.Email</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div>
+                                        <i class="far fa-calendar-alt me-1 text-muted"></i>
+                                        @prescription.UploadedAt.ToString("dd MMM yyyy, HH:mm")
+                                    </div>
+                                    <small class="text-muted">@prescription.UploadedAt.ToString("dddd")</small>
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(prescription.DoctorName))
+                                    {
+                                        <div>
+                                            <i class="fas fa-user-md me-1 text-muted"></i>
+                                            @prescription.DoctorName
+                                        </div>
+                                        <small class="text-muted">Practice #: @(prescription.PracticeNumber ?? "N/A")</small>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Not specified</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (isUrgent)
+                                    {
+                                        <span class="status-badge status-urgent">
+                                            <i class="fas fa-exclamation-circle"></i> URGENT
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-pending">
+                                            <i class="fas fa-clock"></i> Pending
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a href="@Url.Action("Review", "Prescription", new { id = prescription.Id })" class="btn-review">
+                                            <i class="fas fa-stethoscope me-1"></i> Review
+                                        </a>
+                                        <a href="@Url.Action("Download", "Prescription", new { id = prescription.Id })" class="btn btn-outline-secondary btn-sm">
+                                            <i class="fas fa-download"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function() {
+            updateCounts();
+
+            // Search functionality
+            $('#searchInput').on('keyup', function() {
+                var value = $(this).val().toLowerCase();
+                $('#prescriptionsTableBody tr').filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+                updateCounts();
+            });
+
+            // Sort functionality
+            $('#sortSelect').on('change', function() {
+                var sortOrder = $(this).val();
+                var rows = $('#prescriptionsTableBody tr').get();
+
+                rows.sort(function(a, b) {
+                    var dateA = new Date($(a).data('uploaded'));
+                    var dateB = new Date($(b).data('uploaded'));
+
+                    if (sortOrder === 'newest') {
+                        return dateB - dateA;
+                    } else {
+                        return dateA - dateB;
+                    }
+                });
+
+                $.each(rows, function(index, row) {
+                    $('#prescriptionsTableBody').append(row);
+                });
+            });
+        });
+
+        function updateCounts() {
+            var visibleRows = $('#prescriptionsTableBody tr:visible').length;
+            var urgentRows = $('#prescriptionsTableBody tr:visible .status-urgent').length;
+            $('#totalCount').text(visibleRows);
+            $('#urgentCount').text(urgentRows);
+        }
+
+        // Auto-refresh every 30 seconds
+        setInterval(function() {
+            location.reload();
+        }, 30000);
+    </script>
+}

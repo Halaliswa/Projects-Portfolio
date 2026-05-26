@@ -1,0 +1,89 @@
+﻿<!-- Views/Report/Expiry.cshtml -->
+@model IEnumerable<ScalaPharmacy.ViewModels.InventoryItemReport>
+@{
+    ViewBag.Title = "Expiry Report - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.css";
+}
+
+<style>
+    .report-container {
+        padding: 20px;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #E76F51 0%, #DC3545 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+    }
+
+    .expiry-table {
+        background: rgba(255,255,255,0.95);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(11,79,108,0.15);
+    }
+
+        .expiry-table th {
+            background: rgba(231,111,81,0.1);
+            padding: 12px;
+        }
+
+        .expiry-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+    .expiry-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .expiry-urgent {
+        background: rgba(231,111,81,0.15);
+        color: #E76F51;
+    }
+
+    .expiry-warning {
+        background: rgba(244,162,97,0.15);
+        color: #F4A261;
+    }
+
+    .btn-export {
+        background: linear-gradient(135deg, #E76F51, #DC3545);
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        color: white;
+        font-weight: 600;
+    }
+</style>
+
+<div class="report-container">
+    <div class="report-header">
+        <h2><i class="fas fa-calendar-times me-2"></i>Expiry Report</h2>
+        <p>Products nearing expiration dates</p>
+    </div>
+
+    <div class="expiry-table">
+        <table class="table mb-0">
+            <thead><tr><th>Product</th><th>Batch</th><th>Quantity</th><th>Expiry Date</th><th>Days Left</th><th>Status</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var statusClass = item.DaysToExpiry <= 30 ? "expiry-urgent" : "expiry-warning";
+                    var statusText = item.DaysToExpiry <= 30 ? "Critical" : "Warning";
+                    <tr><td>@item.ProductName</td><td>@item.BatchNumber</td><td>@item.Quantity</td><td>@item.ExpiryDate.ToString("dd MMM yyyy")</td><td>@item.DaysToExpiry days</td><td><span class="expiry-badge @statusClass">@statusText</span></td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="action-buttons mt-3 text-end">
+        <a href="@Url.Action("ExportExpiry")" class="btn-export"><i class="fas fa-download me-2"></i>Export to CSV</a>
+        <a href="@Url.Action("Index")" class="btn-export" style="background: #6C757D;"><i class="fas fa-arrow-left me-2"></i>Back</a>
+    </div>
+</div>

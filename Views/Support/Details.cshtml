@@ -1,0 +1,132 @@
+﻿<!-- Views/Support/Details.cshtml -->
+@model ScalaPharmacy.ViewModels.TicketDetailViewModel
+@{
+    ViewBag.Title = "Ticket #" + Model.Ticket.TicketNumber;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .ticket-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .ticket-header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        padding: 25px;
+        margin-bottom: 20px;
+    }
+
+    .message-bubble {
+        background: rgba(102, 126, 234, 0.05);
+        border-radius: 16px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+        .message-bubble.customer {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-left: 4px solid #667eea;
+        }
+
+        .message-bubble.staff {
+            background: rgba(72, 187, 120, 0.05);
+            border-left: 4px solid #48bb78;
+            margin-left: 30px;
+        }
+
+    .response-form {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        padding: 25px;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="ticket-container">
+    <!-- Ticket Header -->
+    <div class="ticket-header">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h3 class="mb-1">#@Model.Ticket.TicketNumber</h3>
+                <p class="text-muted mb-0">
+                    <i class="far fa-calendar-alt me-1"></i>Created: @Model.Ticket.CreatedAt.ToString("dd MMM yyyy, HH:mm")
+                </p>
+            </div>
+            <div>
+                <span class="badge-status status-@Model.Ticket.Status.ToString().ToLower()">
+                    @Model.Ticket.Status
+                </span>
+            </div>
+        </div>
+        <hr />
+        <h5>@Model.Ticket.Subject</h5>
+        <p class="mb-0">@Model.Ticket.Message</p>
+    </div>
+
+    <!-- Messages -->
+    <div class="messages">
+        @foreach (var response in Model.Responses)
+        {
+            <div class="message-bubble @(response.ResponderUser.UserName == Model.Ticket.User.UserName ? "customer" : "staff")">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>
+                        <i class="fas @(response.ResponderUser.UserName == Model.Ticket.User.UserName ? "fa-user" : "fa-user-md") me-1"></i>
+                        @(response.ResponderUser.UserName == Model.Ticket.User.UserName ? "You" : "Support Team")
+                    </strong>
+                    <small class="text-muted">@response.RespondedAt.ToString("dd MMM yyyy, HH:mm")</small>
+                </div>
+                <p class="mb-0">@response.Message</p>
+            </div>
+        }
+    </div>
+
+    <!-- Response Form -->
+    @if (Model.CanRespond)
+    {
+        <div class="response-form">
+            <h5 class="mb-3">
+                <i class="fas fa-reply me-2"></i>
+                @(User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Pharmacist") ? "Respond to Customer" : "Add Response")
+            </h5>
+            @using (Html.BeginForm("Respond", "Support", new { id = Model.Ticket.Id }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <textarea name="response" class="form-control" rows="4" placeholder="Type your response here..."></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i>Send Response
+                    </button>
+
+                    @if (Model.CanClose)
+                    {
+                        <button type="button" class="btn btn-success" onclick="closeTicket()">
+                            <i class="fas fa-check-circle me-2"></i>Close Ticket
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section scripts {
+    <script>
+        function closeTicket() {
+            if (confirm('Are you sure you want to close this ticket?')) {
+                $.post('@Url.Action("Close", "Support")/' + @Model.Ticket.Id, { __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() }, function() {
+                    location.reload();
+                });
+            }
+        }
+    </script>
+}

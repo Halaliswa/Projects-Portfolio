@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\controllers\\manageuserscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\manageuserscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\models\\addpharmacistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\addpharmacistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\controllers\\drivercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\drivercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ManageUsersController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\ManageUsersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ManageUsersController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\ManageUsersController.cs",
+              "RelativeToolTip": "Controllers\\ManageUsersController.cs",
+              "ViewState": "AgIAAAMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T05:19:57.767Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AddPharmacistViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\AddPharmacistViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\AddPharmacistViewModel.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\AddPharmacistViewModel.cs",
+              "RelativeToolTip": "Models\\AddPharmacistViewModel.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAiwCAAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T05:19:20.275Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Employee.cs",
+              "RelativeDocumentMoniker": "Models\\Employee.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Employee.cs",
+              "RelativeToolTip": "Models\\Employee.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAkwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T05:18:46.28Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DriverController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\DriverController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DriverController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\DriverController.cs",
+              "RelativeToolTip": "Controllers\\DriverController.cs",
+              "ViewState": "AgIAABYBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T05:02:33.491Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+﻿<!-- Views/Order/UpdateStatus.cshtml -->
+@model ScalaPharmacy.Models.Order
+@{
+    ViewBag.Title = "Update Order Status - " + Model.OrderNumber;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .update-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .update-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+        overflow: hidden;
+    }
+
+    .update-header {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        padding: 25px;
+        color: white;
+        text-align: center;
+    }
+
+    .update-body {
+        padding: 30px;
+    }
+
+    .current-status {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .current-status-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #2d3748;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #0B4F6C;
+        box-shadow: 0 0 0 3px rgba(11, 79, 108, 0.1);
+        outline: none;
+    }
+
+    .btn-update {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-weight: 600;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+    .btn-update:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(11, 79, 108, 0.3);
+    }
+
+    .status-flow {
+        margin-top: 20px;
+        padding: 15px;
+        background: #F8F9FA;
+        border-radius: 12px;
+    }
+
+    .status-flow-title {
+        font-weight: 700;
+        margin-bottom: 10px;
+        font-size: 0.85rem;
+    }
+
+    .status-steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .status-step {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .status-step.completed {
+        background: #2E8B57;
+        color: white;
+    }
+
+    .status-step.current {
+        background: #0B4F6C;
+        color: white;
+    }
+
+    .status-step.pending {
+        background: #E2E8F0;
+        color: #6C757D;
+    }
+
+    .status-arrow {
+        color: #CBD5E0;
+        font-size: 0.7rem;
+    }
+
+    .warning-box {
+        background: #FEF3F2;
+        border-left: 4px solid #E76F51;
+        border-radius: 12px;
+        padding: 15px;
+        margin: 20px 0;
+    }
+
+    .warning-box i {
+        color: #E76F51;
+        margin-right: 10px;
+    }
+
+    @@media (max-width: 768px) {
+        .status-steps {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .status-arrow {
+            transform: rotate(90deg);
+            display: inline-block;
+            margin-left: 15px;
+        }
+    }
+</style>
+
+<div class="update-container">
+    <div class="update-card">
+        <div class="update-header">
+            <h3 class="mb-1">
+                <i class="fas fa-edit me-2"></i>Update Order Status
+            </h3>
+            <p class="mb-0 opacity-75">Order #@Model.OrderNumber</p>
+        </div>
+
+        <div class="update-body">
+            <div class="current-status">
+                <div class="text-muted mb-2">Current Status</div>
+                <div class="current-status-badge" style="background: rgba(11, 79, 108, 0.1); color: #0B4F6C;">
+                    @Model.Status.ToString()
+                </div>
+            </div>
+
+            <!-- Status Flow Indicator -->
+            <div class="status-flow">
+                <div class="status-flow-title">Order Progress</div>
+                <div class="status-steps">
+                    @{
+                        var statuses = new[] { "Pending", "Confirmed", "Paid", "Fulfilling", "ReadyForPickup", "Dispatched", "Delivered" };
+                        var currentStatus = Model.Status.ToString();
+                        var currentIndex = Array.IndexOf(statuses, currentStatus);
+                        var isCompleted = false;
+                    }
+
+                    @for (int i = 0; i < statuses.Length; i++)
+                    {
+                        var status = statuses[i];
+                        var displayName = status == "ReadyForPickup" ? "Ready for Pickup" : status;
+                        var isCurrent = status == currentStatus;
+                        var isPast = i < currentIndex;
+
+                        <span class="status-step @(isPast || isCurrent ? "completed" : "pending") @(isCurrent ? "current" : "")">
+                            @if (isPast || isCurrent)
+                            {
+                                <i class="fas fa-check-circle me-1"></i>
+                            }
+                            @displayName
+                        </span>
+
+                        if (i < statuses.Length - 1)
+                        {
+                            <span class="status-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        }
+                    }
+                </div>
+            </div>
+
+            @if (Model.Status == ScalaPharmacy.Models.OrderStatus.Delivered ||
+                 Model.Status == ScalaPharmacy.Models.OrderStatus.Cancelled ||
+                 Model.Status == ScalaPharmacy.Models.OrderStatus.Refunded)
+            {
+                <div class="warning-box">
+                    <i class="fas fa-ban"></i>
+                    <strong>Cannot Update Status</strong>
+                    <p class="mb-0 mt-1">This order has been @Model.Status.ToString(). Status cannot be changed further.</p>
+                </div>
+            }
+            else
+            {
+                using (Html.BeginForm("UpdateStatus", "Order", new { id = Model.Id }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-group">
+                        <label class="form-label">New Status</label>
+                        <select name="newStatus" class="form-select" required>
+                            <option value="">Select Status</option>
+                            @{
+                                var allowedStatuses = new List<string>();
+                                var currentStatusName = Model.Status.ToString();
+
+                                // Only show forward statuses
+                                if (currentStatusName == "Pending")
+                                {
+                                    allowedStatuses = new List<string> { "Confirmed", "Cancelled" };
+                                }
+                                else if (currentStatusName == "Confirmed")
+                                {
+                                    allowedStatuses = new List<string> { "Paid", "Cancelled" };
+                                }
+                                else if (currentStatusName == "Paid")
+                                {
+                                    allowedStatuses = new List<string> { "Fulfilling", "Cancelled" };
+                                }
+                                else if (currentStatusName == "Fulfilling")
+                                {
+                                    allowedStatuses = new List<string> { "ReadyForPickup", "Dispatched" };
+                                }
+                                else if (currentStatusName == "ReadyForPickup")
+                                {
+                                    allowedStatuses = new List<string> { "Delivered", "Cancelled" };
+                                }
+                                else if (currentStatusName == "Dispatched")
+                                {
+                                    allowedStatuses = new List<string> { "Delivered" };
+                                }
+
+                                foreach (var status in allowedStatuses)
+                                {
+                                    <option value="@status">@status</option>
+                                }
+                            }
+                        </select>
+                        <small class="text-muted">Status can only move forward. Previous statuses cannot be selected again.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Note (Optional)</label>
+                        <textarea name="note" class="form-control" rows="3" placeholder="Add a note about this status update..."></textarea>
+                    </div>
+
+                    <div class="warning-box" style="background: #E3F2FD; border-left-color: #1A6F8F;">
+                        <i class="fas fa-info-circle" style="color: #1A6F8F;"></i>
+                        <strong>Information:</strong> Status updates are permanent and cannot be reversed. Once updated, you cannot go back to a previous status.
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn-update">
+                            <i class="fas fa-save me-2"></i>Update Status
+                        </button>
+                    </div>
+                }
+            }
+
+            <div class="text-center mt-3">
+                <a href="@Url.Action("Details", "Order", new { id = Model.Id })" class="text-decoration-none">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Order Details
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Add confirmation before updating status
+        $('form').on('submit', function(e) {
+            var newStatus = $('select[name="newStatus"] option:selected').text();
+            if (newStatus && !confirm('Are you sure you want to change the status to "' + newStatus + '"? This action cannot be reversed.')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+}

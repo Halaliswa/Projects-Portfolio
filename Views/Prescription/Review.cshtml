@@ -1,0 +1,138 @@
+﻿<!-- Views/Prescription/Review.cshtml -->
+@model ScalaPharmacy.ViewModels.PrescriptionReviewViewModel
+@{
+    ViewBag.Title = "Review Prescription";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Prescription Details</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Prescription Number:</strong> @Model.PrescriptionNumber</p>
+                <p><strong>Patient:</strong> @Model.PatientName (@Model.PatientEmail)</p>
+                <p><strong>Uploaded:</strong> @Model.UploadedAt.ToString("dd MMM yyyy HH:mm")</p>
+                <p><strong>Doctor:</strong> @(Model.DoctorName ?? "Not specified")</p>
+                <p><strong>Practice Number:</strong> @(Model.PracticeNumber ?? "Not specified")</p>
+                <p><strong>Notes:</strong> @(Model.Notes ?? "None")</p>
+
+                <hr />
+                <h6>Prescription Image</h6>
+                <div class="text-center">
+                    @if (Model.FilePath.ToLower().EndsWith(".pdf"))
+                    {
+                        <a href="@Url.Action("Download", "Prescription", new { id = Model.PrescriptionId })" class="btn btn-primary">
+                            <i class="fas fa-file-pdf"></i> View PDF
+                        </a>
+                    }
+                    else
+                    {
+                        <img src="@Model.FilePath" alt="Prescription" class="img-fluid" style="max-height: 400px;" />
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Patient Allergies</h5>
+            </div>
+            <div class="card-body">
+                @if (!Model.Allergies.Any())
+                {
+                    <p class="text-muted">No allergies recorded.</p>
+                }
+                else
+                {
+                    <ul class="list-group">
+                        @foreach (var allergy in Model.Allergies)
+                        {
+                            <li class="list-group-item">
+                                <strong>@allergy.AllergyName</strong>
+                                @if (!string.IsNullOrEmpty(allergy.Severity))
+                                {
+                                    <span class="badge bg-danger">@allergy.Severity</span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Medical History</h5>
+            </div>
+            <div class="card-body">
+                @if (!Model.MedicalHistories.Any())
+                {
+                    <p class="text-muted">No medical history recorded.</p>
+                }
+                else
+                {
+                    <ul class="list-group">
+                        @foreach (var condition in Model.MedicalHistories)
+                        {
+                            <li class="list-group-item">@condition.Condition</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Review Decision</h5>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("Review", "Prescription", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.PrescriptionId)
+
+                    <div class="mb-3">
+                        <label class="form-label">Decision</label>
+                        <div class="form-check">
+                            @Html.RadioButtonFor(m => m.Approve, true, new { @class = "form-check-input", id = "approveYes" })
+                            <label class="form-check-label" for="approveYes">Approve</label>
+                        </div>
+                        <div class="form-check">
+                            @Html.RadioButtonFor(m => m.Approve, false, new { @class = "form-check-input", id = "approveNo" })
+                            <label class="form-check-label" for="approveNo">Reject</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3" id="rejectionReasonDiv" style="display: none;">
+                        @Html.LabelFor(m => m.RejectionReason, new { @class = "form-label" })
+                        @Html.TextAreaFor(m => m.RejectionReason, new { @class = "form-control", rows = 3, placeholder = "Please provide reason for rejection..." })
+                        @Html.ValidationMessageFor(m => m.RejectionReason, "", new { @class = "text-danger" })
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-check-circle me-2"></i>Submit Review
+                    </button>
+                    <a href="@Url.Action("Pending", "Prescription")" class="btn btn-outline-secondary w-100 mt-2">
+                        <i class="fas fa-arrow-left me-2"></i>Back to List
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $('input[name="Approve"]').change(function() {
+            if ($(this).val() === 'False') {
+                $('#rejectionReasonDiv').show();
+            } else {
+                $('#rejectionReasonDiv').hide();
+            }
+        });
+    </script>
+}

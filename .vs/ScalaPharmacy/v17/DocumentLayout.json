@@ -1,0 +1,870 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\controllers\\drivercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\drivercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\driver\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\driver\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\controllers\\manageuserscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\manageuserscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\views\\manageusers\\addpharmacist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\manageusers\\addpharmacist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\models\\addpharmacistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\addpharmacistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|c:\\users\\halal\\desktop\\2026\\scalapharmacy\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\home\\customerdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\home\\customerdashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\home\\admindashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\home\\admindashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\refillrequest\\manage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\refillrequest\\manage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\controllers\\refillrequestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\refillrequestcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\controllers\\refillcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\refillcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\refillrequest\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\refillrequest\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\refillrequest\\selectproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\refillrequest\\selectproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\refillrequest\\myrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\refillrequest\\myrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\migrations\\202605121311235_addprescriptionproducts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:migrations\\202605121311235_addprescriptionproducts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\prescription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\prescription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\migrations\\202605121118126_addprescriptionproductsandrefillrequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:migrations\\202605121118126_addprescriptionproductsandrefillrequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\prescription\\upload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\prescription\\upload.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\identitymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\identitymodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\prescriptionproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\prescriptionproduct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\refillrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\refillrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\order\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\order\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\migrations\\202605120832467_adddeliverycodetodeliveryassignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:migrations\\202605120832467_adddeliverycodetodeliveryassignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\deliveryassignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\deliveryassignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\order\\allorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\order\\allorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\controllers\\inventorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\inventorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\inventory\\myrefillrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\inventory\\myrefillrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\inventory\\suppliers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\inventory\\suppliers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\inventory\\addsupplier.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\inventory\\addsupplier.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\customerdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\customerdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\inventory\\refillrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\inventory\\refillrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\inventory\\requestrefill.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\inventory\\requestrefill.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\inventory\\receivestock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\inventory\\receivestock.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\inventory\\stockorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\inventory\\stockorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\inventory\\placestockorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\inventory\\placestockorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\migrations\\202605070044270_inventorystockorderingandrefills.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:migrations\\202605070044270_inventorystockorderingandrefills.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\stockorder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\stockorder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\supplier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\supplier.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\prescription\\myprescriptions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\prescription\\myprescriptions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\controllers\\stockordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:controllers\\stockordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\models\\stockorderviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:models\\stockorderviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\stockorder\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\stockorder\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\stockorder\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\stockorder\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\views\\stockorder\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0DB2002F-F1D0-47C2-9CCE-C87F923921C9}|ScalaPharmacy.csproj|solutionrelative:views\\stockorder\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 263,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 32,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AddPharmacist.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\ManageUsers\\AddPharmacist.cshtml",
+              "RelativeDocumentMoniker": "Views\\ManageUsers\\AddPharmacist.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\ManageUsers\\AddPharmacist.cshtml",
+              "RelativeToolTip": "Views\\ManageUsers\\AddPharmacist.cshtml",
+              "ViewState": "AgIAAFcBAAAAAAAAAAAAAHYBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-13T05:21:28.46Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AddPharmacistViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\AddPharmacistViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\AddPharmacistViewModel.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\AddPharmacistViewModel.cs",
+              "RelativeToolTip": "Models\\AddPharmacistViewModel.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAIwEQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T05:21:12.599Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DriverController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\DriverController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DriverController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\DriverController.cs",
+              "RelativeToolTip": "Controllers\\DriverController.cs",
+              "ViewState": "AgIAANQBAAAAAAAAAAAiwOUBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T05:16:23.512Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ManageUsersController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\ManageUsersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ManageUsersController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\ManageUsersController.cs",
+              "RelativeToolTip": "Controllers\\ManageUsersController.cs",
+              "ViewState": "AgIAAH0BAAAAAAAAAAAQwJcBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T05:12:29.328Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProductController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "Controllers\\ProductController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-13T05:12:25.475Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Manage.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\RefillRequest\\Manage.cshtml",
+              "RelativeDocumentMoniker": "Views\\RefillRequest\\Manage.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\RefillRequest\\Manage.cshtml",
+              "RelativeToolTip": "Views\\RefillRequest\\Manage.cshtml",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAAADABAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T22:08:39.182Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T01:21:16.441Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Prescription.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Prescription.cs",
+              "RelativeDocumentMoniker": "Models\\Prescription.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Prescription.cs",
+              "RelativeToolTip": "Models\\Prescription.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAA3wBoAAAB9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:18:05.08Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\RefillRequest\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\RefillRequest\\Create.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\RefillRequest\\Create.cshtml",
+              "RelativeToolTip": "Views\\RefillRequest\\Create.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T11:28:46.976Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SelectProduct.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\RefillRequest\\SelectProduct.cshtml",
+              "RelativeDocumentMoniker": "Views\\RefillRequest\\SelectProduct.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\RefillRequest\\SelectProduct.cshtml",
+              "RelativeToolTip": "Views\\RefillRequest\\SelectProduct.cshtml",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAAAJgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T13:29:29.665Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CustomerDashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Home\\CustomerDashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\CustomerDashboard.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Home\\CustomerDashboard.cshtml",
+              "RelativeToolTip": "Views\\Home\\CustomerDashboard.cshtml",
+              "ViewState": "AgIAACoBAAAAAAAAAAAAADQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:04:15.44Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "RefillController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\RefillController.cs",
+              "RelativeDocumentMoniker": "Controllers\\RefillController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\RefillController.cs",
+              "RelativeToolTip": "Controllers\\RefillController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwA4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:26:42.883Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AdminDashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Home\\AdminDashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\AdminDashboard.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Home\\AdminDashboard.cshtml",
+              "RelativeToolTip": "Views\\Home\\AdminDashboard.cshtml",
+              "ViewState": "AgIAAGYCAAAAAAAAAAAAAHgCAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:58:33.663Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Product.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Product.cs",
+              "RelativeDocumentMoniker": "Models\\Product.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Product.cs",
+              "RelativeToolTip": "Models\\Product.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAzwDUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:25:06.372Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "RefillRequestController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\RefillRequestController.cs",
+              "RelativeDocumentMoniker": "Controllers\\RefillRequestController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\RefillRequestController.cs",
+              "RelativeToolTip": "Controllers\\RefillRequestController.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAQwKQAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T11:20:01.998Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MyRequests.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\RefillRequest\\MyRequests.cshtml",
+              "RelativeDocumentMoniker": "Views\\RefillRequest\\MyRequests.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\RefillRequest\\MyRequests.cshtml",
+              "RelativeToolTip": "Views\\RefillRequest\\MyRequests.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T11:42:35.665Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "202605121118126_AddPrescriptionProductsAndRefillRequests.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Migrations\\202605121118126_AddPrescriptionProductsAndRefillRequests.cs",
+              "RelativeDocumentMoniker": "Migrations\\202605121118126_AddPrescriptionProductsAndRefillRequests.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Migrations\\202605121118126_AddPrescriptionProductsAndRefillRequests.cs",
+              "RelativeToolTip": "Migrations\\202605121118126_AddPrescriptionProductsAndRefillRequests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T11:18:19.891Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "202605121311235_AddPrescriptionProducts.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Migrations\\202605121311235_AddPrescriptionProducts.cs",
+              "RelativeDocumentMoniker": "Migrations\\202605121311235_AddPrescriptionProducts.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Migrations\\202605121311235_AddPrescriptionProducts.cs",
+              "RelativeToolTip": "Migrations\\202605121311235_AddPrescriptionProducts.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T13:11:29.925Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Product\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\Details.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Product\\Details.cshtml",
+              "RelativeToolTip": "Views\\Product\\Details.cshtml",
+              "ViewState": "AgIAAIQCAAAAAAAAAAAAwKQCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T11:21:36.099Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Upload.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Prescription\\Upload.cshtml",
+              "RelativeDocumentMoniker": "Views\\Prescription\\Upload.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Prescription\\Upload.cshtml",
+              "RelativeToolTip": "Views\\Prescription\\Upload.cshtml",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAAwLAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-12T11:29:05.811Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "PrescriptionProduct.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\PrescriptionProduct.cs",
+              "RelativeDocumentMoniker": "Models\\PrescriptionProduct.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\PrescriptionProduct.cs",
+              "RelativeToolTip": "Models\\PrescriptionProduct.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T11:15:50.074Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "202605120832467_AddDeliveryCodeToDeliveryAssignment.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Migrations\\202605120832467_AddDeliveryCodeToDeliveryAssignment.cs",
+              "RelativeDocumentMoniker": "Migrations\\202605120832467_AddDeliveryCodeToDeliveryAssignment.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Migrations\\202605120832467_AddDeliveryCodeToDeliveryAssignment.cs",
+              "RelativeToolTip": "Migrations\\202605120832467_AddDeliveryCodeToDeliveryAssignment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T08:32:58.493Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Suppliers.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\Suppliers.cshtml",
+              "RelativeDocumentMoniker": "Views\\Inventory\\Suppliers.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\Suppliers.cshtml",
+              "RelativeToolTip": "Views\\Inventory\\Suppliers.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T01:20:09.685Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "RefillRequest.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\RefillRequest.cs",
+              "RelativeDocumentMoniker": "Models\\RefillRequest.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\RefillRequest.cs",
+              "RelativeToolTip": "Models\\RefillRequest.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAcwCUAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:42:22.199Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "IdentityModels.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\IdentityModels.cs",
+              "RelativeDocumentMoniker": "Models\\IdentityModels.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\IdentityModels.cs",
+              "RelativeToolTip": "Models\\IdentityModels.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAA3wEsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:42:55.425Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Driver\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Driver\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Driver\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Driver\\Dashboard.cshtml",
+              "ViewState": "AgIAAPEEAAAAAAAAAAAwwAMFAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:04:21.686Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "AllOrders.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Order\\AllOrders.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\AllOrders.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Order\\AllOrders.cshtml",
+              "RelativeToolTip": "Views\\Order\\AllOrders.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T13:17:21.498Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Order\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Order\\Details.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Order\\Details.cshtml",
+              "RelativeToolTip": "Views\\Order\\Details.cshtml",
+              "ViewState": "AgIAAGUCAAAAAAAAAADwv28CAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-11T21:18:33.009Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "DeliveryAssignment.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\DeliveryAssignment.cs",
+              "RelativeDocumentMoniker": "Models\\DeliveryAssignment.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\DeliveryAssignment.cs",
+              "RelativeToolTip": "Models\\DeliveryAssignment.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAwwEkAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T08:22:17.288Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "Controllers\\OrderController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "Controllers\\OrderController.cs",
+              "ViewState": "AgIAABMBAAAAAAAAAAAqwBQBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-12T08:25:53.43Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "AddSupplier.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\AddSupplier.cshtml",
+              "RelativeDocumentMoniker": "Views\\Inventory\\AddSupplier.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\AddSupplier.cshtml",
+              "RelativeToolTip": "Views\\Inventory\\AddSupplier.cshtml",
+              "ViewState": "AgIAACkAAAAAAAAAAAAAADoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T01:19:27.634Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "Models\\Order.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Order.cs",
+              "RelativeToolTip": "Models\\Order.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:17:22.466Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Web.config",
+              "RelativeDocumentMoniker": "Web.config",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Web.config",
+              "RelativeToolTip": "Web.config",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABsAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-05-07T06:20:56.433Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "CustomerDashboardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\CustomerDashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\CustomerDashboardViewModel.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\CustomerDashboardViewModel.cs",
+              "RelativeToolTip": "Models\\CustomerDashboardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T01:12:32.032Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "RefillRequests.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\RefillRequests.cshtml",
+              "RelativeDocumentMoniker": "Views\\Inventory\\RefillRequests.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\RefillRequests.cshtml",
+              "RelativeToolTip": "Views\\Inventory\\RefillRequests.cshtml",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAcwCkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:57:11.938Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "MyRefillRequests.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\MyRefillRequests.cshtml",
+              "RelativeDocumentMoniker": "Views\\Inventory\\MyRefillRequests.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\MyRefillRequests.cshtml",
+              "RelativeToolTip": "Views\\Inventory\\MyRefillRequests.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAABMAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:56:42.972Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "RequestRefill.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\RequestRefill.cshtml",
+              "RelativeDocumentMoniker": "Views\\Inventory\\RequestRefill.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\RequestRefill.cshtml",
+              "RelativeToolTip": "Views\\Inventory\\RequestRefill.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:56:14.206Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "ReceiveStock.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\ReceiveStock.cshtml",
+              "RelativeDocumentMoniker": "Views\\Inventory\\ReceiveStock.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\ReceiveStock.cshtml",
+              "RelativeToolTip": "Views\\Inventory\\ReceiveStock.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAcwFgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:55:37.569Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "StockOrders.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\StockOrders.cshtml",
+              "RelativeDocumentMoniker": "Views\\Inventory\\StockOrders.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\StockOrders.cshtml",
+              "RelativeToolTip": "Views\\Inventory\\StockOrders.cshtml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAcwHkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:55:00.542Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "InventoryController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\InventoryController.cs",
+              "RelativeDocumentMoniker": "Controllers\\InventoryController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\InventoryController.cs",
+              "RelativeToolTip": "Controllers\\InventoryController.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAAAwAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:45:41.135Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "PlaceStockOrder.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\PlaceStockOrder.cshtml",
+              "RelativeDocumentMoniker": "Views\\Inventory\\PlaceStockOrder.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Inventory\\PlaceStockOrder.cshtml",
+              "RelativeToolTip": "Views\\Inventory\\PlaceStockOrder.cshtml",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAcwGIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:54:24.344Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "202605070044270_InventoryStockOrderingAndRefills.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Migrations\\202605070044270_InventoryStockOrderingAndRefills.cs",
+              "RelativeDocumentMoniker": "Migrations\\202605070044270_InventoryStockOrderingAndRefills.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Migrations\\202605070044270_InventoryStockOrderingAndRefills.cs",
+              "RelativeToolTip": "Migrations\\202605070044270_InventoryStockOrderingAndRefills.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:44:37.788Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "StockOrder.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\StockOrder.cs",
+              "RelativeDocumentMoniker": "Models\\StockOrder.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\StockOrder.cs",
+              "RelativeToolTip": "Models\\StockOrder.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAYwEgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:41:15.905Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Supplier.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Supplier.cs",
+              "RelativeDocumentMoniker": "Models\\Supplier.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\Supplier.cs",
+              "RelativeToolTip": "Models\\Supplier.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAwwCAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:40:16.519Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "MyPrescriptions.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Prescription\\MyPrescriptions.cshtml",
+              "RelativeDocumentMoniker": "Views\\Prescription\\MyPrescriptions.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\Prescription\\MyPrescriptions.cshtml",
+              "RelativeToolTip": "Views\\Prescription\\MyPrescriptions.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAFIAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:31:03.351Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\StockOrder\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\StockOrder\\Details.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\StockOrder\\Details.cshtml",
+              "RelativeToolTip": "Views\\StockOrder\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:25:59.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\StockOrder\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\StockOrder\\Create.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\StockOrder\\Create.cshtml",
+              "RelativeToolTip": "Views\\StockOrder\\Create.cshtml",
+              "ViewState": "AgIAACAAAAAAAAAAAADwv0AAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:24:21.012Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\StockOrder\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\StockOrder\\Index.cshtml",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Views\\StockOrder\\Index.cshtml",
+              "RelativeToolTip": "Views\\StockOrder\\Index.cshtml",
+              "ViewState": "AgIAAAIAAAAAAAAAAADwvyIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-07T00:23:44.1Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "StockOrderController.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\StockOrderController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StockOrderController.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Controllers\\StockOrderController.cs",
+              "RelativeToolTip": "Controllers\\StockOrderController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAiwBAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:20:15.671Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "StockOrderViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\StockOrderViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\StockOrderViewModel.cs",
+              "ToolTip": "C:\\Users\\halal\\Desktop\\2026\\ScalaPharmacy\\Models\\StockOrderViewModel.cs",
+              "RelativeToolTip": "Models\\StockOrderViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T00:19:25.982Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

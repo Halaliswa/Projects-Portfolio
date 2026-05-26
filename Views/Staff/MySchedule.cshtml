@@ -1,0 +1,555 @@
+﻿<!-- Views/Staff/MySchedule.cshtml -->
+@model IEnumerable<ScalaPharmacy.Models.ShiftViewModel>
+@{
+    ViewBag.Title = "My Schedule";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .schedule-container {
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .schedule-header {
+        background: linear-gradient(135deg, #0B4F6C 0%, #1A6F8F 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+    }
+
+        .schedule-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .schedule-header p {
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+    .month-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .month-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #1B2A3A;
+    }
+
+    .nav-btn {
+        background: white;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: #1B2A3A;
+    }
+
+        .nav-btn:hover {
+            background: #0B4F6C;
+            color: white;
+            border-color: #0B4F6C;
+            text-decoration: none;
+        }
+
+    .calendar-grid {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .calendar-weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        background: #F8F9FA;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .weekday {
+        padding: 15px;
+        text-align: center;
+        font-weight: 700;
+        color: #4A5568;
+    }
+
+    .calendar-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .calendar-day {
+        min-height: 140px;
+        border-right: 1px solid #E2E8F0;
+        border-bottom: 1px solid #E2E8F0;
+        padding: 10px;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+        .calendar-day:hover {
+            background: #F8F9FA;
+        }
+
+        .calendar-day.other-month {
+            background: #F8F9FA;
+            color: #CBD5E0;
+        }
+
+    .day-number {
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .today {
+        background: rgba(11, 79, 108, 0.05);
+        border: 2px solid #0B4F6C;
+    }
+
+    .shift-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 6px 8px;
+        margin-bottom: 6px;
+        transition: all 0.2s ease;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .shift-card:hover {
+            transform: translateX(2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+    .shift-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .shift-morning {
+        background: rgba(244, 162, 97, 0.15);
+        color: #F4A261;
+    }
+
+    .shift-afternoon {
+        background: rgba(13, 202, 240, 0.15);
+        color: #0dcaf0;
+    }
+
+    .shift-night {
+        background: rgba(11, 79, 108, 0.15);
+        color: #0B4F6C;
+    }
+
+    .shift-time {
+        font-size: 0.65rem;
+        color: #6C757D;
+    }
+
+    .accept-btn {
+        background: #2E8B57;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 4px 10px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .accept-btn:hover {
+            background: #1e6b42;
+            transform: scale(1.02);
+        }
+
+    .accepted-badge {
+        background: #2E8B57;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .pending-badge {
+        background: #F4A261;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.65rem;
+        font-weight: 600;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #6C757D;
+    }
+
+    /* Toast Notification */
+    .toast-notification {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 9999;
+        animation: slideInRight 0.3s ease;
+    }
+
+    @@keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(100px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* Loading Spinner */
+    .loading-spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255,255,255,0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-right: 5px;
+    }
+
+    .swap-btn {
+        background: #0B4F6C;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 4px 10px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-left: 5px;
+    }
+
+        .swap-btn:hover {
+            background: #08394f;
+        }
+
+    @@keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+</style>
+
+<div class="schedule-container">
+    <div class="schedule-header">
+        <h2><i class="fas fa-calendar-alt me-2"></i>My Work Schedule</h2>
+        <p>View your assigned shifts and accept or decline them</p>
+    </div>
+
+    <div class="month-navigation">
+        <a href="@Url.Action("MySchedule", new { year = ViewBag.Year, month = ViewBag.Month - 1 })" class="nav-btn">
+            <i class="fas fa-chevron-left"></i> Previous
+        </a>
+        <div class="month-title">@ViewBag.MonthName</div>
+        <a href="@Url.Action("MySchedule", new { year = ViewBag.Year, month = ViewBag.Month + 1 })" class="nav-btn">
+            Next <i class="fas fa-chevron-right"></i>
+        </a>
+    </div>
+
+    <div class="calendar-grid">
+        <div class="calendar-weekdays">
+            <div class="weekday">Sun</div>
+            <div class="weekday">Mon</div>
+            <div class="weekday">Tue</div>
+            <div class="weekday">Wed</div>
+            <div class="weekday">Thu</div>
+            <div class="weekday">Fri</div>
+            <div class="weekday">Sat</div>
+        </div>
+        <div class="calendar-days" id="calendarDays"></div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Convert the model to a JavaScript array
+        var shifts = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model));
+        var currentYear = @ViewBag.Year;
+        var currentMonth = @ViewBag.Month;
+
+        function buildCalendar() {
+            var firstDay = new Date(currentYear, currentMonth - 1, 1);
+            var lastDay = new Date(currentYear, currentMonth, 0);
+            var startDay = firstDay.getDay();
+            var daysInMonth = lastDay.getDate();
+
+            var calendarHTML = '';
+            var dayCount = 1;
+
+            for (var i = 0; i < 6; i++) {
+                for (var j = 0; j < 7; j++) {
+                    if (i === 0 && j < startDay) {
+                        calendarHTML += '<div class="calendar-day other-month"></div>';
+                    } else if (dayCount > daysInMonth) {
+                        calendarHTML += '<div class="calendar-day other-month"></div>';
+                    } else {
+                        var isToday = isCurrentDate(currentYear, currentMonth, dayCount);
+                        var todayClass = isToday ? 'today' : '';
+                        var dayShifts = getShiftsForDay(dayCount);
+                        var shiftsHtml = '';
+
+                        dayShifts.forEach(shift => {
+                            var shiftClass = `shift-${shift.ShiftType.toLowerCase()}`;
+                            var startTime = new Date(shift.StartTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                            var endTime = new Date(shift.EndTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                            // Check if shift is accepted
+                            var isAccepted = shift.IsAccepted === true;
+
+                            shiftsHtml += `
+                                <div class="shift-card" data-shift-id="${shift.Id}" data-shift-type="${shift.ShiftType}">
+                                    <div>
+                                        <span class="shift-badge ${shiftClass}">${shift.ShiftType}</span>
+                                        <div class="shift-time">${startTime} - ${endTime}</div>
+                                    </div>
+                                   ${!shift.IsAccepted ?
+                                    `<button class="accept-btn" onclick="event.stopPropagation(); acceptShift(${shift.Id}, '${shift.ShiftType}')">
+                   <i class="fas fa-check-circle me-1"></i>Accept
+               </button>` :
+                                    `<div>
+                         <span class="accepted-badge">
+                 <i class="fas fa-check-circle me-1"></i>Accepted
+                   </span>
+        <button class="swap-btn" onclick="event.stopPropagation(); openSwapModal(${shift.Id})">
+            <i class="fas fa-exchange-alt me-1"></i>Swap
+        </button>
+    </div>`
+}
+                                </div>
+                            `;
+                        });
+
+                        if (dayShifts.length === 0) {
+                            shiftsHtml = '<div class="empty-state" style="padding: 10px; font-size: 0.7rem;">No shifts</div>';
+                        }
+
+                        calendarHTML += `
+                            <div class="calendar-day ${todayClass}">
+                                <div class="day-number">${dayCount}</div>
+                                ${shiftsHtml}
+                            </div>
+                        `;
+                        dayCount++;
+                    }
+                }
+            }
+
+            document.getElementById('calendarDays').innerHTML = calendarHTML;
+        }
+
+        function getShiftsForDay(day) {
+            return shifts.filter(s => new Date(s.ShiftDate).getDate() === day);
+        }
+
+        function isCurrentDate(year, month, day) {
+            var today = new Date();
+            return today.getFullYear() === year && today.getMonth() + 1 === month && today.getDate() === day;
+        }
+
+        function acceptShift(shiftId, shiftType) {
+            Swal.fire({
+                title: 'Accept Shift?',
+                text: `Are you sure you want to accept the ${shiftType} shift?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#2E8B57',
+                cancelButtonColor: '#6C757D',
+                confirmButtonText: 'Yes, accept it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Show loading on the button
+                    Swal.fire({
+                        title: 'Processing...',
+                        text: 'Please wait while we update your shift.',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+
+                    $.ajax({
+                        url: '@Url.Action("AcceptShift", "Staff")',
+                        type: 'POST',
+                        data: { shiftId: shiftId },
+                        success: function(response) {
+                            if (response.success) {
+                                // Instead of just updating local array, reload the data from server
+                                refreshShiftsFromServer();
+
+                                Swal.fire({
+                                    title: 'Accepted!',
+                                    text: response.message,
+                                    icon: 'success',
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                });
+                            } else {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: response.message,
+                                    icon: 'error'
+                                });
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            Swal.fire({
+                                title: 'Error!',
+                                text: 'An error occurred while accepting the shift. Please try again.',
+                                icon: 'error'
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        function openSwapModal(myShiftId) {
+    $.ajax({
+        url: '@Url.Action("GetAvailableShiftsForSwap", "Staff")',
+        type: 'GET',
+        data: { myShiftId: myShiftId },
+        success: function (response) {
+            if (!response.success) {
+                Swal.fire('Error', response.message, 'error');
+                return;
+            }
+
+            if (response.shifts.length === 0) {
+                Swal.fire('No Shifts Available', 'There are no accepted shifts available for swapping.', 'info');
+                return;
+            }
+
+            var optionsHtml = '<option value="">-- Select shift to swap with --</option>';
+
+            response.shifts.forEach(function (shift) {
+                optionsHtml += `
+                    <option value="${shift.ShiftId}">
+                        ${shift.EmployeeName} | ${shift.ShiftDate} | ${shift.ShiftType} | ${shift.TimeRange}
+                    </option>`;
+            });
+
+            Swal.fire({
+                title: 'Request Shift Swap',
+                html: `
+                    <select id="targetShiftId" class="swal2-input">
+                        ${optionsHtml}
+                    </select>
+                    <textarea id="swapReason" class="swal2-textarea" placeholder="Reason for swap request"></textarea>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Submit Request',
+                confirmButtonColor: '#0B4F6C',
+                cancelButtonColor: '#6C757D',
+                preConfirm: function () {
+                    var targetShiftId = $('#targetShiftId').val();
+                    var reason = $('#swapReason').val();
+
+                    if (!targetShiftId) {
+                        Swal.showValidationMessage('Please select a shift');
+                        return false;
+                    }
+
+                    if (!reason || reason.trim().length < 5) {
+                        Swal.showValidationMessage('Please enter a valid reason');
+                        return false;
+                    }
+
+                    return {
+                        targetShiftId: targetShiftId,
+                        reason: reason
+                    };
+                }
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    submitSwapRequest(myShiftId, result.value.targetShiftId, result.value.reason);
+                }
+            });
+        },
+        error: function () {
+            Swal.fire('Error', 'Could not load available shifts.', 'error');
+        }
+    });
+        }
+
+        function submitSwapRequest(requestingShiftId, targetShiftId, reason) {
+    var token = $('input[name="__RequestVerificationToken"]').val();
+
+    $.ajax({
+        url: '@Url.Action("RequestShiftSwap", "Staff")',
+        type: 'POST',
+        data: {
+            __RequestVerificationToken: token,
+            requestingShiftId: requestingShiftId,
+            targetShiftId: targetShiftId,
+            reason: reason
+        },
+        success: function (response) {
+            if (response.success) {
+                Swal.fire({
+                    title: 'Request Submitted',
+                    text: response.message,
+                    icon: 'success',
+                    timer: 2500,
+                    showConfirmButton: false
+                });
+            } else {
+                Swal.fire('Error', response.message, 'error');
+            }
+        },
+        error: function () {
+            Swal.fire('Error', 'An error occurred while submitting the swap request.', 'error');
+        }
+    });
+}
+
+        function refreshShiftsFromServer() {
+            $.ajax({
+                url: '@Url.Action("GetShiftsForMonthJson", "Staff")',
+                type: 'GET',
+                data: { year: currentYear, month: currentMonth },
+                success: function(data) {
+                    if (data.success) {
+                        shifts = data.shifts;
+                        buildCalendar();
+                    }
+                },
+                error: function() {
+                    console.log('Failed to refresh shifts');
+                }
+            });
+        }
+
+        buildCalendar();
+    </script>
+}

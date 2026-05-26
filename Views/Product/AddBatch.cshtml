@@ -1,0 +1,42 @@
+﻿@model ScalaPharmacy.Models.InventoryBatch
+
+<h2>Add Inventory Batch</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.ProductId)
+
+    <div>
+        <label>Product</label>
+        <input type="text" value="@ViewBag.ProductName" class="form-control" readonly />
+    </div>
+
+    <div>
+        <label>Batch Number</label>
+        @Html.TextBoxFor(m => m.BatchNumber)
+    </div>
+
+    <div>
+        <label>Quantity</label>
+        @Html.TextBoxFor(m => m.Quantity, new { type = "number" })
+    </div>
+
+    <div>
+        <label>Reserved Quantity</label>
+        @Html.TextBoxFor(m => m.ReservedQuantity, new { type = "number" })
+    </div>
+
+    <div>
+        <label>Expiry Date</label>
+        @Html.TextBoxFor(m => m.ExpiryDate, new { type = "date" })
+    </div>
+
+    <div>
+        <label>Purchase Price</label>
+        @Html.TextBoxFor(m => m.PurchasePrice)
+    </div>
+
+    <button type="submit">Save Batch</button>
+}

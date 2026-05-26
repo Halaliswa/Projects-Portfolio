@@ -1,0 +1,305 @@
+﻿@model IEnumerable<ScalaPharmacy.Models.RefillRequest>
+
+@{
+    ViewBag.Title = "Manage Refill Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .manage-wrapper {
+        padding: 28px 0;
+    }
+
+    .manage-hero {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+        border-radius: 26px;
+        padding: 30px;
+        margin-bottom: 26px;
+        box-shadow: 0 18px 45px rgba(11,79,108,.18);
+    }
+
+    .request-card {
+        background: white;
+        border-radius: 22px;
+        border: 1px solid #EEF2F7;
+        box-shadow: 0 12px 30px rgba(0,0,0,.06);
+        padding: 22px;
+        margin-bottom: 18px;
+    }
+
+    .product-img {
+        width: 88px;
+        height: 88px;
+        object-fit: contain;
+        background: #F8FAFC;
+        border-radius: 16px;
+        padding: 8px;
+    }
+
+    .status-pill {
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: .78rem;
+    }
+
+    .status-pending {
+        background: #FFF3E0;
+        color: #F4A261;
+    }
+
+    .status-approved {
+        background: #E8F5E9;
+        color: #2E8B57;
+    }
+
+    .status-rejected {
+        background: #FFEBEE;
+        color: #E76F51;
+    }
+
+    .status-cancelled {
+        background: #ECEFF1;
+        color: #607D8B;
+    }
+
+    .mini-label {
+        font-size: .72rem;
+        text-transform: uppercase;
+        color: #6C757D;
+        font-weight: 800;
+    }
+
+    .mini-value {
+        font-weight: 800;
+        color: #1B2A3A;
+    }
+
+    .staff-note {
+        border-radius: 14px;
+        border: 2px solid #E2E8F0;
+        padding: 10px 12px;
+        resize: vertical;
+    }
+
+    .btn-approve {
+        background: linear-gradient(135deg, #2E8B57, #198754);
+        border: none;
+        color: white;
+        border-radius: 999px;
+        font-weight: 800;
+        padding: 9px 18px;
+    }
+
+    .btn-reject {
+        background: linear-gradient(135deg, #E76F51, #dc3545);
+        border: none;
+        color: white;
+        border-radius: 999px;
+        font-weight: 800;
+        padding: 9px 18px;
+    }
+
+    .empty-state {
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0,0,0,.06);
+    }
+</style>
+
+<div class="container manage-wrapper">
+
+    <div class="manage-hero">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h2 class="fw-bold mb-2">
+                    <i class="fas fa-prescription-bottle-medical me-2"></i>
+                    Manage Refill Requests
+                </h2>
+                <p class="mb-0 opacity-75">
+                    Review customer refill requests and approve or decline them.
+                </p>
+            </div>
+
+            <a href="@Url.Action("Manage", "RefillRequest")" class="btn btn-light rounded-pill fw-bold px-4">
+                <i class="fas fa-sync-alt me-1"></i>
+                Refresh
+            </a>
+        </div>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+            <h4 class="fw-bold">No Refill Requests Found</h4>
+            <p class="text-muted mb-0">
+                Customer refill requests will appear here once submitted.
+            </p>
+        </div>
+    }
+    else
+    {
+        foreach (var request in Model)
+        {
+            var statusClass = "status-cancelled";
+
+            switch (request.Status)
+            {
+                case ScalaPharmacy.Models.RefillRequestStatus.Pending:
+                    statusClass = "status-pending";
+                    break;
+                case ScalaPharmacy.Models.RefillRequestStatus.Approved:
+                    statusClass = "status-approved";
+                    break;
+                case ScalaPharmacy.Models.RefillRequestStatus.Rejected:
+                    statusClass = "status-rejected";
+                    break;
+                case ScalaPharmacy.Models.RefillRequestStatus.Cancelled:
+                    statusClass = "status-cancelled";
+                    break;
+            }
+
+            <div class="request-card">
+                <div class="row g-3 align-items-center">
+
+                    <div class="col-md-1 text-center">
+                        <img src="@Url.Content(request.Product.ImageUrl ?? "/Content/images/default-product.png")"
+                             class="product-img"
+                             onerror="this.src='/Content/images/default-product.png'" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <h5 class="fw-bold mb-1">
+                            @request.Product.Name
+                        </h5>
+
+                        <div class="text-muted small mb-2">
+                            @request.Product.DosageForm @request.Product.Strength
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="mini-label">Customer</div>
+                                <div class="mini-value">
+                                    @(request.User != null
+                                        ? request.User.FirstName + " " + request.User.LastName
+                                        : "N/A")
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="mini-label">Quantity</div>
+                                <div class="mini-value">@request.RequestedQuantity</div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="mini-label">Prescription</div>
+                                <div class="mini-value">
+                                    @(request.Prescription != null
+                                        ? request.Prescription.PrescriptionNumber
+                                        : "N/A")
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="mini-label">Requested</div>
+                                <div class="mini-value">
+                                    @request.RequestedAt.ToString("dd MMM yyyy HH:mm")
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(request.CustomerNote))
+                        {
+                            <div class="alert alert-light border rounded-4 mt-3 mb-0">
+                                <strong>Customer Note:</strong><br />
+                                @request.CustomerNote
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-md-2 text-center">
+                        <span class="status-pill @statusClass">
+                            @request.Status
+                        </span>
+
+                        @if (request.ReviewedAt.HasValue)
+                        {
+                            <div class="small text-muted mt-2">
+                                Reviewed: @request.ReviewedAt.Value.ToString("dd MMM yyyy HH:mm")
+                            </div>
+                        }
+                    </div>
+
+                    <div class="col-md-5">
+                        @if (request.Status == ScalaPharmacy.Models.RefillRequestStatus.Pending)
+                        {
+                            <div class="row g-2">
+
+                                <div class="col-12">
+                                    <textarea id="note_@request.Id"
+                                              class="form-control staff-note"
+                                              rows="3"
+                                              placeholder="Add pharmacist/admin note before approving or rejecting..."></textarea>
+                                </div>
+
+                                <div class="col-md-6">
+                                    @using (Html.BeginForm("Review", "RefillRequest", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@request.Id" />
+                                        <input type="hidden" name="approve" value="true" />
+                                        <input type="hidden" name="staffNote" id="approveNote_@request.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-approve w-100"
+                                                onclick="document.getElementById('approveNote_@request.Id').value = document.getElementById('note_@request.Id').value;">
+                                            <i class="fas fa-check-circle me-1"></i>
+                                            Approve
+                                        </button>
+                                    }
+                                </div>
+
+                                <div class="col-md-6">
+                                    @using (Html.BeginForm("Review", "RefillRequest", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@request.Id" />
+                                        <input type="hidden" name="approve" value="false" />
+                                        <input type="hidden" name="staffNote" id="rejectNote_@request.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-reject w-100"
+                                                onclick="document.getElementById('rejectNote_@request.Id').value = document.getElementById('note_@request.Id').value;">
+                                            <i class="fas fa-times-circle me-1"></i>
+                                            Reject
+                                        </button>
+                                    }
+                                </div>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-light border rounded-4 mb-0">
+                                <div class="mini-label">Staff Note</div>
+                                <div>
+                                    @(string.IsNullOrWhiteSpace(request.StaffNote)
+                                        ? "No staff note added."
+                                        : request.StaffNote)
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        }
+    }
+</div>

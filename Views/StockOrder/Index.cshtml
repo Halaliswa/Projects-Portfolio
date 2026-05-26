@@ -1,0 +1,35 @@
+﻿@model List<ScalaPharmacy.ViewModels.StockOrderViewModel>
+
+@{
+    ViewBag.Title = "Stock Orders";
+}
+
+<h2>Stock Orders</h2>
+
+@Html.ActionLink("Place New Stock Order", "Create", null, new { @class = "btn btn-primary mb-3" })
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Supplier</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.OrderNumber</td>
+                <td>@o.SupplierName</td>
+                <td>@o.OrderDate.ToString("dd MMM yyyy")</td>
+                <td>R @o.TotalAmount.ToString("F2")</td>
+                <td><span class="badge bg-warning">@o.Status</span></td>
+                <td>@Html.ActionLink("View", "Details", new { id = o.Id }, new { @class = "btn btn-sm btn-info" })</td>
+            </tr>
+        }
+    </tbody>
+</table>

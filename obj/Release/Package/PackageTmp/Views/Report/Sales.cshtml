@@ -1,0 +1,164 @@
+﻿<!-- Views/Report/Sales.cshtml -->
+@model ScalaPharmacy.ViewModels.SalesReportViewModel
+@{
+    ViewBag.Title = "Sales Report - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .report-container {
+        padding: 20px;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #0B4F6C 0%, #1A6F8F 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+    }
+
+    .report-summary {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .summary-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+    }
+
+    .summary-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #0B4F6C;
+    }
+
+    .summary-label {
+        font-size: 0.8rem;
+        color: #6C757D;
+        margin-top: 5px;
+    }
+
+    .chart-container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+    }
+
+    .chart-title {
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+    }
+
+    .products-table {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+    }
+
+        .products-table th {
+            background: rgba(11, 79, 108, 0.05);
+            padding: 12px;
+            font-weight: 700;
+        }
+
+        .products-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        justify-content: flex-end;
+    }
+
+    .btn-export {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        color: white;
+        font-weight: 600;
+    }
+</style>
+
+<div class="report-container">
+    <div class="report-header">
+        <h2><i class="fas fa-chart-line me-2"></i>Sales Report</h2>
+        <p>@Model.StartDate.ToString("dd MMMM yyyy") - @Model.EndDate.ToString("dd MMMM yyyy")</p>
+    </div>
+
+    <div class="report-summary">
+        <div class="summary-card">
+            <div class="summary-value">R @Model.TotalSales.ToString("N2")</div>
+            <div class="summary-label">Total Revenue</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-value">@Model.TotalOrders</div>
+            <div class="summary-label">Total Orders</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-value">R @Model.AverageOrderValue.ToString("N2")</div>
+            <div class="summary-label">Average Order Value</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-value">@Model.TopProducts.Count</div>
+            <div class="summary-label">Top Products</div>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <div class="chart-title"><i class="fas fa-chart-bar me-2"></i>Daily Sales Trend</div>
+        <canvas id="salesChart" height="100"></canvas>
+    </div>
+
+    <div class="products-table">
+        <table class="table mb-0">
+            <thead>
+                <tr><th>Product Name</th><th>Quantity Sold</th><th>Revenue</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var product in Model.TopProducts)
+                {
+                    <tr><td>@product.ProductName</td><td>@product.QuantitySold</td><td>R @product.Revenue.ToString("N2")</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="action-buttons">
+        <a href="@Url.Action("ExportSales", new { startDate = Model.StartDate, endDate = Model.EndDate })" class="btn-export">
+            <i class="fas fa-download me-2"></i>Export to CSV
+        </a>
+        <a href="@Url.Action("Index")" class="btn-export" style="background: #6C757D;">
+            <i class="fas fa-arrow-left me-2"></i>Back
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    new Chart(document.getElementById('salesChart'), {
+        type: 'line',
+        data: {
+            labels: [@Html.Raw(string.Join(",", Model.DailySales.Select(d => $"'{d.Date.ToString("dd MMM")}'")))],
+            datasets: [{ label: 'Sales (R)', data: [@string.Join(",", Model.DailySales.Select(d => d.Revenue))], borderColor: '#0B4F6C', backgroundColor: 'rgba(11,79,108,0.1)', fill: true }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'top' } } }
+    });
+</script>

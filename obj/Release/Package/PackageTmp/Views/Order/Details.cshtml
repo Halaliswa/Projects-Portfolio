@@ -1,0 +1,643 @@
+﻿<!-- Views/Order/Details.cshtml -->
+@model ScalaPharmacy.ViewModels.OrderDetailViewModel
+@{
+    ViewBag.Title = "Order Details - " + Model.Order.OrderNumber;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var isStaff = User.IsInRole("Admin") || User.IsInRole("Manager") || User.IsInRole("Pharmacist");
+
+    var latestDelivery = Model.Order.DeliveryAssignments?
+        .OrderByDescending(d => d.AssignedAt)
+        .FirstOrDefault();
+
+    var isDelivered = Model.Order.Status == ScalaPharmacy.Models.OrderStatus.Delivered
+        || (latestDelivery != null && latestDelivery.Status == ScalaPharmacy.Models.DeliveryStatus.Delivered);
+}
+
+<style>
+    .order-details {
+        padding: 24px;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        color: white;
+        border-radius: 24px;
+        padding: 26px;
+        margin-bottom: 24px;
+        box-shadow: 0 18px 45px rgba(11, 79, 108, 0.18);
+    }
+
+    .status-badge {
+        padding: 8px 16px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        background: rgba(255,255,255,0.18);
+        color: white;
+        border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .info-section {
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 22px;
+        border: 1px solid rgba(11, 79, 108, 0.10);
+        padding: 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+    }
+
+    .section-title {
+        font-weight: 900;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid rgba(11,79,108,0.10);
+        color: #1B2A3A;
+    }
+
+    .order-items-table {
+        width: 100%;
+    }
+
+        .order-items-table th {
+            background: rgba(11,79,108,0.06);
+            padding: 12px;
+            font-weight: 800;
+        }
+
+        .order-items-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+    .customer-info {
+        background: rgba(11,79,108,0.05);
+        border-radius: 14px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .staff-panel {
+        background: linear-gradient(135deg, rgba(11, 79, 108, 0.06), rgba(26, 111, 143, 0.06));
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(11, 79, 108, 0.12);
+    }
+
+    .staff-panel-title {
+        font-weight: 900;
+        color: #0B4F6C;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .status-select {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 10px 15px;
+        width: 100%;
+    }
+
+    .btn-update {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        border: none;
+        border-radius: 14px;
+        padding: 11px 20px;
+        color: white;
+        font-weight: 800;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-start;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    .delivery-code-card {
+        border-radius: 20px;
+        background: linear-gradient(135deg, #198754, #2E8B57);
+        color: white;
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 16px 35px rgba(46,139,87,0.22);
+    }
+
+    .delivery-code {
+        font-size: 2.5rem;
+        font-weight: 900;
+        letter-spacing: 10px;
+        line-height: 1;
+    }
+
+    .delivery-mini-card {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+
+    .tracking-step-card {
+        text-align: center;
+        margin-bottom: 18px;
+    }
+
+    .tracking-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        background: #e9ecef;
+        color: #6c757d;
+    }
+
+        .tracking-icon.done {
+            background: #198754;
+            color: white;
+        }
+
+    .timeline-item {
+        border-left: 3px solid rgba(11,79,108,0.18);
+        padding-left: 16px;
+        margin-bottom: 16px;
+        position: relative;
+    }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 4px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #0B4F6C;
+        }
+
+    @@media (max-width: 768px) {
+        .order-details {
+            padding: 12px;
+        }
+
+        .delivery-code {
+            font-size: 2rem;
+            letter-spacing: 6px;
+        }
+
+        .action-buttons .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="order-details">
+
+    <div class="page-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-receipt me-2"></i>
+                    Order #@Model.Order.OrderNumber
+                </h2>
+                <p class="mb-0 opacity-75">
+                    Placed on @Model.Order.OrderDate.ToString("dd MMMM yyyy, HH:mm")
+                </p>
+            </div>
+
+            <div>
+                <span class="status-badge">
+                    @Model.Order.Status
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-boxes me-2" style="color:#0B4F6C;"></i>
+                    Order Items
+                </div>
+
+                <div class="table-responsive">
+                    <table class="order-items-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model.OrderItems)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@item.Product.Name</strong>
+                                        <br />
+                                        <small class="text-muted">
+                                            @item.Product.DosageForm @item.Product.Strength
+                                        </small>
+                                    </td>
+                                    <td>@item.Quantity</td>
+                                    <td>R @item.UnitPrice.ToString("N2")</td>
+                                    <td>R @item.TotalPrice.ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="text-end"><strong>Subtotal:</strong></td>
+                                <td>R @Model.Order.SubTotal.ToString("N2")</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-end"><strong>VAT:</strong></td>
+                                <td>R @Model.Order.TaxAmount.ToString("N2")</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                                <td>
+                                    <strong style="color:#0B4F6C;">
+                                        R @Model.Order.TotalAmount.ToString("N2")
+                                    </strong>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            @if (Model.Prescriptions.Any())
+            {
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-file-prescription me-2" style="color:#0B4F6C;"></i>
+                        Prescriptions Used
+                    </div>
+
+                    @foreach (var prescription in Model.Prescriptions)
+                    {
+                        <div class="d-flex justify-content-between align-items-center p-2 border-bottom">
+                            <div>
+                                <strong>@prescription.PrescriptionNumber</strong>
+                                <br />
+                                <small class="text-muted">
+                                    Uploaded: @prescription.UploadedAt.ToString("dd MMM yyyy")
+                                </small>
+                            </div>
+
+                            <span class="badge bg-success">Verified</span>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (Model.Order.FulfillmentType == ScalaPharmacy.Models.FulfillmentType.Delivery && latestDelivery != null)
+            {
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-truck-fast me-2" style="color:#0B4F6C;"></i>
+                        Delivery Tracking
+                    </div>
+
+                    @if (latestDelivery.Status != ScalaPharmacy.Models.DeliveryStatus.Delivered
+                        && !string.IsNullOrWhiteSpace(latestDelivery.DeliveryCode))
+                    {
+                        <div class="delivery-code-card">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                                <div>
+                                    <div class="small opacity-75">Delivery Verification Code</div>
+                                    <div class="delivery-code">@latestDelivery.DeliveryCode</div>
+                                    <small>Please give this code to the driver when receiving your order.</small>
+                                </div>
+
+                                <i class="fas fa-shield-check" style="font-size:58px; opacity:0.22;"></i>
+                            </div>
+                        </div>
+                    }
+
+                    @if (latestDelivery.Status == ScalaPharmacy.Models.DeliveryStatus.Delivered)
+                    {
+                        <div class="alert alert-success border-0 shadow-sm" style="border-radius:16px;">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle me-3" style="font-size:38px;"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Order Delivered Successfully</h5>
+                                    <small>
+                                        Delivered on @(latestDelivery.DeliveredAt?.ToString("dd MMM yyyy HH:mm") ?? "N/A")
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="delivery-mini-card">
+                                <div class="text-muted small">Tracking Number</div>
+                                <div class="fw-bold">@(Model.Order.TrackingNumber ?? "Generating...")</div>
+                            </div>
+
+                            <div class="delivery-mini-card">
+                                <div class="text-muted small">Delivery Status</div>
+                                <span class="badge rounded-pill px-3 py-2" style="background:#0B4F6C;color:white;">
+                                    @latestDelivery.Status
+                                </span>
+                            </div>
+
+                            <div class="delivery-mini-card">
+                                <div class="text-muted small">Driver</div>
+                                <div class="fw-bold">
+                                    @(latestDelivery.Driver != null && latestDelivery.Driver.Employee != null
+                                        ? latestDelivery.Driver.Employee.FirstName + " " + latestDelivery.Driver.Employee.LastName
+                                        : "Awaiting assignment")
+                                </div>
+                            </div>
+
+                            <div class="delivery-mini-card">
+                                <div class="text-muted small">Delivery Fee</div>
+                                <div>R @latestDelivery.DeliveryFee.ToString("N2")</div>
+                            </div>
+
+                            <div class="delivery-mini-card">
+                                <div class="text-muted small">Estimated Delivery</div>
+                                <div>
+                                    @(Model.Order.EstimatedDeliveryDate?.ToString("dd MMM yyyy HH:mm") ?? "Pending")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="row">
+                                <div class="col-6 tracking-step-card">
+                                    <div class="tracking-icon @(latestDelivery.Status >= ScalaPharmacy.Models.DeliveryStatus.Assigned ? "done" : "")">
+                                        <i class="fas fa-user-check"></i>
+                                    </div>
+                                    <div class="fw-bold small">Assigned</div>
+                                    <div class="small text-muted">@latestDelivery.AssignedAt.ToString("dd MMM HH:mm")</div>
+                                </div>
+
+                                <div class="col-6 tracking-step-card">
+                                    <div class="tracking-icon @(latestDelivery.Status >= ScalaPharmacy.Models.DeliveryStatus.PickedUp ? "done" : "")">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                    <div class="fw-bold small">Picked Up</div>
+                                    <div class="small text-muted">@(latestDelivery.PickedUpAt?.ToString("dd MMM HH:mm") ?? "--")</div>
+                                </div>
+
+                                <div class="col-6 tracking-step-card">
+                                    <div class="tracking-icon @(latestDelivery.Status >= ScalaPharmacy.Models.DeliveryStatus.OutForDelivery ? "done" : "")">
+                                        <i class="fas fa-truck-fast"></i>
+                                    </div>
+                                    <div class="fw-bold small">Out</div>
+                                    <div class="small text-muted">@(latestDelivery.OutForDeliveryAt?.ToString("dd MMM HH:mm") ?? "--")</div>
+                                </div>
+
+                                <div class="col-6 tracking-step-card">
+                                    <div class="tracking-icon @(latestDelivery.Status == ScalaPharmacy.Models.DeliveryStatus.Delivered ? "done" : "")">
+                                        <i class="fas fa-check-double"></i>
+                                    </div>
+                                    <div class="fw-bold small">Delivered</div>
+                                    <div class="small text-muted">@(latestDelivery.DeliveredAt?.ToString("dd MMM HH:mm") ?? "--")</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (latestDelivery.Status == ScalaPharmacy.Models.DeliveryStatus.Delivered)
+                    {
+                        <hr />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="text-muted small">Received By</div>
+                                <div class="fw-bold">@(latestDelivery.ReceiverName ?? "N/A")</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="text-muted small">Receiver Confirmation</div>
+                                <div class="fw-bold">@(latestDelivery.ReceiverSignature ?? "Confirmed")</div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (latestDelivery.Status == ScalaPharmacy.Models.DeliveryStatus.Failed)
+                    {
+                        <div class="alert alert-danger mt-4 border-0" style="border-radius:16px;">
+                            <div class="fw-bold mb-1">Delivery Failed</div>
+                            <div>@(latestDelivery.FailureReason ?? "No reason provided.")</div>
+                        </div>
+                    }
+                </div>
+            }
+
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-history me-2" style="color:#0B4F6C;"></i>
+                    Order Timeline
+                </div>
+
+                @foreach (var history in Model.StatusHistory.Take(8))
+                {
+                    <div class="timeline-item">
+                        <div class="fw-bold">@history.Status</div>
+                        <div class="small text-muted">@history.ChangedAt.ToString("dd MMM yyyy, HH:mm")</div>
+
+                        @if (!string.IsNullOrEmpty(history.Note) && isStaff)
+                        {
+                            <div class="small text-muted mt-1">
+                                <i class="fas fa-comment"></i> @history.Note
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            @if (isStaff)
+            {
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-user-circle me-2" style="color:#0B4F6C;"></i>
+                        Customer Information
+                    </div>
+
+                    <div class="customer-info">
+                        <div class="mb-2">
+                            <div class="text-muted small">Customer Name</div>
+                            <div class="fw-bold">@Model.Order.User.FirstName @Model.Order.User.LastName</div>
+                        </div>
+
+                        <div class="mb-2">
+                            <div class="text-muted small">Email Address</div>
+                            <div>@Model.Order.User.Email</div>
+                        </div>
+
+                        <div class="mb-2">
+                            <div class="text-muted small">Phone Number</div>
+                            <div>@(Model.Order.User.PhoneNumber ?? "Not provided")</div>
+                        </div>
+
+                        <div>
+                            <div class="text-muted small">Customer Since</div>
+                            <div>@Model.Order.User.CreatedAt.ToString("dd MMM yyyy")</div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-info-circle me-2" style="color:#0B4F6C;"></i>
+                    Order Information
+                </div>
+
+                <div class="mb-3">
+                    <div class="text-muted small">Payment Method</div>
+                    <div>@(Model.Order.PaymentMethod ?? "Pending")</div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="text-muted small">Fulfillment Type</div>
+                    <div>@Model.Order.FulfillmentType</div>
+                </div>
+
+                @if (Model.Order.FulfillmentType == ScalaPharmacy.Models.FulfillmentType.Delivery)
+                {
+                    <div class="mb-3">
+                        <div class="text-muted small">Delivery Address</div>
+                        <div>@Model.Order.DeliveryAddress</div>
+                        <div>@Model.Order.DeliveryCity, @Model.Order.DeliveryPostalCode</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="mb-3">
+                        <div class="text-muted small">Pickup Time Slot</div>
+                        <div>@(Model.Order.PickupTimeSlot ?? "To be confirmed")</div>
+                    </div>
+                }
+            </div>
+
+            @if (isStaff && !isDelivered)
+            {
+                <div class="staff-panel">
+                    <div class="staff-panel-title">
+                        <i class="fas fa-user-shield"></i>
+                        Staff Actions
+                    </div>
+
+                    <form method="post" action="@Url.Action("UpdateStatus", "Order")">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Order.Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Update Order Status</label>
+                            <select name="newStatus" class="status-select">
+                                <option value="Pending" @(Model.Order.Status == ScalaPharmacy.Models.OrderStatus.Pending ? "selected" : "")>Pending</option>
+                                <option value="Confirmed" @(Model.Order.Status == ScalaPharmacy.Models.OrderStatus.Confirmed ? "selected" : "")>Confirmed</option>
+                                <option value="Paid" @(Model.Order.Status == ScalaPharmacy.Models.OrderStatus.Paid ? "selected" : "")>Paid</option>
+                                <option value="Fulfilling" @(Model.Order.Status == ScalaPharmacy.Models.OrderStatus.Fulfilling ? "selected" : "")>Fulfilling</option>
+                                <option value="ReadyForPickup" @(Model.Order.Status == ScalaPharmacy.Models.OrderStatus.ReadyForPickup ? "selected" : "")>Ready for Pickup</option>
+                                <option value="Dispatched" @(Model.Order.Status == ScalaPharmacy.Models.OrderStatus.Dispatched ? "selected" : "")>Dispatched</option>
+                                <option value="Delivered" @(Model.Order.Status == ScalaPharmacy.Models.OrderStatus.Delivered ? "selected" : "")>Delivered</option>
+                                <option value="Cancelled" @(Model.Order.Status == ScalaPharmacy.Models.OrderStatus.Cancelled ? "selected" : "")>Cancelled</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Add Note</label>
+                            <textarea name="note" class="form-control" rows="2" placeholder="Optional note..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-update w-100">
+                            <i class="fas fa-save me-2"></i>Update Status
+                        </button>
+                    </form>
+                </div>
+            }
+            else if (isStaff && isDelivered)
+            {
+                <div class="alert alert-success border-0 shadow-sm" style="border-radius:16px;">
+                    <i class="fas fa-lock me-2"></i>
+                    This order is completed. Status updates are locked.
+                </div>
+            }
+
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-cog me-2" style="color:#0B4F6C;"></i>
+                    Actions
+                </div>
+
+                <div class="action-buttons">
+                    @if (Model.CanCancel && !isStaff)
+                    {
+                        <button class="btn btn-danger" onclick="cancelOrder(@Model.Order.Id)">
+                            <i class="fas fa-times-circle me-2"></i>Cancel Order
+                        </button>
+                    }
+
+                    @if (Model.CanReorder && !isStaff)
+                    {
+                        <form method="post" action="@Url.Action("Reorder", "Order")">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.Order.Id" />
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-sync-alt me-2"></i>Reorder
+                            </button>
+                        </form>
+                    }
+
+                    <a href="@Url.Action("Track", "Order", new { id = Model.Order.Id })" class="btn btn-outline-primary">
+                        <i class="fas fa-truck me-2"></i>Track Order
+                    </a>
+
+                    @if (isStaff)
+                    {
+                        <button class="btn btn-outline-secondary" onclick="window.print()">
+                            <i class="fas fa-print me-2"></i>Print Order
+                        </button>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function cancelOrder(orderId) {
+            if (confirm('Are you sure you want to cancel this order?')) {
+                $.post('@Url.Action("CancelOrder", "Order")', {
+                    id: orderId,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                }, function (result) {
+                    if (result && result.success) {
+                        location.reload();
+                    } else {
+                        alert(result && result.message ? result.message : 'Error cancelling order.');
+                    }
+                });
+            }
+        }
+    </script>
+}

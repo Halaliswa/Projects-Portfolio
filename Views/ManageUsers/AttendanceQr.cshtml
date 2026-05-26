@@ -1,0 +1,67 @@
+﻿@model ScalaPharmacy.Models.AttendanceQrCode
+
+@{
+    ViewBag.Title = "Attendance QR Code";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4" style="max-width:900px;">
+
+    <div class="p-4 rounded-4 text-white mb-4" style="background:linear-gradient(135deg,#0B4F6C,#1A6F8F);">
+        <h3><i class="fas fa-qrcode me-2"></i>Attendance QR Code</h3>
+        <p class="mb-0">Generate a secure QR code for staff clock-in.</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body text-center p-4">
+
+            @using (Html.BeginForm("GenerateAttendanceQr", "ManageUsers", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <button class="btn btn-primary mb-4">
+                    <i class="fas fa-sync-alt me-1"></i>
+                    Generate New QR Code
+                </button>
+            }
+
+            @if (Model == null)
+            {
+                <div class="alert alert-info">
+                    No active QR code has been generated for today.
+                </div>
+            }
+            else
+            {
+                <h5 class="fw-bold">Today's Clock-In QR</h5>
+
+                <img src="@Url.Action("AttendanceQrImage", "ManageUsers", new { token = Model.Token })"
+                     style="max-width:300px;width:100%;"
+                     class="my-3" />
+
+                <div class="alert alert-light border">
+                    <strong>Generated:</strong> @Model.GeneratedAt.ToString("dd MMM yyyy HH:mm") <br />
+                    <strong>Expires:</strong> @Model.ExpiresAt.ToString("dd MMM yyyy HH:mm") <br />
+                    <strong>Status:</strong>
+                    @if (Model.ExpiresAt > DateTime.Now && Model.IsActive)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Expired</span>
+                    }
+                </div>
+
+                <p class="text-muted">
+                    Display this QR code at the pharmacy entrance or staff office.
+                </p>
+            }
+        </div>
+    </div>
+</div>

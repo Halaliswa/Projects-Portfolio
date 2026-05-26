@@ -1,0 +1,432 @@
+﻿<!-- Views/ManageUsers/Index.cshtml -->
+@model IEnumerable<ScalaPharmacy.ViewModels.UserViewModel>
+
+@{  
+   ViewBag.Title = "Manage Users";  
+   Layout = "~/Views/Shared/_Layout.cshtml";  
+}  
+
+<style>  
+   /* Page Header */  
+   .page-header {  
+       background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));  
+       border-radius: 20px;  
+       padding: 25px 30px;  
+       margin-bottom: 30px;  
+       backdrop-filter: blur(10px);  
+       border: 1px solid rgba(102, 126, 234, 0.2);  
+   }  
+
+   /* Search and Filter Section */  
+   .search-section {  
+       background: rgba(255, 255, 255, 0.95);  
+       backdrop-filter: blur(10px);  
+       border-radius: 20px;  
+       padding: 20px;  
+       margin-bottom: 30px;  
+       border: 1px solid rgba(102, 126, 234, 0.2);  
+   }  
+
+   .search-input {  
+       border: 2px solid #e2e8f0;  
+       border-radius: 12px;  
+       padding: 10px 15px;  
+       transition: all 0.3s ease;  
+   }  
+
+       .search-input:focus {  
+           border-color: #667eea;  
+           box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);  
+           outline: none;  
+       }  
+
+   /* Users Table */  
+   .users-table-container {  
+       background: rgba(255, 255, 255, 0.95);  
+       backdrop-filter: blur(10px);  
+       border-radius: 20px;  
+       border: 1px solid rgba(102, 126, 234, 0.2);  
+       overflow: hidden;  
+   }  
+
+   .users-table {  
+       margin-bottom: 0;  
+   }  
+
+       .users-table th {  
+           background: rgba(102, 126, 234, 0.05);  
+           padding: 15px 20px;  
+           font-weight: 600;  
+           color: #1a1a2e;  
+           border-bottom: 1px solid rgba(102, 126, 234, 0.1);  
+       }  
+
+       .users-table td {  
+           padding: 15px 20px;  
+           vertical-align: middle;  
+           border-bottom: 1px solid rgba(102, 126, 234, 0.05);  
+       }  
+
+       .users-table tr:hover {  
+           background: rgba(102, 126, 234, 0.05);  
+           cursor: pointer;  
+       }  
+
+   /* Role Badges */  
+   .role-badge {  
+       display: inline-block;  
+       padding: 5px 12px;  
+       border-radius: 20px;  
+       font-size: 0.75rem;  
+       font-weight: 500;  
+       margin: 2px;  
+   }  
+
+   .role-admin {  
+       background: rgba(239, 68, 68, 0.1);  
+       color: #ef4444;  
+   }  
+
+   .role-manager {  
+       background: rgba(245, 158, 11, 0.1);  
+       color: #f59e0b;  
+   }  
+
+   .role-pharmacist {  
+       background: rgba(102, 126, 234, 0.1);  
+       color: #667eea;  
+   }  
+
+   .role-customer {  
+       background: rgba(72, 187, 120, 0.1);  
+       color: #48bb78;  
+   }  
+
+   /* Status Badge */  
+   .status-badge {  
+       display: inline-block;  
+       padding: 5px 12px;  
+       border-radius: 20px;  
+       font-size: 0.75rem;  
+       font-weight: 500;  
+   }  
+
+   .status-active {  
+       background: rgba(72, 187, 120, 0.1);  
+       color: #48bb78;  
+   }  
+
+   .status-inactive {  
+       background: rgba(239, 68, 68, 0.1);  
+       color: #ef4444;  
+   }  
+
+   /* Action Buttons */  
+   .action-buttons {  
+       display: flex;  
+       gap: 8px;  
+   }  
+
+   .btn-icon {  
+       padding: 6px 12px;  
+       border-radius: 8px;  
+       font-size: 0.8rem;  
+       transition: all 0.3s ease;  
+       border: none;  
+       cursor: pointer;  
+   }  
+
+       .btn-icon i {  
+           margin-right: 5px;  
+       }  
+
+   .btn-edit {  
+       background: rgba(102, 126, 234, 0.1);  
+       color: #667eea;  
+   }  
+
+       .btn-edit:hover {  
+           background: #667eea;  
+           color: white;  
+           transform: translateY(-2px);  
+       }  
+
+   .btn-activate {  
+       background: rgba(72, 187, 120, 0.1);  
+       color: #48bb78;  
+   }  
+
+       .btn-activate:hover {  
+           background: #48bb78;  
+           color: white;  
+           transform: translateY(-2px);  
+       }  
+
+   .btn-deactivate {  
+       background: rgba(239, 68, 68, 0.1);  
+       color: #ef4444;  
+   }  
+
+       .btn-deactivate:hover {  
+           background: #ef4444;  
+           color: white;  
+           transform: translateY(-2px);  
+       }  
+
+   .btn-reset {  
+       background: rgba(245, 158, 11, 0.1);  
+       color: #f59e0b;  
+   }  
+
+       .btn-reset:hover {  
+           background: #f59e0b;  
+           color: white;  
+           transform: translateY(-2px);  
+       }  
+
+   /* Modal Styling */  
+   .modal-content {  
+       background: rgba(255, 255, 255, 0.98);  
+       backdrop-filter: blur(10px);  
+       border-radius: 20px;  
+       border: 1px solid rgba(102, 126, 234, 0.2);  
+   }  
+
+   .modal-header {  
+       border-bottom: 1px solid rgba(102, 126, 234, 0.1);  
+       padding: 20px 25px;  
+   }  
+
+   .modal-body {  
+       padding: 25px;  
+   }  
+
+   .modal-footer {  
+       border-top: 1px solid rgba(102, 126, 234, 0.1);  
+       padding: 15px 25px;  
+   }  
+
+   /* Empty State */  
+   .empty-state {  
+       text-align: center;  
+       padding: 60px 20px;  
+   }  
+
+       .empty-state i {  
+           font-size: 4rem;  
+           color: #cbd5e0;  
+           margin-bottom: 20px;  
+       }  
+
+   /* Pagination */  
+   .pagination {  
+       margin: 20px 0 0;  
+       justify-content: center;  
+   }  
+
+   .page-link {  
+       border-radius: 10px;  
+       margin: 0 3px;  
+       border: 1px solid rgba(102, 126, 234, 0.2);  
+       color: #667eea;  
+   }  
+
+   .page-item.active .page-link {  
+       background: linear-gradient(135deg, #667eea, #764ba2);  
+       border-color: transparent;  
+   }  
+</style>  
+
+<div class="container-fluid px-4">  
+   <!-- Page Header -->  
+   <div class="page-header">  
+       <div class="d-flex justify-content-between align-items-center">  
+           <div>  
+               <h2 class="mb-1">  
+                   <i class="fas fa-users me-2" style="color: #667eea;"></i>  
+                   Manage Users  
+               </h2>  
+               <p class="text-muted mb-0">View and manage all system users, assign roles, and control access</p>  
+           </div>  
+           <div>  
+               <a href="@Url.Action("AddPharmacist", "ManageUsers")" class="btn btn-primary">  
+                   <i class="fas fa-user-md me-2"></i>Add Pharmacist  
+               </a>  
+           </div>  
+       </div>  
+   </div>  
+
+   <!-- Search and Filter Section -->  
+   <div class="search-section">  
+       @using (Html.BeginForm("Index", "ManageUsers", FormMethod.Get, new { @class = "row g-3" }))  
+       {  
+           <div class="col-md-5">  
+               <div class="input-group">  
+                   <span class="input-group-text bg-transparent border-end-0">  
+                       <i class="fas fa-search text-muted"></i>  
+                   </span>  
+                   <input type="text" name="searchTerm" class="form-control search-input border-start-0"  
+                          placeholder="Search by name, email, or ID..." value="@ViewBag.SearchTerm" />  
+               </div>  
+           </div>  
+           <div class="col-md-3">  
+               <select name="role" class="form-select search-input">  
+                   <option value="">All Roles</option>  
+                   @foreach (var role in ViewBag.Roles)  
+                   {  
+                       <option value="@role" @(ViewBag.SelectedRole == role ? "selected" : "")>@role</option>  
+                   }  
+               </select>  
+           </div>  
+           <div class="col-md-2">  
+               <button type="submit" class="btn btn-primary w-100">  
+                   <i class="fas fa-filter me-2"></i>Filter  
+               </button>  
+           </div>  
+           <div class="col-md-2">  
+               <a href="@Url.Action("Index", "ManageUsers")" class="btn btn-outline-secondary w-100">  
+                   <i class="fas fa-sync-alt me-2"></i>Reset  
+               </a>  
+           </div>  
+       }  
+   </div>  
+
+   <!-- Users Table -->  
+   <div class="users-table-container">  
+       <div class="table-responsive">  
+           <table class="table users-table">  
+               <thead>  
+                   <tr>  
+                       <th>User</th>  
+                       <th>Contact</th>  
+                       <th>Roles</th>  
+                       <th>Status</th>  
+                       <th>Registered</th>  
+                       <th>Actions</th>  
+                   </tr>  
+               </thead>  
+               <tbody>  
+                   @if (!Model.Any())  
+                   {  
+                       <tr>  
+                           <td colspan="6">  
+                               <div class="empty-state">  
+                                   <i class="fas fa-user-slash"></i>  
+                                   <h5>No users found</h5>  
+                                   <p class="text-muted">Try adjusting your search or filter criteria</p>  
+                               </div>  
+                           </td>  
+                       </tr>  
+                   }  
+                   else  
+                   {  
+                       foreach (var user in Model)  
+                       {  
+                           <tr>  
+                               <td>  
+                                   <div class="d-flex align-items-center">  
+                                       <div class="flex-shrink-0">  
+                                           <div class="rounded-circle bg-light p-2" style="width: 40px; height: 40px; text-align: center;">  
+                                               <i class="fas fa-user-circle fa-2x text-primary"></i>  
+                                           </div>  
+                                       </div>  
+                                       <div class="flex-grow-1 ms-3">  
+                                           <strong>@user.FirstName @user.LastName</strong>  
+                                           <br />  
+                                           <small class="text-muted">@user.Email</small>  
+                                       </div>  
+                                   </div>  
+                               </td>  
+                               <td>  
+                                   <div>  
+                                       <i class="fas fa-id-card text-muted me-1"></i> @user.SouthAfricanID<br />  
+                                       <i class="fas fa-phone text-muted me-1"></i> @(user.PhoneNumber ?? "N/A")  
+                                   </div>  
+                               </td>  
+                               <td>  
+                                   @foreach (var role in user.Roles)  
+                                   {  
+                                       <span class="role-badge role-@role.ToLower()">@role</span>  
+                                   }  
+                               </td>  
+                               <td>  
+                                   @if (user.IsActive)  
+                                   {  
+                                       <span class="status-badge status-active">  
+                                           <i class="fas fa-circle fa-xs me-1"></i> Active  
+                                       </span>  
+                                   }  
+                                   else  
+                                   {  
+                                       <span class="status-badge status-inactive">  
+                                           <i class="fas fa-circle fa-xs me-1"></i> Inactive  
+                                       </span>  
+                                   }  
+                               </td>  
+                               <td>  
+                                   <small>@user.CreatedAt.ToString("dd MMM yyyy")</small>  
+                               </td>  
+                               <td>  
+                                   <div class="action-buttons">  
+                                       <a href="@Url.Action("Edit", "ManageUsers", new { id = user.Id })"  
+                                          class="btn-icon btn-edit" title="Edit User">  
+                                           <i class="fas fa-edit"></i> Edit  
+                                       </a>  
+
+                                       @if (user.IsActive)  
+                                       {  
+                                           <button type="button" class="btn-icon btn-deactivate"  
+                                                   onclick="confirmDeactivate('@user.Id', '@user.Email')" title="Deactivate User">  
+                                               <i class="fas fa-ban"></i> Deactivate  
+                                           </button>  
+                                       }  
+                                       else  
+                                       {  
+                                           <button type="button" class="btn-icon btn-activate"  
+                                                   onclick="confirmActivate('@user.Id', '@user.Email')" title="Activate User">  
+                                               <i class="fas fa-check-circle"></i> Activate  
+                                           </button>  
+                                       }  
+
+                                       @if (User.IsInRole("Admin") && user.Roles.Contains("Pharmacist"))  
+                                       {  
+                                           <button type="button" class="btn-icon btn-reset"  
+                                                   onclick="confirmResetPassword('@user.Id', '@user.Email')" title="Reset Password">  
+                                               <i class="fas fa-key"></i> Reset  
+                                           </button>  
+                                       }  
+                                   </div>  
+                               </td>  
+                           </tr>  
+                       }  
+                   }  
+               </tbody>  
+           </table>  
+       </div>  
+   </div>  
+</div>  
+
+@section scripts {  
+   <script>  
+       // Deactivate User  
+       function confirmDeactivate(userId, userEmail) {  
+           $('#deactivateUserEmail').text(userEmail);  
+           $('#deactivateForm').attr('action', '@Url.Action("Deactivate", "ManageUsers")/' + userId);  
+           $('#deactivateModal').modal('show');  
+       }  
+
+       // Activate User  
+       function confirmActivate(userId, userEmail) {  
+           $('#activateUserEmail').text(userEmail);  
+           $('#activateForm').attr('action', '@Url.Action("Activate", "ManageUsers")/' + userId);  
+           $('#activateModal').modal('show');  
+       }  
+
+       // Reset Password  
+       function confirmResetPassword(userId, userEmail) {  
+           $('#resetUserEmail').text(userEmail);  
+           $('#resetPasswordForm').attr('action', '@Url.Action("ResetPassword", "ManageUsers")/' + userId);  
+       }  
+   </script>  
+}
+        

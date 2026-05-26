@@ -1,0 +1,1063 @@
+﻿@{
+    ViewBag.Title = "Pharmacist Dashboard - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    :root {
+        --primary: #0B4F6C;
+        --primary-dark: #073B52;
+        --secondary: #1A6F8F;
+        --accent: #F4A261;
+        --accent-dark: #E76F51;
+        --dark: #1B2A3A;
+        --muted: #6C757D;
+        --success: #2E8B57;
+        --warning: #F4A261;
+        --danger: #E76F51;
+        --info: #1A6F8F;
+        --light-bg: #F8F9FA;
+        --card-border: rgba(11, 79, 108, 0.12);
+        --shadow-sm: 0 10px 25px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 15px 30px rgba(0, 0, 0, 0.10);
+        --radius: 20px;
+    }
+
+    body {
+        background: linear-gradient(135deg, #F4F7FB 0%, #EEF2F8 100%);
+    }
+
+    .dashboard-wrapper {
+        padding: 20px 10px 40px;
+    }
+
+    .welcome-section {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        border-radius: 24px;
+        padding: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 28px;
+        box-shadow: var(--shadow-md);
+    }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.10) 1%, transparent 1%);
+            background-size: 30px 30px;
+            animation: shimmer 20s linear infinite;
+        }
+
+    @@keyframes shimmer {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        100% {
+            transform: translate(50px, 50px);
+        }
+    }
+
+    .welcome-title {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .welcome-subtitle {
+        opacity: 0.9;
+        font-size: 0.95rem;
+    }
+
+    .welcome-stats {
+        display: flex;
+        gap: 20px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .welcome-stat-card {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(8px);
+        border-radius: 16px;
+        padding: 12px 20px;
+        text-align: center;
+        min-width: 100px;
+    }
+
+    .welcome-stat-number {
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .welcome-stat-label {
+        font-size: 0.7rem;
+        opacity: 0.85;
+    }
+
+    .top-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .quick-action {
+        background: rgba(255,255,255,0.18);
+        backdrop-filter: blur(8px);
+        border-radius: 14px;
+        padding: 12px 18px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .quick-action:hover {
+            background: rgba(255,255,255,0.28);
+            color: white;
+            transform: translateY(-3px);
+            text-decoration: none;
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-radius: 22px;
+        padding: 22px 20px;
+        transition: all 0.3s ease;
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(11,79,108,0.05) 1%, transparent 1%);
+            background-size: 20px 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+            animation: moveDots 20s linear infinite;
+        }
+
+    @@keyframes moveDots {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        100% {
+            transform: translate(50px, 50px);
+        }
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(11, 79, 108, 0.25);
+    }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        background: rgba(11, 79, 108, 0.1);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+    }
+
+        .stat-icon i {
+            font-size: 26px;
+            color: var(--primary);
+        }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 6px;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        color: var(--muted);
+        font-weight: 500;
+    }
+
+    .stat-trend {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        font-size: 0.7rem;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .trend-review {
+        background: rgba(244, 162, 97, 0.12);
+        color: var(--warning);
+    }
+
+    .trend-process {
+        background: rgba(26, 111, 143, 0.12);
+        color: var(--info);
+    }
+
+    .trend-warning {
+        background: rgba(231, 111, 81, 0.12);
+        color: var(--danger);
+    }
+
+    .revenue-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 28px;
+    }
+
+    .revenue-card {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid var(--card-border);
+    }
+
+        .revenue-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .revenue-amount {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin: 10px 0;
+    }
+
+    .dashboard-card {
+        background: rgba(255,255,255,0.96);
+        backdrop-filter: blur(10px);
+        border-radius: 22px;
+        border: 1px solid var(--card-border);
+        margin-bottom: 28px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .dashboard-card-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid rgba(11,79,108,0.08);
+        font-weight: 700;
+        font-size: 1rem;
+        background: rgba(255,255,255,0.65);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+        .dashboard-card-header i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+    .header-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .mini-action {
+        border: none;
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        background: rgba(11,79,108,0.10);
+        color: var(--primary);
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+        .mini-action:hover {
+            background: rgba(11,79,108,0.16);
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+    .prescription-list, .order-list, .alert-list {
+        max-height: 430px;
+        overflow-y: auto;
+    }
+
+    .prescription-item, .order-item {
+        padding: 16px 22px;
+        border-bottom: 1px solid rgba(11,79,108,0.06);
+        transition: all 0.25s ease;
+        cursor: pointer;
+    }
+
+        .prescription-item:hover, .order-item:hover {
+            background: rgba(11,79,108,0.04);
+        }
+
+    .item-title {
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 6px;
+    }
+
+    .item-meta {
+        font-size: 0.75rem;
+        color: var(--muted);
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .item-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+
+    .item-action-btn {
+        padding: 6px 10px;
+        border-radius: 10px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        transition: all 0.25s ease;
+    }
+
+        .item-action-btn:hover {
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+    .btn-review {
+        background: rgba(244,162,97,0.15);
+        color: #a85814;
+    }
+
+        .btn-review:hover {
+            background: rgba(244,162,97,0.22);
+            color: #8d4306;
+        }
+
+    .btn-add-cart {
+        background: rgba(46,139,87,0.14);
+        color: var(--success);
+    }
+
+        .btn-add-cart:hover {
+            background: rgba(46,139,87,0.20);
+            color: #216841;
+        }
+
+    .badge-status {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .badge-pending {
+        background: rgba(244,162,97,0.12);
+        color: var(--warning);
+    }
+
+    .badge-urgent {
+        background: rgba(231,111,81,0.12);
+        color: var(--danger);
+    }
+
+    .badge-paid {
+        background: rgba(26,111,143,0.12);
+        color: var(--info);
+    }
+
+    .badge-rx {
+        background: rgba(244,162,97,0.15);
+        color: #8d4306;
+    }
+
+    .badge-no-rx {
+        background: rgba(46,139,87,0.14);
+        color: var(--success);
+    }
+
+    .table-custom {
+        margin-bottom: 0;
+    }
+
+        .table-custom th {
+            border-top: none;
+            font-weight: 700;
+            color: #4a5568;
+            padding: 14px 18px;
+            background: rgba(11,79,108,0.03);
+        }
+
+        .table-custom td {
+            padding: 12px 18px;
+            vertical-align: middle;
+            border-color: rgba(11,79,108,0.06);
+        }
+
+        .table-custom tr:hover {
+            background: rgba(11,79,108,0.04);
+        }
+
+    .product-image {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .stock-badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .stock-good {
+        background: rgba(46,139,87,0.12);
+        color: var(--success);
+    }
+
+    .stock-low {
+        background: rgba(231,111,81,0.12);
+        color: var(--danger);
+    }
+
+    .alert-item {
+        background: rgba(255,255,255,0.9);
+        border-radius: 12px;
+        padding: 14px;
+        margin: 12px;
+        border-left: 4px solid;
+        transition: all 0.3s ease;
+    }
+
+        .alert-item.low-stock {
+            border-left-color: var(--warning);
+        }
+
+        .alert-item.expiring {
+            border-left-color: var(--danger);
+        }
+
+        .alert-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 48px 24px;
+        color: var(--muted);
+    }
+
+        .empty-state i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+    .toast-shell {
+        position: fixed;
+        bottom: 18px;
+        right: 18px;
+        z-index: 9999;
+    }
+
+    .toast-box {
+        color: #fff;
+        border-radius: 14px;
+        padding: 12px 18px;
+        box-shadow: var(--shadow-md);
+        min-width: 220px;
+        font-weight: 600;
+    }
+
+    .toast-success {
+        background: var(--success);
+    }
+
+    .toast-error {
+        background: var(--danger);
+    }
+
+    @@media (max-width: 1200px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .revenue-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .revenue-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .top-actions {
+            justify-content: flex-start;
+            margin-top: 18px;
+        }
+    }
+</style>
+
+<div class="container-fluid px-4 dashboard-wrapper">
+    <div class="welcome-section">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="welcome-content">
+                    <div class="welcome-title">Welcome back, @((User?.Identity?.Name ?? "Pharmacist").Split('@')[0])!</div>
+                    <div class="welcome-subtitle">
+                        Review prescriptions, add prescription items to customer carts, monitor orders, and manage inventory from one dashboard.
+                    </div>
+                    <div class="welcome-stats">
+                        <div class="welcome-stat-card">
+                            <div class="welcome-stat-number" id="todayPrescriptions">0</div>
+                            <div class="welcome-stat-label">Today's Prescriptions</div>
+                        </div>
+                        <div class="welcome-stat-card">
+                            <div class="welcome-stat-number" id="todayOrders">0</div>
+                            <div class="welcome-stat-label">Today's Orders</div>
+                        </div>
+                        <div class="welcome-stat-card">
+                            <div class="welcome-stat-number" id="completionRate">0%</div>
+                            <div class="welcome-stat-label">Fulfillment Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="top-actions">
+                    <a href="@Url.Action("Pending", "Prescription")" class="quick-action">
+                        <i class="fas fa-file-prescription"></i> Review Rx
+                    </a>
+                    <a href="@Url.Action("AddPrescriptionProduct", "Prescription")" class="quick-action">
+                        <i class="fas fa-cart-plus"></i> Add Rx Item
+                    </a>
+                    <a href="@Url.Action("AddProduct", "Product")" class="quick-action">
+                        <i class="fas fa-plus-circle"></i> Add Product
+                    </a>
+                    <a href="@Url.Action("Index", "Inventory")" class="quick-action">
+                        <i class="fas fa-boxes"></i> Inventory
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-file-prescription"></i></div>
+            <div class="stat-number" id="pendingCount">0</div>
+            <div class="stat-label">Pending Prescriptions</div>
+            <div class="stat-trend trend-review"><i class="fas fa-clock"></i> Awaiting Review</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="stat-number" id="ordersCount">0</div>
+            <div class="stat-label">Orders to Fulfill</div>
+            <div class="stat-trend trend-process"><i class="fas fa-box"></i> Ready to Process</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+            <div class="stat-number" id="lowStockCount">0</div>
+            <div class="stat-label">Low Stock Items</div>
+            <div class="stat-trend trend-warning"><i class="fas fa-exclamation-triangle"></i> Needs Attention</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-calendar-times"></i></div>
+            <div class="stat-number" id="expiringCount">0</div>
+            <div class="stat-label">Expiring Soon (30 days)</div>
+            <div class="stat-trend trend-warning"><i class="fas fa-hourglass-half"></i> Action Required</div>
+        </div>
+    </div>
+
+    <div class="revenue-grid">
+        <div class="revenue-card">
+            <i class="fas fa-calendar-day fa-2x" style="color: var(--primary);"></i>
+            <h6 class="text-muted mt-2">Today's Revenue</h6>
+            <div class="revenue-amount" id="todayRevenue">R 0</div>
+            <small class="text-muted">Updated just now</small>
+        </div>
+
+        <div class="revenue-card">
+            <i class="fas fa-calendar-week fa-2x" style="color: var(--primary);"></i>
+            <h6 class="text-muted mt-2">This Week</h6>
+            <div class="revenue-amount" id="weekRevenue">R 0</div>
+            <small class="text-success"><i class="fas fa-arrow-up"></i> Live</small>
+        </div>
+
+        <div class="revenue-card">
+            <i class="fas fa-calendar-alt fa-2x" style="color: var(--primary);"></i>
+            <h6 class="text-muted mt-2">This Month</h6>
+            <div class="revenue-amount" id="monthRevenue">R 0</div>
+            <small class="text-success"><i class="fas fa-arrow-up"></i> Live</small>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <div><i class="fas fa-clock"></i> Pending Prescriptions</div>
+                    <div class="header-actions">
+                        <a href="@Url.Action("Pending", "Prescription")" class="mini-action">View All</a>
+                        <a href="@Url.Action("AddPrescriptionProduct", "Prescription")" class="mini-action">Add Rx Item</a>
+                    </div>
+                </div>
+                <div class="prescription-list" id="pendingPrescriptionsList">
+                    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <div><i class="fas fa-truck"></i> Orders to Fulfill</div>
+                    <div class="header-actions">
+                        <a href="@Url.Action("AllOrders", "Order")" class="mini-action">View All</a>
+                    </div>
+                </div>
+                <div class="order-list" id="ordersList">
+                    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-card-header">
+            <div><i class="fas fa-pills"></i> Product Inventory</div>
+            <div class="header-actions">
+                <a href="@Url.Action("Index", "Product")" class="mini-action">View All</a>
+                <button class="btn btn-sm text-white" onclick="location.href='@Url.Action("AddProduct", "Product")'" style="background: var(--primary); border: none; border-radius: 10px;">
+                    <i class="fas fa-plus me-1"></i> Add Product
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-custom">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Rx Required</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="productsList">
+                    <tr>
+                        <td colspan="8" class="text-center py-5">
+                            <div class="spinner-border text-primary"></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <div><i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i> Low Stock Alerts</div>
+                    <div class="header-actions">
+                        <a href="@Url.Action("Alerts", "Inventory")" class="mini-action">View All</a>
+                    </div>
+                </div>
+                <div class="alert-list" id="lowStockList">
+                    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <div><i class="fas fa-hourglass-end" style="color: var(--danger);"></i> Expiring Soon (30 days)</div>
+                    <div class="header-actions">
+                        <a href="@Url.Action("Expiry", "Inventory")" class="mini-action">View All</a>
+                    </div>
+                </div>
+                <div class="alert-list" id="expiryList">
+                    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    @Html.AntiForgeryToken()
+
+    <script>
+        $(document).ready(function () {
+            loadDashboardData();
+            setInterval(loadDashboardData, 30000);
+        });
+
+        function loadDashboardData() {
+            loadWelcomeStats();
+            loadRevenueStats();
+            loadPendingPrescriptions();
+            loadOrdersToFulfill();
+            loadProducts();
+            loadLowStockAlerts();
+            loadExpiryAlerts();
+        }
+
+        function animateCount(selector, newValue, isCurrency = false, suffix = '') {
+            const $el = $(selector);
+            const rawText = ($el.text() || "0").replace(/[^0-9.-]/g, '');
+            const current = parseInt(rawText) || 0;
+
+            $({ countNum: current }).animate({ countNum: newValue }, {
+                duration: 700,
+                easing: 'swing',
+                step: function () {
+                    let val = Math.floor(this.countNum);
+                    if (isCurrency) {
+                        $el.text('R ' + val.toLocaleString());
+                    } else {
+                        $el.text(val.toLocaleString() + suffix);
+                    }
+                },
+                complete: function () {
+                    if (isCurrency) {
+                        $el.text('R ' + newValue.toLocaleString());
+                    } else {
+                        $el.text(newValue.toLocaleString() + suffix);
+                    }
+                }
+            });
+        }
+
+        function loadWelcomeStats() {
+            $.get('@Url.Action("GetTodayStats", "Home")', function (data) {
+                animateCount('#todayPrescriptions', data.todayPrescriptions || 0);
+                animateCount('#todayOrders', data.todayOrders || 0);
+                animateCount('#completionRate', data.completionRate || 0, false, '%');
+            }).fail(function () {
+                $('#todayPrescriptions, #todayOrders').text('0');
+                $('#completionRate').text('0%');
+            });
+        }
+
+        function loadRevenueStats() {
+            $.get('@Url.Action("GetRevenueStats", "Home")', function (data) {
+                animateCount('#todayRevenue', data.todayRevenue || 0, true);
+                animateCount('#weekRevenue', data.weekRevenue || 0, true);
+                animateCount('#monthRevenue', data.monthRevenue || 0, true);
+            }).fail(function () {
+                $('#todayRevenue, #weekRevenue, #monthRevenue').text('R 0');
+            });
+        }
+
+        function loadPendingPrescriptions() {
+            $.get('@Url.Action("GetPendingPrescriptions", "Prescription")', function (data) {
+                let html = '';
+                animateCount('#pendingCount', data.length || 0);
+
+                if (!data.length) {
+                    html = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>No pending prescriptions</p></div>';
+                } else {
+                    $.each(data.slice(0, 5), function (i, item) {
+                        const isUrgent = new Date(item.UploadedAt) < new Date(Date.now() - 86400000);
+                        const reviewUrl = '@Url.Action("Review", "Prescription")/' + item.Id;
+                        const addUrl = '@Url.Action("AddPrescriptionProduct", "Prescription")' + '?prescriptionId=' + item.Id;
+
+                        html += `
+                            <div class="prescription-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="item-title">${item.PrescriptionNumber}</div>
+                                        <div class="item-meta">
+                                            <span><i class="fas fa-user me-1"></i>${item.PatientName}</span>
+                                            <span><i class="far fa-calendar me-1"></i>${new Date(item.UploadedAt).toLocaleDateString()}</span>
+                                        </div>
+                                        <div class="item-actions">
+                                            <a href="${reviewUrl}" class="item-action-btn btn-review">
+                                                <i class="fas fa-eye"></i> Review
+                                            </a>
+                                            <a href="${addUrl}" class="item-action-btn btn-add-cart">
+                                                <i class="fas fa-cart-plus"></i> Add to Cart
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <span class="badge-status ${isUrgent ? 'badge-urgent' : 'badge-pending'}">
+                                        ${isUrgent ? 'URGENT' : 'Pending'}
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                $('#pendingPrescriptionsList').html(html);
+            }).fail(function () {
+                $('#pendingPrescriptionsList').html('<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading prescriptions</p></div>');
+            });
+        }
+
+        function loadOrdersToFulfill() {
+            $.get('@Url.Action("GetOrdersToFulfill", "Order")', function (data) {
+                let html = '';
+                animateCount('#ordersCount', data.length || 0);
+
+                if (!data.length) {
+                    html = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>No orders to fulfill</p></div>';
+                } else {
+                    $.each(data.slice(0, 5), function (i, item) {
+                        html += `
+                            <div class="order-item" onclick="location.href='@Url.Action("Details", "Order")/${item.OrderId}'">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="item-title">${item.OrderNumber}</div>
+                                        <div class="item-meta">
+                                            <span><i class="fas fa-user me-1"></i>${item.CustomerName}</span>
+                                            <span><i class="fas fa-box me-1"></i>${item.ItemCount} items</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge-status badge-paid">${item.Status}</span>
+                                        <div class="item-meta mt-1">R ${item.TotalAmount.toFixed(2)}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                $('#ordersList').html(html);
+            }).fail(function () {
+                $('#ordersList').html('<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading orders</p></div>');
+            });
+        }
+
+        function loadProducts() {
+            $.get('@Url.Action("GetProducts", "Product")', function (data) {
+                let html = '';
+
+                if (!data.length) {
+                    html = `<tr><td colspan="8" class="text-center py-5"><div class="empty-state"><i class="fas fa-box-open"></i><p>No products found</p><a href="@Url.Action("AddProduct","Product")" class="btn btn-sm btn-primary mt-2">Add Product</a></div></td></tr>`;
+                } else {
+                    $.each(data.slice(0, 6), function (i, p) {
+                        const stockClass = p.Stock > 10 ? 'stock-good' : 'stock-low';
+                        const stockText = p.Stock > 10 ? 'In Stock' : 'Low Stock';
+                        const imageUrl = p.ImageUrl || '/Content/images/default-product.png';
+
+                        html += `
+                            <tr>
+                                <td><img src="${imageUrl}" class="product-image" onerror="this.src='/Content/images/default-product.png'"></td>
+                                <td>
+                                    <strong>${p.Name}</strong><br>
+                                    <small class="text-muted">${p.GenericName || ''}</small>
+                                </td>
+                                <td>${p.Category}</td>
+                                <td>R ${p.Price.toFixed(2)}</td>
+                                <td><span class="stock-badge ${stockClass}">${stockText} (${p.Stock})</span></td>
+                                <td>
+                                    ${p.RequiresPrescription
+                                        ? '<span class="badge-status badge-rx">Pharmacist Adds</span>'
+                                        : '<span class="badge-status badge-no-rx">Customer Can Add</span>'}
+                                </td>
+                                <td>${p.IsActive ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-secondary">Inactive</span>'}</td>
+                                <td>
+                                    <a href="@Url.Action("EditProduct","Product")/${p.Id}" class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="event.stopPropagation(); deleteProduct(${p.Id}, '${(p.Name || '').replace(/'/g, "\\'")}')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+
+                $('#productsList').html(html);
+            }).fail(function () {
+                $('#productsList').html('<tr><td colspan="8" class="text-center py-4 text-danger">Error loading products</td></tr>');
+            });
+        }
+
+        function loadLowStockAlerts() {
+            $.get('@Url.Action("GetLowStockAlerts", "Inventory")', function (data) {
+                let html = '';
+                animateCount('#lowStockCount', data.length || 0);
+
+                if (!data.length) {
+                    html = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>All items well stocked</p></div>';
+                } else {
+                    $.each(data.slice(0, 5), function (i, item) {
+                        html += `
+                            <div class="alert-item low-stock">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>${item.ProductName}</strong><br>
+                                        <small>Batch: ${item.BatchNumber}</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-warning text-dark">${item.AvailableQuantity} left</span><br>
+                                        <small>Exp: ${new Date(item.ExpiryDate).toLocaleDateString()}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                $('#lowStockList').html(html);
+            }).fail(function () {
+                $('#lowStockList').html('<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading stock alerts</p></div>');
+            });
+        }
+
+        function loadExpiryAlerts() {
+            $.get('@Url.Action("GetExpiryAlerts", "Inventory")', function (data) {
+                let html = '';
+                animateCount('#expiringCount', data.length || 0);
+
+                if (!data.length) {
+                    html = '<div class="empty-state"><i class="fas fa-check-circle"></i><p>No items expiring soon</p></div>';
+                } else {
+                    $.each(data.slice(0, 5), function (i, item) {
+                        html += `
+                            <div class="alert-item expiring">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>${item.ProductName}</strong><br>
+                                        <small>Batch: ${item.BatchNumber}</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-danger">${item.DaysToExpiry} days</span><br>
+                                        <small>Exp: ${new Date(item.ExpiryDate).toLocaleDateString()}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                $('#expiryList').html(html);
+            }).fail(function () {
+                $('#expiryList').html('<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Error loading expiry alerts</p></div>');
+            });
+        }
+
+        function deleteProduct(id, name) {
+            if (confirm('Delete "' + name + '"? This action cannot be undone.')) {
+                $.post('@Url.Action("DeleteProduct", "Product")',
+                    {
+                        id: id,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    function (r) {
+                        if (r.success) {
+                            loadProducts();
+                            showToast('Product deleted', 'success');
+                        } else {
+                            showToast(r.message || 'Error deleting product', 'error');
+                        }
+                    }
+                ).fail(function () {
+                    showToast('Error deleting product', 'error');
+                });
+            }
+        }
+
+        function showToast(message, type) {
+            $('.toast-shell').remove();
+
+            const cssClass = type === 'success' ? 'toast-success' : 'toast-error';
+            const html = `
+                <div class="toast-shell">
+                    <div class="toast-box ${cssClass}">
+                        ${message}
+                    </div>
+                </div>
+            `;
+
+            $('body').append(html);
+
+            setTimeout(function () {
+                $('.toast-shell').fadeOut(300, function () {
+                    $(this).remove();
+                });
+            }, 2500);
+        }
+    </script>
+}

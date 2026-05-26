@@ -1,0 +1,178 @@
+﻿<!-- Views/Staff/PayslipDetails.cshtml -->
+@model ScalaPharmacy.Models.Payroll
+@{
+    ViewBag.Title = "Payslip Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .payslip-detail-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .payslip-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .payslip-header {
+        background: linear-gradient(135deg, #0B4F6C, #1A6F8F);
+        padding: 25px;
+        color: white;
+        text-align: center;
+    }
+
+    .payslip-logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+    }
+
+    .payslip-title {
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+
+    .employee-info {
+        padding: 20px;
+        background: #F8F9FA;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .earnings-section, .deductions-section {
+        padding: 20px;
+    }
+
+    .section-title {
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #0B4F6C;
+    }
+
+    .row-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border-top: 2px solid #0B4F6C;
+        margin-top: 10px;
+    }
+
+    .print-btn {
+        background: #0B4F6C;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        color: white;
+        margin: 20px;
+    }
+</style>
+
+<div class="payslip-detail-container">
+    <div class="payslip-card">
+        <div class="payslip-header">
+            <div class="payslip-logo">Scala Pharmacy</div>
+            <div class="payslip-title">
+                Payslip for @(new DateTime(Model.Year, Model.Month, 1).ToString("MMMM yyyy"))
+            </div>
+        </div>
+
+        <div class="employee-info">
+            <div class="row">
+                <div class="col-md-6">
+                    <div><strong>Employee Name:</strong> @Model.Employee.FirstName @Model.Employee.LastName</div>
+                    <div><strong>Employee ID:</strong> @Model.Employee.Id</div>
+                </div>
+                <div class="col-md-6">
+                    <div><strong>Payment Date:</strong> @Model.PaidAt?</div>
+                    <div><strong>Payment Reference:</strong> @Model.PaymentReference</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="earnings-section">
+            <div class="section-title">Earnings</div>
+            <div class="row-item">
+                <span>Basic Salary</span>
+                <span>R @Model.BasicSalary.ToString("N2")</span>
+            </div>
+            <div class="row-item">
+                <span>Overtime Pay</span>
+                <span>R @Model.OvertimePay.ToString("N2")</span>
+            </div>
+            <div class="row-item">
+                <span>Holiday Pay</span>
+                <span>R @Model.HolidayPay.ToString("N2")</span>
+            </div>
+            <div class="row-item">
+                <span>Allowances</span>
+                <span>R @Model.Allowances.ToString("N2")</span>
+            </div>
+            <div class="row-item">
+                <span>Bonus</span>
+                <span>R @Model.Bonus.ToString("N2")</span>
+            </div>
+            <div class="total-row">
+                <span>Gross Pay</span>
+                <span>R @Model.GrossPay.ToString("N2")</span>
+            </div>
+        </div>
+
+        <div class="deductions-section">
+            <div class="section-title">Deductions</div>
+            <div class="row-item">
+                <span>Tax (PAYE)</span>
+                <span>R @Model.Tax.ToString("N2")</span>
+            </div>
+            <div class="row-item">
+                <span>UIF</span>
+                <span>R @Model.UIF.ToString("N2")</span>
+            </div>
+            <div class="row-item">
+                <span>Pension Fund</span>
+                <span>R @Model.Pension.ToString("N2")</span>
+            </div>
+            <div class="row-item">
+                <span>Medical Aid</span>
+                <span>R @Model.MedicalAid.ToString("N2")</span>
+            </div>
+            <div class="row-item">
+                <span>Other Deductions</span>
+                <span>R @Model.OtherDeductions.ToString("N2")</span>
+            </div>
+            <div class="total-row">
+                <span>Total Deductions</span>
+                <span>R @Model.TotalDeductions.ToString("N2")</span>
+            </div>
+        </div>
+
+        <div class="earnings-section" style="background: #F0FDF4;">
+            <div class="total-row" style="border-top: none; font-size: 1.3rem;">
+                <span>Net Pay</span>
+                <span style="color: #2E8B57;">R @Model.NetPay.ToString("N2")</span>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button class="print-btn" onclick="window.print()">
+                <i class="fas fa-print me-2"></i>Print Payslip
+            </button>
+            <a href="@Url.Action("MyPayslips", "Staff")" class="btn btn-outline-secondary ms-2">
+                <i class="fas fa-arrow-left me-2"></i>Back
+            </a>
+        </div>
+        <br />
+    </div>
+</div>

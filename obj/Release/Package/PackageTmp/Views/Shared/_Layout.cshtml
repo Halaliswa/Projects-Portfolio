@@ -1,0 +1,769 @@
+﻿@using Microsoft.AspNet.Identity
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Scala Pharmacy</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0B4F6C;
+            --primary-dark: #073B52;
+            --primary-light: #1A6F8F;
+            --accent: #F4A261;
+            --accent-dark: #E76F51;
+            --white: #FFFFFF;
+            --light: #F8F9FA;
+            --dark: #1B2A3A;
+            --gray: #6C757D;
+            --success: #2E8B57;
+            --danger: #E76F51;
+            --warning: #F4A261;
+            --info: #0dcaf0;
+            --shadow-sm: 0 20px 35px -10px rgba(0,0,0,0.08);
+            --shadow-md: 0 30px 50px -15px rgba(0,0,0,0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F4F7FB 0%, #EEF2F8 100%);
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pm-navbar {
+            background: rgba(11, 79, 108, 0.96) !important;
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-sm);
+            padding-top: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+            .pm-navbar.scrolled {
+                padding-top: 12px;
+                padding-bottom: 12px;
+                background: rgba(11, 79, 108, 0.99) !important;
+            }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pm-brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.16);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 8px 16px !important;
+            margin: 0 2px;
+            transition: all 0.25s ease;
+        }
+
+            .navbar-nav .nav-link:hover {
+                background: rgba(255,255,255,0.14);
+                color: #fff !important;
+                transform: translateY(-2px);
+            }
+
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(11, 79, 108, 0.1);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        .dropdown-item {
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+            .dropdown-item i {
+                width: 24px;
+                margin-right: 8px;
+                color: var(--primary);
+            }
+
+            .dropdown-item:hover {
+                background: rgba(11,79,108,0.08);
+                color: var(--primary);
+                transform: translateX(4px);
+            }
+
+        .pm-cart-link {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            min-width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, var(--accent-dark), var(--danger));
+            color: #fff;
+            border-radius: 50%;
+            font-size: 9px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            padding: 0 5px;
+        }
+
+        .pm-user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.12);
+            color: #fff !important;
+            padding: 6px 18px !important;
+            border-radius: 50px;
+        }
+
+        .pm-user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: white;
+        }
+
+        .pm-role-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .role-badge-admin {
+            background: #FEE2E2;
+            color: var(--danger);
+        }
+
+        .role-badge-manager {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .role-badge-pharmacist {
+            background: #D1ECF1;
+            color: #0C5460;
+        }
+
+        .role-badge-customer {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .role-badge-employee {
+            background: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .role-badge-driver {
+            background: #2C3E50;
+            color: white;
+        }
+
+        .pm-logout-btn {
+            display: block;
+            width: 100%;
+            border: none;
+            background: #FEE2E2;
+            color: var(--danger);
+            border-radius: 10px;
+            padding: 8px 14px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        .pm-main-container {
+            flex: 1 0 auto;
+        }
+
+        .pm-footer {
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: rgba(255,255,255,0.8);
+            margin-top: 60px;
+            padding: 50px 0 25px;
+        }
+
+            .pm-footer h5 {
+                color: white;
+                font-weight: 800;
+                margin-bottom: 18px;
+            }
+
+            .pm-footer a {
+                color: rgba(255,255,255,0.75);
+                text-decoration: none;
+            }
+
+                .pm-footer a:hover {
+                    color: white;
+                }
+
+        .pm-footer-icon {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        .alert {
+            border: none;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            padding: 16px 24px;
+        }
+
+        @@media (max-width: 991px) {
+            .navbar-nav .nav-link {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pm-page-wrap">
+        <nav class="navbar navbar-expand-lg navbar-dark pm-navbar sticky-top" id="mainNavbar">
+            <div class="container">
+                <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+                    <span class="pm-brand-icon">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                    </span>
+                    <span>Scala Pharmacy</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMain">
+
+                    <ul class="navbar-nav me-auto align-items-lg-center">
+
+                        @if (!User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Index", "Home")">
+                                    <i class="fas fa-home me-1"></i> Home
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Index", "Product")">
+                                    <i class="fas fa-pills me-1"></i> Products
+                                </a>
+                            </li>
+                        }
+                        else if (User.IsInRole("Customer"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("CustomerDashboard", "Home")">
+                                    <i class="fas fa-gauge me-1"></i> Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Index", "Product")">
+                                    <i class="fas fa-pills me-1"></i> Products
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    <i class="fas fa-store me-1"></i> Shop
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Product")"><i class="fas fa-capsules"></i> All Products</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Product")?category=Prescription"><i class="fas fa-prescription-bottle"></i> Prescription Meds</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Product")?category=OTC"><i class="fas fa-heartbeat"></i> OTC Products</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Product")?category=Wellness"><i class="fas fa-spa"></i> Wellness</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    <i class="fas fa-user me-1"></i> My Account
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="@Url.Action("MyOrders", "Order")"><i class="fas fa-truck-fast"></i> My Orders</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("MyPrescriptions", "Prescription")"><i class="fas fa-file-prescription"></i> My Prescriptions</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("MyRefillRequests", "Inventory")"><i class="fas fa-prescription-bottle-medical"></i> My Refills</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("MyTickets", "Support")"><i class="fas fa-headset"></i> Support Tickets</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("AdminDashboard", "Home")">
+                                    <i class="fas fa-gauge-high me-1"></i> Admin Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    <i class="fas fa-users-cog me-1"></i> Users
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "ManageUsers")"><i class="fas fa-users-cog"></i> Manage Users</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("AddStaff", "ManageUsers")"><i class="fas fa-user-plus"></i> Add Employee</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("AddDriver", "ManageUsers")"><i class="fas fa-truck"></i> Add Driver</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("AddPharmacist", "ManageUsers")"><i class="fas fa-user-md"></i> Add Pharmacist</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    <i class="fas fa-boxes me-1"></i> Inventory
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Inventory")"><i class="fas fa-boxes"></i> Inventory Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("AddStock", "Inventory")"><i class="fas fa-plus-circle"></i> Add Stock</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("PlaceStockOrder", "Inventory")"><i class="fas fa-truck-loading"></i> Place Stock Order</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("StockOrders", "Inventory")"><i class="fas fa-boxes-stacked"></i> Stock Orders</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Suppliers", "Inventory")"><i class="fas fa-handshake"></i> Suppliers</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Alerts", "Inventory")"><i class="fas fa-exclamation-triangle"></i> Stock Alerts</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("RefillRequests", "Inventory")"><i class="fas fa-prescription-bottle-medical"></i> Refill Requests</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("AllOrders", "Order")">
+                                    <i class="fas fa-clipboard-list me-1"></i> Orders
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Pending", "Prescription")">
+                                    <i class="fas fa-notes-medical me-1"></i> Prescriptions
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Index", "Report")">
+                                    <i class="fas fa-chart-line me-1"></i> Reports
+                                </a>
+                            </li>
+                        }
+                        else if (User.IsInRole("Manager"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("AdminDashboard", "Home")">
+                                    <i class="fas fa-chart-pie me-1"></i> Manager Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("AllOrders", "Order")">
+                                    <i class="fas fa-clipboard-list me-1"></i> Orders
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    <i class="fas fa-boxes me-1"></i> Inventory
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Inventory")"><i class="fas fa-boxes"></i> Inventory</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("PlaceStockOrder", "Inventory")"><i class="fas fa-truck-loading"></i> Place Stock Order</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("StockOrders", "Inventory")"><i class="fas fa-boxes-stacked"></i> Stock Orders</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Suppliers", "Inventory")"><i class="fas fa-handshake"></i> Suppliers</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Alerts", "Inventory")"><i class="fas fa-exclamation-triangle"></i> Stock Alerts</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("RefillRequests", "Inventory")"><i class="fas fa-prescription-bottle-medical"></i> Refill Requests</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Index", "ManageUsers")">
+                                    <i class="fas fa-users-cog me-1"></i> Staff
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Index", "Report")">
+                                    <i class="fas fa-chart-line me-1"></i> Reports
+                                </a>
+                            </li>
+                        }
+                        else if (User.IsInRole("Pharmacist"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("PharmacistDashboard", "Home")">
+                                    <i class="fas fa-stethoscope me-1"></i> Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Pending", "Prescription")">
+                                    <i class="fas fa-notes-medical me-1"></i> Prescriptions
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("AllOrders", "Order")">
+                                    <i class="fas fa-clipboard-list me-1"></i> Orders
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                    <i class="fas fa-boxes me-1"></i> Inventory
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="@Url.Action("Index", "Inventory")"><i class="fas fa-boxes"></i> Inventory</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("AddStock", "Inventory")"><i class="fas fa-plus-circle"></i> Add Stock</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("StockOrders", "Inventory")"><i class="fas fa-boxes-stacked"></i> Stock Orders</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("RefillRequests", "Inventory")"><i class="fas fa-prescription-bottle-medical"></i> Refill Requests</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("Alerts", "Inventory")"><i class="fas fa-exclamation-triangle"></i> Stock Alerts</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else if (User.IsInRole("Employee"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Dashboard", "Staff")">
+                                    <i class="fas fa-user-clock me-1"></i> Staff Dashboard
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("MySchedule", "Staff")">
+                                    <i class="fas fa-calendar-alt me-1"></i> Schedule
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("MyLeaveRequests", "Staff")">
+                                    <i class="fas fa-calendar-check me-1"></i> Leave
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("AttendanceHistory", "Staff")">
+                                    <i class="fas fa-history me-1"></i> Attendance
+                                </a>
+                            </li>
+                        }
+                        else if (User.IsInRole("Driver"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Dashboard", "Driver")">
+                                    <i class="fas fa-truck me-1"></i> Driver Dashboard
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                    <ul class="navbar-nav align-items-lg-center">
+
+                        @if (User.Identity.IsAuthenticated
+&& !User.IsInRole("Admin")
+&& !User.IsInRole("Driver"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link pm-cart-link" href="@Url.Action("Index", "ShoppingCart")">
+                                    <i class="fas fa-shopping-cart me-1"></i> Cart
+                                    <span id="cartCount" class="cart-badge">0</span>
+                                </a>
+                            </li>
+                        }
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            string dashboardAction = "CustomerDashboard";
+                            string dashboardController = "Home";
+                            string dashboardIcon = "fa-user";
+
+                            if (User.IsInRole("Admin"))
+                            {
+                                dashboardAction = "AdminDashboard";
+                                dashboardController = "Home";
+                                dashboardIcon = "fa-gauge-high";
+                            }
+                            else if (User.IsInRole("Manager"))
+                            {
+                                dashboardAction = "AdminDashboard";
+                                dashboardController = "Home";
+                                dashboardIcon = "fa-chart-line";
+                            }
+                            else if (User.IsInRole("Pharmacist"))
+                            {
+                                dashboardAction = "PharmacistDashboard";
+                                dashboardController = "Home";
+                                dashboardIcon = "fa-stethoscope";
+                            }
+                            else if (User.IsInRole("Employee"))
+                            {
+                                dashboardAction = "Dashboard";
+                                dashboardController = "Staff";
+                                dashboardIcon = "fa-user-clock";
+                            }
+                            else if (User.IsInRole("Driver"))
+                            {
+                                dashboardAction = "Dashboard";
+                                dashboardController = "Driver";
+                                dashboardIcon = "fa-truck";
+                            }
+
+                            <li class="nav-item dropdown ms-lg-2">
+                                <a class="nav-link dropdown-toggle pm-user-pill" href="#" data-bs-toggle="dropdown">
+                                    <span class="pm-user-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                    <span>@User.Identity.GetUserName().Split('@')[0]</span>
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li class="px-3 py-2">
+                                        <div class="fw-bold text-dark">@User.Identity.GetUserName()</div>
+
+                                        <div class="mt-1">
+                                            @if (User.IsInRole("Admin"))
+                                            {
+                                                <span class="pm-role-badge role-badge-admin">Administrator</span>
+                                            }
+                                            else if (User.IsInRole("Manager"))
+                                            {
+                                                <span class="pm-role-badge role-badge-manager">Manager</span>
+                                            }
+                                            else if (User.IsInRole("Pharmacist"))
+                                            {
+                                                <span class="pm-role-badge role-badge-pharmacist">Pharmacist</span>
+                                            }
+                                            else if (User.IsInRole("Employee"))
+                                            {
+                                                <span class="pm-role-badge role-badge-employee">Staff Member</span>
+                                            }
+                                            else if (User.IsInRole("Driver"))
+                                            {
+                                                <span class="pm-role-badge role-badge-driver">Driver</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="pm-role-badge role-badge-customer">Customer</span>
+                                            }
+                                        </div>
+                                    </li>
+
+                                    <li><hr class="dropdown-divider"></li>
+
+                                    <li>
+                                        <a class="dropdown-item" href="@Url.Action(dashboardAction, dashboardController)">
+                                            <i class="fas @dashboardIcon me-2"></i> Dashboard
+                                        </a>
+                                    </li>
+
+                                    @if (User.IsInRole("Customer"))
+                                    {
+                                        <li><a class="dropdown-item" href="@Url.Action("MyOrders", "Order")"><i class="fas fa-truck-fast me-2"></i> My Orders</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("MyPrescriptions", "Prescription")"><i class="fas fa-file-prescription me-2"></i> My Prescriptions</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("MyRefillRequests", "Inventory")"><i class="fas fa-prescription-bottle-medical me-2"></i> My Refills</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("MyTickets", "Support")"><i class="fas fa-headset me-2"></i> Support Tickets</a></li>
+                                    }
+
+                                    @if (User.IsInRole("Employee"))
+                                    {
+                                        <li><a class="dropdown-item" href="@Url.Action("MySchedule", "Staff")"><i class="fas fa-calendar-alt me-2"></i> My Schedule</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("MyLeaveRequests", "Staff")"><i class="fas fa-list me-2"></i> My Leave Requests</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("MyPayslips", "Staff")"><i class="fas fa-file-invoice-dollar me-2"></i> My Payslips</a></li>
+                                    }
+
+                                    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                                    {
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("Index", "ManageUsers")"><i class="fas fa-users-cog me-2"></i> Manage Users</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("Index", "Inventory")"><i class="fas fa-boxes me-2"></i> Inventory</a></li>
+                                        <li><a class="dropdown-item" href="@Url.Action("Index", "Report")"><i class="fas fa-chart-line me-2"></i> Reports</a></li>
+                                    }
+
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("ChangePassword", "Account")"><i class="fas fa-key me-2"></i> Change Password</a></li>
+
+                                    <li class="px-2 mt-2">
+                                        @using (Html.BeginForm("Logoff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="pm-logout-btn">
+                                                <i class="fas fa-sign-out-alt me-2"></i> Logout
+                                            </button>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Login", "Account")">
+                                    <i class="fas fa-sign-in-alt me-1"></i> Login
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="@Url.Action("Register", "Account")">
+                                    <i class="fas fa-user-plus me-1"></i> Register
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="container mt-4">
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="container mt-4">
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="fas fa-exclamation-triangle me-2"></i>@TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        }
+
+        <main class="container pm-main-container">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="pm-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-prescription-bottle-alt pm-footer-icon"></i> Scala Pharmacy</h5>
+                    <p>Your trusted healthcare partner for medication, wellness products, and professional pharmacy support.</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="@Url.Action("Index", "Home")">Home</a></li>
+
+                        @if (!User.Identity.IsAuthenticated || User.IsInRole("Customer"))
+                        {
+                            <li class="mb-2"><a href="@Url.Action("Index", "Product")">Products</a></li>
+                        }
+
+                        <li class="mb-2"><a href="@Url.Action("About", "Home")">About Us</a></li>
+                        <li class="mb-2"><a href="@Url.Action("Contact", "Home")">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-phone pm-footer-icon"></i> 031 307 3376</p>
+                    <p><i class="fas fa-envelope pm-footer-icon"></i> info@scalapharmacy.co.za</p>
+                    <p><i class="fas fa-clock pm-footer-icon"></i> Mon-Fri: 8am - 6pm<br />Sat: 9am - 2pm</p>
+                </div>
+            </div>
+
+            <hr />
+            <div class="text-center">
+                <p class="mb-0">&copy; @DateTime.Now.Year Scala Pharmacy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    @Scripts.Render("~/bundles/jqueryval")
+    @RenderSection("scripts", required: false)
+
+    <script>
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('mainNavbar');
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        function updateCartCount() {
+            if ($('#cartCount').length === 0) {
+                return;
+            }
+
+            $.get('@Url.Action("CartCount", "ShoppingCart")', function (data) {
+                $('#cartCount').text(data.count || 0);
+            });
+        }
+
+        $(document).ready(function () {
+            updateCartCount();
+
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 800,
+                    once: true,
+                    offset: 100
+                });
+            }
+        });
+    </script>
+</body>
+</html>

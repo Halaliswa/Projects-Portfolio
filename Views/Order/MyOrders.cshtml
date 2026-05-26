@@ -1,0 +1,421 @@
+﻿<!-- Views/Order/MyOrders.cshtml -->
+@model ScalaPharmacy.ViewModels.OrderListViewModel
+@{
+    ViewBag.Title = "My Orders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .orders-container {
+        padding: 20px;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        border-radius: 20px;
+        padding: 25px 30px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .order-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+    .order-header {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        padding: 15px 20px;
+        border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        cursor: pointer;
+    }
+
+    .order-number {
+        font-weight: 700;
+        font-size: 1rem;
+        color: #667eea;
+    }
+
+    .order-date {
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+
+    .order-total {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #1a1a2e;
+    }
+
+    .badge-status {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .badge-pending {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+    }
+
+    .badge-confirmed {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+    }
+
+    .badge-paid {
+        background: rgba(72, 187, 120, 0.1);
+        color: #48bb78;
+    }
+
+    .badge-fulfilling {
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+    }
+
+    .badge-delivered {
+        background: rgba(72, 187, 120, 0.15);
+        color: #198754;
+    }
+
+    .badge-cancelled {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
+
+    .order-body {
+        padding: 20px;
+        display: none;
+    }
+
+        .order-body.show {
+            display: block;
+        }
+
+    .order-items-table {
+        margin-bottom: 0;
+    }
+
+        .order-items-table th {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #6c757d;
+            padding: 10px 0;
+        }
+
+        .order-items-table td {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+    .track-progress {
+        display: flex;
+        justify-content: space-between;
+        margin: 20px 0;
+        position: relative;
+    }
+
+        .track-progress::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+
+    .track-step {
+        text-align: center;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+    }
+
+    .track-step-icon {
+        width: 40px;
+        height: 40px;
+        background: white;
+        border: 2px solid #e2e8f0;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .track-step.completed .track-step-icon {
+        background: #48bb78;
+        border-color: #48bb78;
+        color: white;
+    }
+
+    .track-step.active .track-step-icon {
+        background: #667eea;
+        border-color: #667eea;
+        color: white;
+        animation: pulse 1.5s infinite;
+    }
+
+    @@keyframes pulse {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+        }
+
+        70% {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+        }
+
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+        }
+    }
+
+    .track-step-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #6c757d;
+    }
+
+    .track-step.completed .track-step-label {
+        color: #48bb78;
+    }
+
+    .track-step.active .track-step-label {
+        color: #667eea;
+        font-weight: 600;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #cbd5e0;
+            margin-bottom: 20px;
+        }
+</style>
+
+<div class="orders-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-truck-fast me-2" style="color: #667eea;"></i>
+                    My Orders
+                </h2>
+                <p class="text-muted mb-0">Track and manage all your orders</p>
+            </div>
+            <div>
+                <a href="@Url.Action("Index", "Product")" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart me-2"></i>Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Orders.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-box-open"></i>
+            <h4>No Orders Yet</h4>
+            <p class="text-muted">You haven't placed any orders yet.</p>
+            <a href="@Url.Action("Index", "Product")" class="btn btn-primary mt-3">
+                <i class="fas fa-shopping-cart me-2"></i>Start Shopping
+            </a>
+        </div>
+    }
+    else
+    {
+        foreach (var order in Model.Orders)
+        {
+            <div class="order-card">
+                <div class="order-header" onclick="toggleOrder(@order.Id)">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <div class="order-number">#@order.OrderNumber</div>
+                            <div class="order-date">
+                                <i class="far fa-calendar-alt me-1"></i>
+                                @order.OrderDate.ToString("dd MMM yyyy, HH:mm")
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="order-total">R @order.TotalAmount.ToString("N2")</div>
+                            <div class="order-date">@order.FulfillmentType</div>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="badge-status badge-@order.Status.ToLower()">
+                                <i class="fas @(order.Status == "Delivered" ? "fa-check-circle" : "fa-clock") me-1"></i>
+                                @order.Status
+                            </span>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <i class="fas fa-chevron-down" id="toggleIcon-@order.Id"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-body" id="orderBody-@order.Id">
+                    <!-- Order details will be loaded dynamically -->
+                    <div class="text-center p-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@section scripts {
+    <script>
+        var loadedOrders = {};
+
+        function toggleOrder(orderId) {
+            var body = $('#orderBody-' + orderId);
+            var icon = $('#toggleIcon-' + orderId);
+
+            if (body.hasClass('show')) {
+                body.removeClass('show');
+                icon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
+            } else {
+                body.addClass('show');
+                icon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
+
+                if (!loadedOrders[orderId]) {
+                    loadOrderDetails(orderId);
+                }
+            }
+        }
+
+        function loadOrderDetails(orderId) {
+            $.get('@Url.Action("GetOrderDetails", "Order")', { id: orderId })
+                .done(function (data) {
+                    if (!data.success) {
+                        $('#orderBody-' + orderId).html(
+                            '<div class="alert alert-danger m-3">' + (data.message || 'Failed to load order details.') + '</div>'
+                        );
+                        return;
+                    }
+
+                    var html = '';
+
+                    html += '<h6 class="mb-3">Order Items</h6>';
+                    html += '<table class="table order-items-table">';
+                    html += '<thead><tr><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Total</th></tr></thead>';
+                    html += '<tbody>';
+
+                    $.each(data.Items, function (index, item) {
+                        html += '<tr>';
+                        html += '<td>' + item.ProductName + '</td>';
+                        html += '<td>' + item.Quantity + '</td>';
+                        html += '<td>R ' + item.UnitPrice.toFixed(2) + '</td>';
+                        html += '<td>R ' + item.TotalPrice.toFixed(2) + '</td>';
+                        html += '</tr>';
+                    });
+
+                    html += '</tbody>';
+                    html += '<tfoot>';
+                    html += '<tr><td colspan="3" class="text-end"><strong>Subtotal:</strong></td><td>R ' + data.SubTotal.toFixed(2) + '</td></tr>';
+                    html += '<tr><td colspan="3" class="text-end"><strong>VAT (15%):</strong></td><td>R ' + data.TaxAmount.toFixed(2) + '</td></tr>';
+                    html += '<tr><td colspan="3" class="text-end"><strong>Total:</strong></td><td><strong>R ' + data.TotalAmount.toFixed(2) + '</strong></td></tr>';
+                    html += '</tfoot>';
+                    html += '</table>';
+
+                    if (data.FulfillmentType === 'Delivery') {
+                        html += '<div class="mt-3 p-3 bg-light rounded">';
+                        html += '<h6 class="mb-2">Delivery Information</h6>';
+                        html += '<p class="mb-1"><strong>Address:</strong> ' + (data.DeliveryAddress || 'N/A') + '</p>';
+                        html += '<p class="mb-0"><strong>City:</strong> ' + (data.DeliveryCity || 'N/A') + '</p>';
+                        html += '</div>';
+                    } else {
+                        html += '<div class="mt-3 p-3 bg-light rounded">';
+                        html += '<h6 class="mb-2">Pickup Information</h6>';
+                        html += '<p class="mb-0"><strong>Pickup Time Slot:</strong> ' + (data.PickupTimeSlot || 'To be confirmed') + '</p>';
+                        html += '</div>';
+                    }
+
+                    html += '<div class="mt-4">';
+                    html += '<h6 class="mb-3">Order Tracking</h6>';
+                    html += '<div class="track-progress">';
+
+                    var statuses = ['Pending', 'Confirmed', 'Paid', 'Fulfilling', 'Delivered'];
+                    var currentStatus = data.Status;
+                    var currentIndex = statuses.indexOf(currentStatus);
+
+                    $.each(statuses, function (index, status) {
+                        var isCompleted = index <= currentIndex;
+                        var isActive = index === currentIndex;
+                        var icon = '';
+
+                        if (status === 'Pending') icon = 'fa-clock';
+                        else if (status === 'Confirmed') icon = 'fa-check-circle';
+                        else if (status === 'Paid') icon = 'fa-credit-card';
+                        else if (status === 'Fulfilling') icon = 'fa-box';
+                        else if (status === 'Delivered') icon = 'fa-truck-fast';
+
+                        html += '<div class="track-step ' + (isCompleted ? 'completed' : '') + ' ' + (isActive ? 'active' : '') + '">';
+                        html += '<div class="track-step-icon"><i class="fas ' + icon + '"></i></div>';
+                        html += '<div class="track-step-label">' + status + '</div>';
+                        html += '</div>';
+                    });
+
+                    html += '</div></div>';
+
+                    if (data.Status === 'Pending' || data.Status === 'Confirmed') {
+                        html += '<div class="mt-4 text-end">';
+                        html += '<button class="btn btn-danger btn-sm" onclick="cancelOrder(' + data.OrderId + ')">';
+                        html += '<i class="fas fa-times-circle me-1"></i>Cancel Order';
+                        html += '</button>';
+                        html += '</div>';
+                    }
+
+                    $('#orderBody-' + orderId).html(html);
+                    loadedOrders[orderId] = true;
+                })
+                .fail(function () {
+                    $('#orderBody-' + orderId).html(
+                        '<div class="alert alert-danger m-3">Failed to load order details.</div>'
+                    );
+                });
+        }
+
+        function cancelOrder(orderId) {
+            if (confirm('Are you sure you want to cancel this order?')) {
+                $.post('@Url.Action("CancelOrder", "Order")', {
+                    id: orderId,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                }, function (result) {
+                    if (result.success) {
+                        location.reload();
+                    } else {
+                        alert(result.message);
+                    }
+                }).fail(function () {
+                    alert('Failed to cancel the order.');
+                });
+            }
+        }
+    </script>
+}
+}

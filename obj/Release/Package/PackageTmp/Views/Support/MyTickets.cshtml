@@ -1,0 +1,94 @@
+﻿<!-- Views/Support/MyTickets.cshtml -->
+@model ScalaPharmacy.ViewModels.TicketListViewModel
+@{
+    ViewBag.Title = "My Support Tickets";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .tickets-container {
+        padding: 20px;
+    }
+
+    .ticket-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .ticket-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+    .ticket-status {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .status-open {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
+
+    .status-inprogress {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+    }
+
+    .status-closed {
+        background: rgba(72, 187, 120, 0.1);
+        color: #48bb78;
+    }
+</style>
+
+<div class="tickets-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-headset me-2" style="color: #667eea;"></i>My Support Tickets</h2>
+        <a href="@Url.Action("Create", "Support")" class="btn btn-primary">
+            <i class="fas fa-plus-circle me-2"></i>New Ticket
+        </a>
+    </div>
+
+    @if (!Model.Tickets.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-ticket-alt fa-4x text-muted mb-3"></i>
+            <h4>No Support Tickets</h4>
+            <p class="text-muted">You haven't created any support tickets yet.</p>
+            <a href="@Url.Action("Create", "Support")" class="btn btn-primary mt-3">
+                <i class="fas fa-plus-circle me-2"></i>Create a Ticket
+            </a>
+        </div>
+    }
+    else
+    {
+        foreach (var ticket in Model.Tickets)
+        {
+            <div class="ticket-card p-3" onclick="location.href='@Url.Action("Details", "Support", new { id = ticket.Id })'">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <strong class="text-primary">#@ticket.TicketNumber</strong>
+                            <span class="ticket-status status-@ticket.Status.ToLower()">
+                                <i class="fas @(ticket.Status == "Open" ? "fa-circle" : ticket.Status == "Closed" ? "fa-check-circle" : "fa-spinner") me-1"></i>
+                                @ticket.Status
+                            </span>
+                        </div>
+                        <h6 class="mb-1">@ticket.Subject</h6>
+                        <small class="text-muted">@ticket.CreatedAt.ToString("dd MMM yyyy, HH:mm")</small>
+                    </div>
+                    <div>
+                        <i class="fas fa-chevron-right text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

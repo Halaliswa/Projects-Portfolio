@@ -1,0 +1,508 @@
+﻿<!-- Views/Inventory/Expired.cshtml -->
+@model IEnumerable<ScalaPharmacy.ViewModels.InventoryBatchViewModel>
+@{
+    ViewBag.Title = "Expired Stock - Scala Pharmacy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .expired-container {
+        padding: 20px;
+    }
+
+    /* Header Section */
+    .expired-header {
+        background: linear-gradient(135deg, #E76F51 0%, #DC3545 100%);
+        border-radius: 24px;
+        padding: 30px;
+        margin-bottom: 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .expired-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 1%, transparent 1%);
+            background-size: 20px 20px;
+            animation: shimmer 20s linear infinite;
+        }
+
+    @@keyframes shimmer {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        100% {
+            transform: translate(50px, 50px);
+        }
+    }
+
+    .expired-header h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .expired-header p {
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    /* Stats Cards */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+    .stat-icon {
+        width: 55px;
+        height: 55px;
+        background: rgba(231, 111, 81, 0.15);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+    }
+
+        .stat-icon i {
+            font-size: 1.5rem;
+            color: #E76F51;
+        }
+
+    .stat-number {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #1B2A3A;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: #6C757D;
+        margin-top: 5px;
+    }
+
+    /* Table Container */
+    .table-container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(11, 79, 108, 0.15);
+        overflow: hidden;
+    }
+
+    .expired-table {
+        width: 100%;
+    }
+
+        .expired-table th {
+            padding: 16px;
+            background: rgba(231, 111, 81, 0.05);
+            font-weight: 700;
+            color: #1B2A3A;
+            border-bottom: 1px solid rgba(231, 111, 81, 0.15);
+        }
+
+        .expired-table td {
+            padding: 14px 16px;
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .expired-table tr:hover {
+            background: rgba(231, 111, 81, 0.03);
+        }
+
+    .product-name {
+        font-weight: 600;
+        color: #0B4F6C;
+    }
+
+    .batch-number {
+        font-family: monospace;
+        font-size: 0.85rem;
+    }
+
+    .expired-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        background: rgba(231, 111, 81, 0.15);
+        color: #E76F51;
+    }
+
+    .quantity-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        background: rgba(108, 117, 125, 0.15);
+        color: #6C757D;
+    }
+
+    /* Action Buttons */
+    .btn-dispose {
+        background: linear-gradient(135deg, #E76F51, #DC3545);
+        border: none;
+        border-radius: 8px;
+        padding: 6px 16px;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-dispose:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #CBD5E0;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+    /* Action Bar */
+    .action-bar {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .btn-bulk-dispose {
+        background: linear-gradient(135deg, #E76F51, #DC3545);
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-bulk-dispose:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+    .btn-back {
+        background: transparent;
+        border: 2px solid #0B4F6C;
+        border-radius: 12px;
+        padding: 10px 24px;
+        color: #0B4F6C;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+        .btn-back:hover {
+            background: #0B4F6C;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .select-all {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .select-all input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+    @@media (max-width: 768px) {
+        .stats-row {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .expired-table {
+            min-width: 650px;
+        }
+
+        .action-bar {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="expired-container">
+    <!-- Header Section -->
+    <div class="expired-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2>
+                    <i class="fas fa-trash-alt me-2"></i>
+                    Expired Stock Management
+                </h2>
+                <p>View and dispose of expired medication batches</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="d-inline-block bg-white bg-opacity-20 rounded-3 px-4 py-2">
+                    <i class="fas fa-calendar-times me-2"></i>
+                    Expired Items
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-boxes"></i>
+            </div>
+            <div class="stat-number">@Model.Count()</div>
+            <div class="stat-label">Expired Batches</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-pills"></i>
+            </div>
+            <div class="stat-number">@Model.Select(b => b.ProductId).Distinct().Count()</div>
+            <div class="stat-label">Affected Products</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-box-open"></i>
+            </div>
+            <div class="stat-number">@Model.Sum(b => b.AvailableQuantity)</div>
+            <div class="stat-label">Total Units to Dispose</div>
+        </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-container">
+        <form id="bulkDisposeForm" method="post" action="@Url.Action("BulkDisposeExpired", "Inventory")">
+            @Html.AntiForgeryToken()
+
+            <table class="expired-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">
+                            <div class="select-all">
+                                <input type="checkbox" id="selectAllCheckbox" />
+                            </div>
+                        </th>
+                        <th>Product</th>
+                        <th>Batch Number</th>
+                        <th>Quantity</th>
+                        <th>Expiry Date</th>
+                        <th>Days Expired</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                    <h4>No Expired Stock</h4>
+                                    <p class="text-muted">All inventory batches are within expiry date.</p>
+                                    <a href="@Url.Action("Index", "Inventory")" class="btn btn-primary mt-3">
+                                        <i class="fas fa-arrow-left me-2"></i>Back to Inventory
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var batch in Model)
+                        {
+                            var daysExpired = Math.Abs(batch.DaysToExpiry);
+                            <tr>
+                                <td>
+                                    <input type="checkbox" name="selectedBatches" value="@batch.Id" class="batch-checkbox" />
+                                </td>
+                                <td>
+                                    <div class="product-name">@batch.ProductName</div>
+                                </td>
+                                <td class="batch-number">@batch.BatchNumber</td>
+                                <td>
+                                    <span class="quantity-badge">
+                                        <i class="fas fa-box me-1"></i>@batch.AvailableQuantity units
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="expired-badge">
+                                        <i class="fas fa-calendar-times me-1"></i>@batch.ExpiryDate.ToString("dd MMM yyyy")
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="expired-badge">
+                                        <i class="fas fa-clock me-1"></i>Expired @daysExpired days ago
+                                    </span>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn-dispose" onclick="disposeBatch(@batch.Id, '@batch.ProductName')">
+                                        <i class="fas fa-trash-alt me-1"></i>Dispose
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </form>
+    </div>
+
+    <!-- Action Bar -->
+    @if (Model.Any())
+    {
+        <div class="action-bar">
+            <div class="select-all">
+                <input type="checkbox" id="selectAllBottom" />
+                <label>Select All</label>
+            </div>
+            <div>
+                <button type="button" class="btn-bulk-dispose" onclick="bulkDispose()">
+                    <i class="fas fa-trash-alt me-2"></i>Dispose Selected
+                </button>
+                <a href="@Url.Action("Index", "Inventory")" class="btn-back ms-2">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Inventory
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="action-bar">
+            <a href="@Url.Action("Index", "Inventory")" class="btn-back">
+                <i class="fas fa-arrow-left me-2"></i>Back to Inventory
+            </a>
+        </div>
+    }
+</div>
+
+<!-- Dispose Confirmation Modal -->
+<div class="modal fade" id="disposeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 20px;">
+            <div class="modal-header" style="border-bottom: none;">
+                <h5 class="modal-title">
+                    <i class="fas fa-trash-alt text-danger me-2"></i>Confirm Disposal
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <div class="mx-auto mb-3" style="width: 60px; height: 60px; background: rgba(231, 111, 81, 0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-exclamation-triangle fa-2x" style="color: #E76F51;"></i>
+                    </div>
+                </div>
+                <p id="disposeMessage" class="text-center">Are you sure you want to dispose this expired batch?</p>
+                <p class="text-center text-muted small">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer" style="border-top: none; justify-content: center; gap: 15px;">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDisposeBtn">Dispose</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        var currentBatchId = null;
+        var currentProductName = null;
+
+        function disposeBatch(batchId, productName) {
+            currentBatchId = batchId;
+            currentProductName = productName;
+            $('#disposeMessage').text('Are you sure you want to dispose the expired batch for "' + productName + '"?');
+            $('#disposeModal').modal('show');
+        }
+
+        $('#confirmDisposeBtn').on('click', function() {
+            if (currentBatchId) {
+                $.post('@Url.Action("DisposeExpired", "Inventory")', {
+                    id: currentBatchId,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                }, function(result) {
+                    if (result.success) {
+                        location.reload();
+                    } else {
+                        alert('Error: ' + result.message);
+                    }
+                });
+            }
+        });
+
+        function bulkDispose() {
+            var selected = [];
+            $('.batch-checkbox:checked').each(function() {
+                selected.push($(this).val());
+            });
+
+            if (selected.length === 0) {
+                alert('Please select at least one batch to dispose.');
+                return;
+            }
+
+            if (confirm('Are you sure you want to dispose ' + selected.length + ' selected batch(es)? This action cannot be undone.')) {
+                $('#bulkDisposeForm').submit();
+            }
+        }
+
+        // Select All functionality
+        $('#selectAllCheckbox, #selectAllBottom').on('change', function() {
+            var isChecked = $(this).is(':checked');
+            $('.batch-checkbox').prop('checked', isChecked);
+            $('#selectAllCheckbox, #selectAllBottom').prop('checked', isChecked);
+        });
+
+        // Individual checkbox change
+        $(document).on('change', '.batch-checkbox', function() {
+            var allChecked = $('.batch-checkbox:checked').length === $('.batch-checkbox').length;
+            $('#selectAllCheckbox, #selectAllBottom').prop('checked', allChecked);
+        });
+    </script>
+}

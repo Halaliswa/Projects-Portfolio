@@ -1,0 +1,87 @@
+﻿@model IEnumerable<ScalaPharmacy.Models.IncidentReport>
+
+@{
+    ViewBag.Title = "Incident Reports";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="p-4 rounded-4 text-white mb-4" style="background:linear-gradient(135deg,#0B4F6C,#1A6F8F);">
+        <h3><i class="fas fa-triangle-exclamation me-2"></i>Incident Reports</h3>
+        <p class="mb-0">Review and resolve workplace incident reports.</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="card shadow border-0 rounded-4">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Reporter</th>
+                        <th>Type</th>
+                        <th>Date & Location</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Resolution</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">No incident reports found.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            var reporter = item.Reporter != null ? item.Reporter.FirstName + " " + item.Reporter.LastName : "Unknown";
+
+                            <tr>
+                                <td>
+                                    <strong>@reporter</strong><br />
+                                    <small class="text-muted">Reported: @item.CreatedAt.ToString("dd MMM yyyy")</small>
+                                </td>
+                                <td>@item.IncidentType</td>
+                                <td>
+                                    @item.IncidentDateTime.ToString("dd MMM yyyy HH:mm")<br />
+                                    <small class="text-muted">@item.Location</small>
+                                </td>
+                                <td>@item.Description</td>
+                                <td><span class="badge bg-info">@item.Status</span></td>
+                                <td>@(string.IsNullOrWhiteSpace(item.Resolution) ? "-" : item.Resolution)</td>
+                                <td>
+                                    @using (Html.BeginForm("UpdateIncidentStatus", "ManageUsers", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        @Html.Hidden("id", item.Id)
+
+                                        <select name="status" class="form-select form-select-sm mb-2">
+                                            <option value="Reported" @(item.Status == ScalaPharmacy.Models.IncidentStatus.Reported ? "selected" : "")>Reported</option>
+                                            <option value="UnderReview" @(item.Status == ScalaPharmacy.Models.IncidentStatus.UnderReview ? "selected" : "")>Under Review</option>
+                                            <option value="Resolved" @(item.Status == ScalaPharmacy.Models.IncidentStatus.Resolved ? "selected" : "")>Resolved</option>
+                                            <option value="Closed" @(item.Status == ScalaPharmacy.Models.IncidentStatus.Closed ? "selected" : "")>Closed</option>
+                                        </select>
+
+                                        <textarea name="resolution" class="form-control form-control-sm mb-2" rows="2" placeholder="Resolution note...">@item.Resolution</textarea>
+
+                                        <button class="btn btn-sm btn-primary w-100">
+                                            Update
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

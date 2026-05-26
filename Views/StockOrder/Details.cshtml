@@ -1,0 +1,7 @@
+﻿@using (Html.BeginForm("ReceiveStock", "StockOrder", new { id = Model.Id }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-success" onclick="return confirm('Confirm received stock?')">
+        Receive Stock & Update Inventory
+    </button>
+}

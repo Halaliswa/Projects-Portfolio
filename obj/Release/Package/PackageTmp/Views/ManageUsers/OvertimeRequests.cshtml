@@ -1,0 +1,100 @@
+﻿@model IEnumerable<ScalaPharmacy.Models.OvertimeRequest>
+
+@{
+    ViewBag.Title = "Overtime Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="p-4 rounded-4 text-white mb-4" style="background:linear-gradient(135deg,#0B4F6C,#1A6F8F);">
+        <h3><i class="fas fa-business-time me-2"></i>Overtime Requests</h3>
+        <p class="mb-0">Approve or reject staff overtime requests.</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card shadow border-0 rounded-4">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Employee</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Hours</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">No overtime requests found.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            var employeeName = item.Employee != null ? item.Employee.FirstName + " " + item.Employee.LastName : "Unknown Employee";
+
+                            <tr>
+                                <td>
+                                    <strong>@employeeName</strong><br />
+                                    <small class="text-muted">Requested: @item.RequestedAt.ToString("dd MMM yyyy")</small>
+                                </td>
+                                <td>@item.Date.ToString("dd MMM yyyy")</td>
+                                <td>@item.StartTime.ToString("HH:mm") - @item.EndTime.ToString("HH:mm")</td>
+                                <td>@item.HoursRequested.ToString("N2") hrs</td>
+                                <td>@item.Reason</td>
+                                <td><span class="badge bg-info">@item.Status</span></td>
+                                <td>
+                                    @if (item.Status == ScalaPharmacy.Models.OvertimeStatus.Pending)
+                                    {
+                                        using (Html.BeginForm("ApproveOvertime", "ManageUsers", FormMethod.Post, new { @class = "d-inline" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            @Html.Hidden("id", item.Id)
+                                            <button class="btn btn-sm btn-success mb-1">
+                                                <i class="fas fa-check"></i> Approve
+                                            </button>
+                                        }
+
+                                        using (Html.BeginForm("RejectOvertime", "ManageUsers", FormMethod.Post))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            @Html.Hidden("id", item.Id)
+                                            <input name="rejectionReason" class="form-control form-control-sm mb-1" placeholder="Reject reason" />
+                                            <button class="btn btn-sm btn-danger w-100">
+                                                <i class="fas fa-times"></i> Reject
+                                            </button>
+                                        }
+                                    }
+                                    else if (item.Status == ScalaPharmacy.Models.OvertimeStatus.Rejected)
+                                    {
+                                        <small class="text-danger">@item.RejectionReason</small>
+                                    }
+                                    else
+                                    {
+                                        <small class="text-muted">Reviewed</small>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
